@@ -117,8 +117,8 @@ def collect(day):
         r['g']=classify(head,reason)
         r['tags']=list(dict.fromkeys(t for t in [head]+re.split(r'[+、，,/；; ]+',reason)
                                      if t and t!=r['g'] and len(t)<=12))[:2]
-    print('CHECK session',day,'stocks',len(rows),'mapped',sum(r['g']!='待归类' for r in rows))
-    check(sum(r['g']!='待归类' for r in rows)>=len(rows)*.9,'concept coverage too low')
+    print('CHECK session',day,'stocks',len(rows),'mapped',sum(r['g']!='待归类' for r in rows.values()))
+    check(sum(r['g']!='待归类' for r in rows.values())>=len(rows)*.9,'concept coverage too low')
     return rows
 
 def quotes(codes,day):
