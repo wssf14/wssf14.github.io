@@ -1,0 +1,52 @@
+name: A-share evening journal
+on:
+  schedule:
+    # Beijing 20:00, then two catch-up opportunities if no note exists.
+    - cron: '0,20,45 12 * * 1-5'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/collect.py', '.github/workflows/market-daily.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: market-journal
+  cancel-in-progress: false
+jobs:
+  daily:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the published archive
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          sys.path.insert(0, '.github')
+          import collect
+          root=pathlib.Path('market')
+          dates=json.loads((root/'archive.json').read_text())
+          d=json.loads((root/(dates[0]+'.json')).read_text())
+          assert d['date']==dates[0] and len(d['rows'])==len({r['c'] for r in d['rows']})
+          assert all(d['counts'][i]==sum(r['path'][i] for r in d['rows'])==sum(g['ns'][i] for g in d['groups']) for i in range(4))
+          assert collect.commentary(d)
+          print('Validated', d['date'],len(d['rows']), 'securities')
+          PY
+      - name: Validate session and prepare four-day review
+        if: github.event_name != 'push'
+        run: python3 .github/collect.py
+      - name: Publish only validated journal data
+        if: github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- market/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Archive market research $(TZ=Asia/Shanghai date +%F)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent || echo "::warning::Pages refresh unavailable. Readers can use the validated archive on main."
