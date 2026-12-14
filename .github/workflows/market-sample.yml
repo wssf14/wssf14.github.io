@@ -14,4 +14,4 @@ jobs:
         with:
           persist-credentials: false
       - name: Check public feeds without publishing
-        run: python3 tools/market_sample.py 20261214 20261211
+        run: python3 .github/market_trial.py --replay
