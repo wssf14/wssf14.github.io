@@ -1,240 +1,1046 @@
-<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"><title>Hongzhi-Blog</title><meta name="author" content="Hongzhi Zou"><meta name="copyright" content="Hongzhi Zou"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta property="og:type" content="website">
-<meta property="og:title" content="Hongzhi-Blog">
-<meta property="og:url" content="https://wssf14.github.io/index.html">
-<meta property="og:site_name" content="Hongzhi-Blog">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://wssf14.github.io/images/littlebao.gif">
-<meta property="article:author" content="Hongzhi Zou">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://wssf14.github.io/images/littlebao.gif"><link rel="shortcut icon" href="/images/keqingtouxiang.jpeg"><link rel="canonical" href="https://wssf14.github.io/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = { 
-  root: '/',
-  algolia: undefined,
-  localSearch: undefined,
-  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"簡"},
-  noticeOutdate: {"limitDay":365,"position":"top","messagePrev":"本文距离最近一次更新已经过了","messageNext":"天，文章内容有可能过时。"},
-  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
-  copy: {
-    success: '复制成功',
-    error: '复制错误',
-    noSupport: '浏览器不支持'
-  },
-  relativeDate: {
-    homepage: false,
-    post: false
-  },
-  runtime: '天',
-  date_suffix: {
-    just: '刚刚',
-    min: '分钟前',
-    hour: '小时前',
-    day: '天前',
-    month: '个月前'
-  },
-  copyright: undefined,
-  lightbox: 'fancybox',
-  Snackbar: undefined,
-  source: {
-    justifiedGallery: {
-      js: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.js',
-      css: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.css'
-    }
-  },
-  isPhotoFigcaption: false,
-  islazyload: true,
-  isAnchor: false,
-  percent: {
-    toc: true,
-    rightside: true,
-  }
-}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  title: 'Hongzhi-Blog',
-  isPost: false,
-  isHome: true,
-  isHighlightShrink: false,
-  isToc: false,
-  postUpdate: '2023-03-06 14:38:27'
-}</script><noscript><style type="text/css">
-  #nav {
-    opacity: 1
-  }
-  .justified-gallery img {
-    opacity: 1
-  }
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Hongzhi · 投资手记</title>
+<link rel="icon" href="/images/keqingtouxiang.jpeg">
+<meta name="description" content="Hongzhi 的个人博客，记录概念轮动、交易复盘、技术与生活随笔。">
+<meta name="theme-color" content="#164c41">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<style>
+*{box-sizing:border-box}body{--g:#10634f;--ink:#1c322e;--mut:#647971;--line:#dbe5e0;margin:0;color:var(--ink);background:#f7f9f6;font:15px/1.7 system-ui,"Microsoft YaHei",sans-serif}button,input,select,textarea{font:inherit;color:inherit;min-width:0}button,a,summary{cursor:pointer}button,a{color:var(--g);background:none;border:none;text-decoration:none;padding:0}button:hover,a:hover{color:#078874}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #ce8844;outline-offset:2px}button{display:inline-flex;align-items:center;justify-content:center;gap:7px}svg{width:18px;height:18px;flex:none;vertical-align:middle;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.between{justify-content:space-between}.mut,small{color:var(--mut);font-size:13px}.wrap{width:min(1100px,94%);margin:auto}
+header{border-bottom:1px solid var(--line);background:white}header>.wrap{height:74px}.logo{font: bold 25px Georgia,serif;letter-spacing:-.8px;gap:10px;color:#153f36}.logo svg{width:33px;height:35px}.logo span{font:14px system-ui;letter-spacing:2px;border-left:1px solid var(--line);padding-left:13px;margin-left:5px}.btn,.primary{padding:8px 16px;border:1px solid var(--line);border-radius:9px;font-size:14px;background:white}.primary{background:var(--g);color:white;border-color:var(--g);font-weight:600}.primary:hover{background:#174b40;color:white}.layout{display:grid;grid-template-columns:minmax(0,1fr) 278px;gap:32px;align-items:start;padding:33px 0 70px}h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:1px}h2{font-size:16px}h3{font-size:18px;font-weight:600}.box{border:1px solid var(--line);border-radius:15px;background:white;overflow:hidden}.composer{margin:18px 0 22px;padding:18px 21px;box-shadow:0 4px 15px #1c462e05;border-color:#cdded5}input,select,textarea{outline:0;border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:white;font-size:14px}input:focus,textarea:focus,select:focus,.search:focus-within{border-color:#47977e;box-shadow:0 0 0 2px #def3e9}input::placeholder,textarea::placeholder{color:#81918a}#ticker{flex:1;width:150px}#kind{background:#edf6f1;color:var(--g);font-weight:600;border-color:transparent}#body{width:100%;border:none;resize:vertical;padding:8px 0;min-height:92px;display:block;box-shadow:none;font-size:16px;margin:8px 0}.divider{border-top:1px solid #edf0ec;padding-top:14px}.extras{display:grid;grid-template-columns:1fr 165px;gap:10px;margin:12px 0}.extras input{width:100%}label{display:block;color:var(--mut);font-size:13px}#extra,#cancel{font-size:14px}.search{display:flex;align-items:center;gap:5px;padding-left:11px;border:1px solid var(--line);background:white;border-radius:20px;color:var(--mut);width:220px}.search input{width:100%;border:0;padding:6px;background:none;box-shadow:none}.tabs{display:flex;gap:20px;border-bottom:1px solid var(--line);overflow:auto}.tabs button{color:var(--mut);padding:7px 2px 13px;white-space:nowrap;border-bottom:2px solid transparent}.tabs .active{color:var(--g);font-weight:bold;border-color:var(--g)}.note{margin:15px 0;padding:20px 22px;overflow-wrap:anywhere}.note p{white-space:pre-wrap;line-height:1.85;margin:10px 0;color:#2b3d37}.tag{color:var(--g);font-size:12px;display:inline-block;padding:2px 9px;border-radius:5px;background:#edf6f1}.tag.blue{background:#eef3fa;color:#475b87}.tag.gold{background:#fcf2e2;color:#986127}.code{font:13px Consolas,monospace;color:var(--mut);letter-spacing:.3px}.review{border-left:3px solid #dfa550;padding:8px 12px;background:#fdf8ed;font-size:14px;color:#815719;margin:12px 0}.actions{font-size:13px;gap:18px;margin-top:12px}.actions button{color:var(--mut)}.actions button:hover{color:var(--g)}.side{display:grid;gap:17px}.panel{padding:18px}.panel h2{margin-bottom:10px}.panel button,.old{width:100%;justify-content:space-between;text-align:left;padding:11px 0;border-bottom:1px solid #edf0ec;color:var(--ink);display:flex;font-size:14px;gap:10px;align-items:center;overflow-wrap:anywhere}.panel button:hover,.old:hover{color:var(--g);background:#f8faf8}.panel button:last-child,.old:last-child{border:none;padding-bottom:1px}.panel button small{flex-shrink:0}.stamp{color:#a0671a;font:13px Consolas,monospace}.hero{background:#164c41;color:white;border:none;position:relative;padding:20px;isolation:isolate}.hero small{color:#c0e1d4}.hero strong{display:block;font:36px/1.4 Georgia,serif}.hero .row{gap:32px;margin-top:18px}.hero .art{width:100%;height:100%;position:absolute;z-index:-1;inset:0;opacity:.45}.empty{text-align:center;padding:45px 15px;color:var(--mut)}#filter{margin-top:14px}#filter button{background:#e3f1ea;border-radius:20px;font-size:13px;padding:4px 12px}.tools{display:flex;gap:15px;font-size:14px}.tools button{font-size:14px}.warn{color:#a44019;background:#ffeed4;padding:8px;text-align:center}#toast{background:#143f36;color:white;position:fixed;left:50%;transform:translateX(-50%);bottom:26px;padding:9px 18px;border-radius:10px;width:max-content;max-width:90%;z-index:10}.side .mut{line-height:1.85}dialog{border:none;border-radius:16px;padding:24px;width:min(480px,92vw);color:inherit}dialog::backdrop{background:#102d2860}dialog p{margin:14px 0;font-size:14px}dialog .row{margin-top:16px}[hidden]{display:none!important}
+@media(max-width:880px){.layout{grid-template-columns:1fr;gap:20px;padding-top:20px}.wrap{max-width:720px}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{display:none}}
+@media(max-width:580px){body{font-size:14px}.wrap{width:92%}header>.wrap{height:60px}.logo{font-size:22px}.logo span,.desktop{display:none}.tools{gap:10px}.search{width:49%}.search input{font-size:13px}h1{font-size:23px}.row{gap:8px}.composer,.note{padding:15px}.extras,.side{grid-template-columns:1fr}.tabs{gap:18px}#when{max-width:100%;flex:1 0 100%}#ticker{width:120px}.btn,.primary{padding:7px 12px}.actions{gap:15px}#extra{font-size:13px}.side .panel{padding:15px}.note h3{font-size:16px}}
+.layout>*,.note button{min-width:0}.note h3{overflow-wrap:anywhere}
+@media(max-width:580px){.tabs{gap:0;justify-content:space-between;flex-wrap:wrap}.tabs button{font-size:13px;padding:7px 1px}.search{width:54%}.actions{gap:16px}.review{line-height:1.8}#state{display:inline;font-size:11px}.composer>.divider{gap:5px}#save{font-size:13px;padding:7px 9px}#extra{font-size:12px}}
+@media(max-width:359px){#state{display:none}.tabs button{font-size:12px}.tools,.tools button{font-size:12px}}
+.visitor #filebar,.visitor #editor,.visitor .actions button,.visitor #tools{display:none}.visitor h1{margin-bottom:10px}.board{margin-top:14px}.theme{background:#edf5ef;padding:5px 11px;margin-top:11px;font-weight:600;border-radius:5px;font-size:14px}.br{display:grid;grid-template-columns:190px 68px 1fr;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #edf1ed;font-size:14px}.br button{justify-content:flex-start;flex-wrap:wrap;overflow-wrap:anywhere}.br .tag{justify-self:start}.reason{font-size:13px;color:#465b55}.tabs{gap:0;justify-content:space-between;flex-wrap:wrap}.tabs button{font-size:14px}#guide{padding:12px;background:#f3f7f3;border-radius:9px;margin-top:10px}#guide pre{white-space:pre-wrap;margin:4px 0;font:13px/1.65 monospace}.calendar{margin:0 0 13px}.calendar input{padding:3px 6px;font-size:13px}#template{font-size:13px}#editor:has(#guide:not([hidden])) textarea{min-height:128px;font-size:14px}.panel #list,.panel #queue{max-height:275px;overflow:auto}
+@media(max-width:670px){.tabs{justify-content:flex-start;gap:0 15px}.tabs button{font-size:13px;padding:6px 0}.br{grid-template-columns:1fr auto;padding:7px}.reason{grid-column:1/-1}.reason:empty{display:none}.tools a{display:none}.calendar{margin:8px 0}.calendar .row{gap:5px}.calendar small{font-size:12px}.composer>.divider{flex-wrap:wrap}.composer #state{display:none}.composer #template{font-size:12px}.composer>.divider>.row{margin-left:auto}}
 
-  #recent-posts time,
-  #post-meta time {
-    display: inline !important
-  }
-</style></noscript><script>(win=>{
-    win.saveToLocal = {
-      set: function setWithExpiry(key, value, ttl) {
-        if (ttl === 0) return
-        const now = new Date()
-        const expiryDay = ttl * 86400000
-        const item = {
-          value: value,
-          expiry: now.getTime() + expiryDay,
-        }
-        localStorage.setItem(key, JSON.stringify(item))
-      },
+.wrap{width:min(1320px,96%)}.layout{grid-template-columns:minmax(0,1fr) 250px;gap:24px}
+.scroll{overflow:auto;max-height:520px;border:1px solid #dce6e0;border-radius:10px;margin:14px 0;scrollbar-width:thin}
+table{width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap;font-size:14px;text-align:left;font-variant-numeric:tabular-nums}
+td,th{padding:10px 12px;border-bottom:1px solid #e7eeea}tr:last-child td{border-bottom:none}th{background:#eaf2ee;color:#395a50;font-weight:600;position:sticky;top:0;z-index:2;font-size:13px}
+th button{color:inherit}th[aria-sort]{background:#daeae2;color:var(--g)}
+.matrix{min-width:725px}.matrix tbody tr:nth-child(2n){background:#f9fbfa}.matrix tbody tr:hover{background:#f0f7f5}
+.matrix td:nth-child(2) button{font-weight:600}.matrix td:nth-child(3) button{color:#526a61}.matrix td:nth-child(7){white-space:normal;min-width:130px}
+.matrix td:nth-child(5),.matrix th:nth-child(5){text-align:right}.rate span{padding:4px 7px;display:block;border-radius:4px;background:linear-gradient(to right,#d9efe6 var(--bar),transparent var(--bar));font-weight:600;color:#105846}
+#guide{padding:0;background:none}.grid{min-width:745px}.grid td{padding:0;border-right:1px solid #e7eeea}.grid input{border:0;background:transparent;padding:10px 9px;width:100%;border-radius:0;box-shadow:none}.grid input:focus{outline:2px solid #3a896e;outline-offset:-2px}.grid td:nth-child(1){width:12%}.grid td:nth-child(2),.grid td:nth-child(3){width:14%}.grid td:nth-child(4){width:8%}.grid td:nth-child(5),.grid td:nth-child(6){width:13%}.grid .remove{width:100%;font-size:18px;color:#946247}.grid th:last-child{width:36px}.grid th{padding:9px}.grid td:last-child{border-right:none}.board .scroll{margin-bottom:4px}
+#guide .row{padding:0 0 12px}.composer:has(#guide:not([hidden])) #body{display:none}.visitor .actions button[data-cmd="dayfile"]{display:inline-flex}
+@media(max-width:1120px){.layout{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{display:none}.wrap{max-width:980px;width:94%}}
+@media(max-width:760px){.side{grid-template-columns:minmax(0,1fr)}.matrix td,.matrix th{padding:8px}.matrix td:nth-child(2),.matrix th:nth-child(2){position:sticky;left:0;background:#f0f6f3;z-index:1}.matrix th:nth-child(2){z-index:3;background:#eaf2ee}.board h3:after{content:'  ·  左右滑动查看';font-size:12px;font-weight:400;color:#647971}.board .row{gap:3px}.board small{font-size:12px}.grid td:nth-child(2){position:sticky;left:0;background:#f0f6f3}.grid th:nth-child(2){left:0;z-index:3}.wrap{width:94%}}
 
-      get: function getWithExpiry(key) {
-        const itemStr = localStorage.getItem(key)
+.folderline{margin:12px 0 4px;font-size:13px;color:var(--mut)}.folderline select{flex:1;max-width:380px;font-size:13px;background:#f7faf8;padding:5px 9px;text-overflow:ellipsis}
+#headline{width:100%;font-size:25px;font-weight:650;margin:10px 0;padding:5px 1px;border:0;box-shadow:none}
+#toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:3px;background:#f3f7f5;padding:7px;border:1px solid var(--line);border-radius:9px;position:sticky;top:0;z-index:3}
+#toolbar button,#toolbar select{font-size:13px;border-radius:5px;padding:5px 7px;min-width:29px;color:#2f5348}#toolbar select{padding:4px}#toolbar button:hover,#toolbar button.on{background:#d5eae0;color:#0d5945}
+#toolbar button[data-act=image]{color:#11624f;background:#dcefe6;font-weight:600}#toolbar [data-act=undo],#toolbar [data-act=redo]{font-size:19px;padding:0 4px}
+.reading{line-height:1.94;font-size:16px;overflow-wrap:anywhere;white-space:pre-wrap}.reading h2{font-size:21px;margin:20px 0 6px;line-height:1.55}.reading h3{font-size:18px;margin:16px 0 5px}.reading blockquote{margin:15px 0;padding:10px 16px;border-left:3px solid #50977d;background:#eff6f2;color:#305c4e}.reading pre{padding:14px;background:#f1f4f3;white-space:pre-wrap;border-radius:8px}.reading img{max-width:100%;height:auto;display:block;margin:12px auto;border-radius:8px;cursor:zoom-in}.reading a{text-decoration:underline}.reading p{margin:7px 0}.reading ul,.reading ol{padding-left:25px;margin:8px 0}mark{color:inherit;background:#ffebaa}.reading hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+#prose{min-height:250px;outline:none;padding:16px 2px}#prose:empty:before{content:attr(data-placeholder);color:#84958f;pointer-events:none}
+#meta{padding:10px 0}.articleTitle{margin-top:13px;font-size:24px;line-height:1.5;overflow-wrap:anywhere}.path{font-size:13px;color:var(--mut);margin-top:8px;display:block;overflow-wrap:anywhere}.toc{background:#f7f9f6;padding:9px 14px;margin:12px 0;border-radius:8px;font-size:14px}.toc button{display:block;text-align:left;margin:6px 0}.toc .sub{padding-left:18px}
+dialog label{margin-top:13px}dialog select,dialog input{display:block;width:100%;margin-top:6px}#newName{flex:1;margin:0}#delDir{color:#9b4b33}#dirStatus{margin-bottom:0}#reader{width:min(850px,95%);padding:20px 30px}#reader>.row{margin-top:0}#zoom{width:fit-content;max-width:96%;padding:12px;text-align:right}#zoom img{display:block;max-width:100%;max-height:82vh;object-fit:contain;margin-top:8px}
+#tree{max-height:425px;overflow:auto;margin-top:8px;font-size:14px}#tree details{padding-left:12px;border-left:1px solid #e3ebe6;margin-left:7px}#tree>details{padding:0;margin:0;border:0}#tree summary,#tree .leaf{display:flex;align-items:center;gap:6px;list-style:none}#tree summary::-webkit-details-marker{display:none}#tree summary:before{content:'›';font-size:19px;color:var(--mut)}#tree details[open]>summary:before{transform:rotate(90deg)}#tree button{width:100%;justify-content:space-between;text-align:left;gap:4px;padding:6px;border-radius:6px;color:#29483e;overflow-wrap:anywhere}#tree button:hover,#tree button.selected{background:#e6f3ed;color:#156955}#tree .leaf{padding-left:14px}#tree .leaf.nested{padding-left:26px}#tree small{font-size:12px;flex:none}.visitor #manageTree,.visitor #organize{display:none}#dirs{padding:16px 18px}#manageTree,#mobileTree{font-size:13px}#mobileTree{display:none}
+@media(max-width:1120px){#mobileTree{display:block}#dirs{grid-column:1/-1}#tree{max-height:320px}}
+@media(max-width:600px){#toolbar{gap:1px;padding:4px}#toolbar button,#toolbar select{font-size:12px;padding:5px}#prose{min-height:220px}#headline{font-size:21px}#reader{padding:15px}#newName{min-width:120px}.folderline{gap:5px}.articleTitle{font-size:21px}.reading h2{font-size:19px}}
 
-        if (!itemStr) {
-          return undefined
-        }
-        const item = JSON.parse(itemStr)
-        const now = new Date()
+#imageControls{font-size:13px;background:#f7f9f6;padding:9px 12px;position:sticky;top:48px;z-index:2}#removePic{color:#ab4932}.reading img[data-width="40"]{width:40%}.reading img[data-width="70"]{width:70%}.reading img[data-width="100"]{width:100%}#prose img{cursor:pointer}#prose img.chosen{outline:3px solid #50977d;outline-offset:2px}
+#tree details details{margin-left:9px;padding-left:13px}#tree details details summary{font-size:13px}#tree .leaf.nested{margin-left:8px;padding-left:20px;border-left:1px solid #e3ebe6}.reading h2,.reading h3{scroll-margin-top:55px}
+@media(max-width:680px){#imageControls{top:96px}}
 
-        if (now.getTime() > item.expiry) {
-          localStorage.removeItem(key)
-          return undefined
-        }
-        return item.value
-      }
-    }
-  
-    win.getScript = url => new Promise((resolve, reject) => {
-      const script = document.createElement('script')
-      script.src = url
-      script.async = true
-      script.onerror = reject
-      script.onload = script.onreadystatechange = function() {
-        const loadState = this.readyState
-        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-        script.onload = script.onreadystatechange = null
-        resolve()
-      }
-      document.head.appendChild(script)
-    })
-  
-    win.getCSS = (url,id = false) => new Promise((resolve, reject) => {
-      const link = document.createElement('link')
-      link.rel = 'stylesheet'
-      link.href = url
-      if (id) link.id = id
-      link.onerror = reject
-      link.onload = link.onreadystatechange = function() {
-        const loadState = this.readyState
-        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-        link.onload = link.onreadystatechange = null
-        resolve()
-      }
-      document.head.appendChild(link)
-    })
-  
-      win.activateDarkMode = function () {
-        document.documentElement.setAttribute('data-theme', 'dark')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
-        }
-      }
-      win.activateLightMode = function () {
-        document.documentElement.setAttribute('data-theme', 'light')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
-        }
-      }
-      const t = saveToLocal.get('theme')
-    
-          if (t === 'dark') activateDarkMode()
-          else if (t === 'light') activateLightMode()
-        
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        if (asideStatus === 'hide') {
-          document.documentElement.classList.add('hide-aside')
-        } else {
-          document.documentElement.classList.remove('hide-aside')
-        }
-      }
-    
-    const detectApple = () => {
-      if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
-        document.documentElement.classList.add('apple')
-      }
-    }
-    detectApple()
-    })(window)</script><link rel="stylesheet" href="/css/footer.css"><link rel="stylesheet" href="/css/headphoto.css"><link rel="stylesheet" href="/css/lete.css"><meta name="generator" content="Hexo 6.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/images/littlebao.gif" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">2</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">3</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><hr/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> 文章</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> 生活</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> 电影</span></a></li><li><a class="site-page child" href="/gallery/"><i class="fa-fw fa-solid fa-images"></i><span> 图库</span></a></li><li><a class="site-page child" href="/books/"><i class="fa-fw fa-solid fa-book"></i><span> 阅读</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 链接</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="full_page" id="page-header" style="background-image: url('https://gcore.jsdelivr.net/gh/wssf14/image/shenhe.png')"><nav id="nav"><span id="blog-info"><a href="/" title="Hongzhi-Blog"><span class="site-name">Hongzhi-Blog</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> 文章</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> 生活</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> 电影</span></a></li><li><a class="site-page child" href="/gallery/"><i class="fa-fw fa-solid fa-images"></i><span> 图库</span></a></li><li><a class="site-page child" href="/books/"><i class="fa-fw fa-solid fa-book"></i><span> 阅读</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 链接</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="site-info"><h1 id="site-title">Hongzhi-Blog</h1><div id="site-subtitle"><span id="subtitle"></span></div></div><div id="scroll-down"><i class="fas fa-angle-down scroll-down-effects"></i></div></header><main class="layout" id="content-inner"><div class="recent-posts" id="recent-posts"><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2023/03/02/php/" title="php基础概念">php基础概念</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time class="post-meta-date-created" datetime="2023-03-02T01:12:07.000Z" title="发表于 2023-03-02 09:12:07">2023-03-02</time><span class="article-meta-separator">|</span><i class="fas fa-history"></i><span class="article-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2023-03-06T06:38:18.900Z" title="更新于 2023-03-06 14:38:18">2023-03-06</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/php/">php</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/php/">php</a><span class="article-meta-link">•</span><a class="article-meta__tags" href="/tags/%E5%90%8E%E7%AB%AF/">后端</a></span></div><div class="content">静态网页
-每个网页都是一个独立文件。
-静态网页没有数据库支持。
-交互性较差。
-
-动态网页
-交互性：根据用户选择和要求，动态改变和响应。
-自动更新。
-因人因时而变。
+#cycleOpen{padding:7px 14px;background:#155645;color:white;border-radius:9px;font-size:14px}#cycle{width:min(1250px,96vw);max-width:96vw;max-height:95dvh;padding:0;background:#f4f7f5;color:#1c3430;overscroll-behavior:contain}
+#cycle .row{margin-top:0}#cycle p{margin:0}#cycle header{position:sticky;top:0;z-index:6;padding:16px 25px}#cycle h2{font-size:21px;letter-spacing:.4px}#cycle h3{font-size:17px}#cyContent{padding:20px 24px}#cyViews{display:flex;gap:5px;background:#eef2ef;padding:4px;border-radius:9px}#cyViews button{color:#4f6960;font-size:14px;padding:6px 14px;border-radius:6px}#cyViews .sel{background:white;box-shadow:0 1px 4px #10312815;color:#14624f;font-weight:600}#cycle .cyHint{font-size:13px;color:#5c726b;margin:7px 0 12px}#cycle select{display:inline-block;width:auto;margin:0;max-width:100%}
+#cycle .cyPanel{background:white;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:12px 0}#cycle .cyBar{gap:8px}#cycle .cyBar select{font-size:13px;padding:6px 9px}#cycle .cyScroll{overflow:auto;max-height:50vh;margin-top:12px;border:1px solid #e1ebe6;border-radius:10px}#cycle table{width:100%;font-size:14px;min-width:800px}#cycle table th,#cycle table td{padding:8px 12px;line-height:1.55}
+#cycle .heat td,#cycle .heat th{text-align:center;border-right:1px solid #edf1ef}#cycle .heat td{padding:3px}#cycle table th:first-child,#cycle table td:first-child{position:sticky;left:0;z-index:1;background:#fff;text-align:left;padding-left:13px}#cycle table th:first-child{background:#eaf2ee;z-index:3}
+#cycle .heat th button{color:inherit;font-size:13px}#cycle .heat th.current{color:#fff;background:#175f4f}#cycle .heat td button.cell{display:block;width:100%;min-width:88px;border-radius:5px;color:#154b3e;font-size:13px;padding:7px;line-height:1.55}#cycle .cell small{display:block;color:inherit;font-size:12px;font-variant-numeric:tabular-nums}#cycle .cell.sel{outline:2px solid #155e50;outline-offset:-2px;font-weight:600}
+#cycle .heat .focus td:first-child{box-shadow:inset 4px 0 #1c715b;font-weight:bold;background:#f1f7f3}#cycle .heat .focus td:first-child button{font-weight:bold}
+.cySummary{display:grid;grid-template-columns:1.35fr 1fr;gap:12px}#cycle .cySummary .cyPanel{margin:0}.cyStats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:15px 0}.cyStats b{display:block;font:600 24px/1.4 system-ui;color:#155b4b}.cyStats small{font-size:12px}#cycle .cyCall{padding:11px 14px;background:#f5f8f6;border-radius:9px;font-size:14px;line-height:1.8;margin-top:9px}.cyLabel{display:inline-block;padding:2px 10px;background:#def1e9;border-radius:5px;font-size:13px;color:#135b46}.cyLabel.warm{background:#faedda;color:#9a5814}.cyLabel.cool{background:#e4ebf7;color:#456396}.cyLabel.fade{background:#ecefef;color:#62706f}
+.cyRoles{display:grid;grid-template-columns:70px 1fr;align-items:start;gap:9px 14px;margin:12px 0;font-size:14px}.cyRoles span{text-align:center}.cyRoles div{overflow-wrap:anywhere}
+#cycle .cyFields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px}#cycle .cyFields :is(select,input){display:block;width:100%;margin-top:3px}#cycle .cyFields label{margin:0}
+#cycle .cyCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}#cycle .cyCards .cyPanel{margin:0}.cyCards .cyRoles{border-top:1px solid var(--line);padding-top:14px}.cyCards h3{font-size:18px}#cycle .cyEmpty{padding:38px 15px;text-align:center;color:var(--mut)}#cycle .cyX{font-size:22px;width:32px}#cyViews [hidden]{display:none}
+@media(max-width:950px){.cySummary{grid-template-columns:1fr}#cycle .cyCards{grid-template-columns:repeat(2,minmax(0,1fr))}#cycle header{padding:10px 14px}#cyContent{padding:10px 12px}#cycle .cyPanel{padding:13px}#cycle .cyFields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:670px){#cycle{width:100%;max-width:100%;max-height:100dvh;border-radius:0}#cycle h2{font-size:17px}#cycle header{gap:5px}#cycle .cyCards{grid-template-columns:1fr}#cyViews{order:4;flex:1 0 100%}#cyViews button{flex:1;padding:6px 4px;font-size:13px}#cycle .cyStats{gap:6px}#cycle .cyStats b{font-size:19px}#cycle .cyStats small{font-size:11px}#cycleOpen{font-size:12px;padding:5px 8px}.tools{gap:7px}.tools button{font-size:12px}.logo{font-size:18px;gap:4px}.logo svg{width:24px}#cycle .cyBar select{font-size:12px}#cycle .cyHint{font-size:12px}#cycle .heat td button.cell{min-width:68px}#cycle .heat td:first-child{min-width:87px}#cycle table th,#cycle table td{padding:7px 8px}#cycle .heat{min-width:100%}}
+@media(max-width:375px){header .tools svg,.logo svg{display:none}}
 
 
-动态网页URL后缀有标志性符号“?”
-
-PHP语法初步PHP是一种运行在服务器端的脚本语言，可以嵌入到html中。
-PHP代码标记
-基本弃用(要使用，需要再配置文件中开启)
-ASP标记 1&lt;% php代码 %&gt;
-段标记 1&lt;? pbp代码 ?&gt;
-
-
-脚本标记1&lt;script language=&quot;php&quot;&gt;php代码&lt;/script&gt;
-标准标记(常用)1&lt;?php php代码?&gt;
-
-PHP注释
-行注释：&#x2F;&#x2F; 或 :
-块注释：&#x2F;*  注释内容  *&#x2F;
-
-PHP语句分隔符英文分号“;”
-PHP变量
-php变量名字必须以“$”开头
-123456$var;$var=1;echo $var;//删除变量,释放内存unset($var);
-字母、数字、下划线“_”构成，但不能以数字开头。支持中文，但不建议使用。
-
-预 ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2023/02/12/yuanshen/" title="yuanshen">yuanshen</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time class="post-meta-date-created" datetime="2023-02-12T12:01:16.000Z" title="发表于 2023-02-12 20:01:16">2023-02-12</time><span class="article-meta-separator">|</span><i class="fas fa-history"></i><span class="article-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2023-02-21T01:55:35.038Z" title="更新于 2023-02-21 09:55:35">2023-02-21</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E6%B8%B8%E6%88%8F/">游戏</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/%E5%8E%9F%E7%A5%9E/">原神</a></span></div><div class="content">什么是原神在《原神》里，玩家将扮演一位名为「旅行者」的神秘角色，在异世界旅途中被陌生的神明拦截，苏醒后踏上寻访七神的冒险之旅。在未知的旅行中，玩家将邂逅琴、丽莎、安柏等众多性格各异、能力独特的同伴，与他们共同击败强敌，找回失散的亲人—— 同时，逐步发掘「原神」的真相  
-
-
-
+#fourOpen{background:#19584c;color:#fff;border-radius:9px;padding:7px 14px}#cycleOpen{background:#e9f2ee;color:#165144}
+#four{max-width:98vw;width:min(1340px,97vw);padding:0;max-height:96dvh;border-radius:18px;overscroll-behavior:contain;background:#f5f7f6;color:#19352f}
+#four .row{margin-top:0}#four p{margin:0;line-height:1.8}#four h2{font-size:22px;letter-spacing:1px}#four h3{font-size:17px}
+#four header{padding:15px 24px;position:sticky;top:0;z-index:5}#four header nav{display:flex;gap:5px;padding:4px;border-radius:9px;background:#f0f3f1}#four header nav button{font-size:14px;padding:6px 14px;color:#5a6a64;border-radius:7px}#four header nav .pressed{background:white;color:#165b4e;box-shadow:0 1px 4px #183d301c;font-weight:600}
+#fourBody{padding:17px 24px 24px}#four .fy{font-size:12px;color:#995619;background:#fff1d9;padding:4px 9px;border-radius:5px}
+.fmut{color:#647870;font-size:13px}.fbox{border:1px solid #dce6e0;border-radius:13px;background:white;padding:17px;min-width:0}.fsectors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:13px 0 19px}
+.fsectors button{text-align:left;display:block;font-size:14px;color:#243e36}.fsectors button:hover,.fsectors button.picked{border-color:#27836c;box-shadow:0 0 0 1px #27836c}
+#four .fline{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}.fsectors b{font-size:17px}
+.fspark{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:12px 0}.fspark span{display:flex;align-items:center;justify-content:center;height:36px;border-radius:5px;font-size:14px;background:linear-gradient(0deg,#d5eae2 var(--v),#f1f6f3 var(--v));font-weight:600;font-variant-numeric:tabular-nums}
+.fcols{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(325px,1fr);gap:14px;align-items:start}
+#four .fbar{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}#four .fbar button{color:#39554a;padding:5px 9px;border-radius:6px;background:#f2f5f3;font-size:13px}#four .fbar .pressed{background:#165b4c;color:white}
+#four .fscroll{overflow:auto;max-height:455px;border:1px solid #e6ede9;border-radius:9px}
+#four th,#four td{padding:9px 8px;line-height:1.55;font-size:13px}#four th{background:#edf3ef}#four td:first-child,#four th:first-child{position:sticky;left:0;background:#f7faf8;z-index:1}#four th:first-child{z-index:3;background:#edf3ef}
+#four tr[data-stock]{cursor:pointer}#four tr[data-stock]:hover td,#four tr.focus td{background:#edf7f2}#four tr.focus td:first-child{box-shadow:inset 3px 0 #176554}
+#four td button{font-weight:600}#four td small{display:block;font-size:11px}.fflag{font-size:12px;font-weight:500;background:#e2f1ea;color:#11654e;display:inline-block;padding:3px 7px;border-radius:5px;white-space:nowrap}.fflag.risk{background:#faeae6;color:#96513f}.fflag.bounce{background:#e9effb;color:#37588f}.fflag.other{background:#f0f1ef;color:#536760}
+.ftrace{display:inline-flex;gap:3px}.ftrace i{font-style:normal;display:inline-block;width:24px;text-align:center;border-radius:4px;padding:4px 0;font-size:12px;background:#f1f2f1;color:#697770}.ftrace i.hit{background:#d7eee3;color:#185c49;font-weight:bold}.ftrace i.back{background:#f8e6d2;color:#9c6428}
+#four .fbox p.fmut{font-size:12px;margin-top:9px}.fdetail{border-top:3px solid #1d6755}.fdetail .ftags{display:flex;gap:5px;flex-wrap:wrap;margin:7px 0 12px}
+.fdetail .ftags button{padding:3px 7px;border:1px solid #d8e6df;border-radius:6px;font-size:12px}
+.fdetail section{font-size:14px;margin:11px 0}.fdetail section b{display:block;font-size:13px;color:#12624d;margin-bottom:3px}.fdetail section.neg b{color:#995437}.fdetail .fcheck{padding:10px 12px;border-radius:8px;background:#f1f6f3}.fdetail .fcheck section{margin:3px 0 9px}.fdetail .fcheck section:last-child{margin:0}
+#four input{display:inline-block;margin:0;width:165px;padding:5px 8px;font-size:13px}
+.fguide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}.fguide h3{margin:0 0 8px}.fguide .fbox p{margin-top:7px!important}
+@media(max-width:1100px){.fcols{grid-template-columns:minmax(0,1fr)}#four .fscroll{max-height:365px}}
+@media(max-width:760px){header>.wrap{height:auto;min-height:64px;gap:6px;padding:10px 0}header .tools{gap:5px}#cycleOpen,#fourOpen{padding:5px 7px;font-size:12px}header .tools svg{display:none}#four{max-width:100%;width:100%;max-height:100dvh;border-radius:0}#four header{padding:10px 12px;gap:6px}#four header nav{order:4;flex:1 0 100%}#four header nav button{flex:1;padding:6px;font-size:13px}#four h2{font-size:18px}#fourBody{padding:12px}.fguide{grid-template-columns:1fr}.fsectors{display:flex;overflow:auto;padding:3px;margin:6px 0 10px}.fsectors button{min-width:75vw;padding:12px}.fspark{margin:7px 0}.fbox{padding:12px}#four .fbar{margin:7px 0}#four .fline{gap:6px}#four .fscroll{max-height:300px}.fmut{font-size:12px}#four td,#four th{font-size:12px}.fdetail{scroll-margin-top:126px}}
+@media(max-width:510px){header>.wrap .tools{width:100%;justify-content:space-between}.tools #fourOpen,.tools #cycleOpen{font-size:13px;padding:6px 12px}}
 
 
-我也勉强算是原神的老玩家了，1.6卡池入的坑（优菈）
-UID:185799858不肝不氪不原神~  
-3.33.3卡池感觉流浪者会飞挺帅的，新机制很新鲜，抽了但是没练，贡献了几个相遇之缘。
-3.43.4卡池夜阑和胡桃我都想要，但更想要护摩之杖，运气不错第一次出了双黄，两个护摩。但是没原石抽胡桃一命了，在xp面前还是只能先牺牲夜天后了。 
-1.第一期 海哥 魈 （瑶瑶）2.第二期 胡桃 夜兰3.武器池子角色各自的专武4.活动 海灯节大活动包含4个子活动&#x2F;演武传心&#x2F;蔷薇再开时&#x2F;璃月自选4星角色&#x2F;富贵登门（签到10连海灯节答谢活动(邮件发3纠缠)&#x2F;鬼兜虫斗虫5.新增两个长篇世界大任务6.新皮肤 丽莎（免费） 神里凌华（氪金)（我不太喜欢凌华新皮，我永远喜欢刻晴）
+.welcome{background:linear-gradient(115deg,#103f38,#1d6353);color:white;position:relative;overflow:hidden;isolation:isolate;padding:30px 38px;margin:24px auto 0;border-radius:18px;width:min(1320px,96%)}.welcome svg{stroke:none;mask-image:linear-gradient(to right,transparent,#000 32%);position:absolute;right:0;top:0;width:50%;height:100%;z-index:-1}.welcome .eyebrow{letter-spacing:2px;color:#c2e7d6;font-size:12px}.welcome h1{font-size:34px;letter-spacing:2px;margin:4px 0}.welcome p{color:#d6eae2}.welcome .row{margin-top:20px}.welcome button{color:white;border:1px solid #87b5a4;border-radius:8px;padding:7px 14px;font-size:14px}.welcome button:first-child{background:#edf7ee;color:#124a3d}.welcome button:hover{background:#b9e3d1;color:#103d33}#liveInfo{font-size:13px;color:#526e62;margin-top:11px}.layout{padding-top:17px}#writeLink,#publishOpen{background:#146651;color:white;padding:7px 14px;border-radius:8px}#heading{font-size:23px}#heading+.search{width:min(48%,290px)}#heading{margin-bottom:0}.calendar{margin:15px 0 12px}.tabs{gap:6px 12px}.tabs button{padding:8px 1px}
+.legacyArticle a{font-size:20px;font-weight:650;display:block;line-height:1.6;margin:10px 0 6px}.legacyArticle a span{float:right;font-weight:400;font-size:15px}.legacyArticle .snippet{color:#5c716a;font-size:14px;line-height:1.8}.legacyArticle{padding:19px 23px}.legacyArticle time{font-size:13px;color:#647970;font-variant-numeric:tabular-nums}
+#pubBox{width:min(560px,94vw)}#pubBox select,#pubBox textarea{width:100%}#pubBox textarea{font:13px monospace;min-height:110px;overflow-wrap:anywhere}.visitor #publishOpen,.visitor #filebar,.readerHeader #visit,.visitor #snapshot,.visitor #tools,.visitor .hero{display:none}.visitor #readFour,.visitor #readCycle{display:inline-flex}.visitor .side{gap:14px}.readerHeader #cycleOpen,.readerHeader #fourOpen{display:none}.visitor #dirs{border-top:3px solid #146651}.visitor #editor{display:none}.side small{overflow-wrap:anywhere}
+@media(max-width:1120px){.welcome{width:94%;max-width:980px}.welcome svg{opacity:.6;width:45%}.visitor .side{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.welcome{padding:20px 19px;margin-top:12px}.welcome svg{opacity:.26;width:67%;height:78%}.welcome h1{font-size:26px}.welcome p{font-size:13px;max-width:245px;line-height:1.8}.visitor .side{grid-template-columns:minmax(0,1fr)}.welcome button{font-size:13px}.legacyArticle{padding:16px}#heading{font-size:19px}.readerHeader>.wrap .tools{width:auto;gap:10px}.readerHeader>.wrap .tools a{display:inline-flex}.readerHeader>.wrap{flex-wrap:nowrap}.readerHeader .logo span{display:none}#writeLink,#publishOpen{font-size:13px;padding:6px 9px}.readerHeader .logo{font-size:21px}.readerHeader .logo svg{display:block}.tabs{justify-content:flex-start;gap:2px 16px}.tabs button{font-size:13px}}
 
- ...</div></div></div><nav id="pagination"><div class="pagination"><span class="page-number current">1</span></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/images/littlebao.gif" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Hongzhi Zou</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">2</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">3</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/wssf14"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">这是Hongzhi的小世界！</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2023/03/02/php/" title="php基础概念">php基础概念</a><time datetime="2023-03-02T01:12:07.000Z" title="发表于 2023-03-02 09:12:07">2023-03-02</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2023/02/12/yuanshen/" title="yuanshen">yuanshen</a><time datetime="2023-02-12T12:01:16.000Z" title="发表于 2023-02-12 20:01:16">2023-02-12</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline">
-            <i class="fas fa-folder-open"></i>
-            <span>分类</span>
-            
-            </div>
-            <ul class="card-category-list" id="aside-cat-list">
-            <li class="card-category-list-item "><a class="card-category-list-link" href="/categories/php/"><span class="card-category-list-name">php</span><span class="card-category-list-count">1</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E6%B8%B8%E6%88%8F/"><span class="card-category-list-name">游戏</span><span class="card-category-list-count">1</span></a></li>
-            </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>标签</span></div><div class="card-tag-cloud"><a href="/tags/php/" style="font-size: 1.15em; color: rgb(75, 169, 189)">php</a><a href="/tags/%E5%90%8E%E7%AB%AF/" style="font-size: 1.15em; color: rgb(150, 140, 22)">后端</a><a href="/tags/%E5%8E%9F%E7%A5%9E/" style="font-size: 1.15em; color: rgb(27, 146, 47)">原神</a></div></div><div class="card-widget card-archives"><div class="item-headline"><i class="fas fa-archive"></i><span>归档</span></div><ul class="card-archive-list"><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2023/03/"><span class="card-archive-list-date">三月 2023</span><span class="card-archive-list-count">1</span></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2023/02/"><span class="card-archive-list-date">二月 2023</span><span class="card-archive-list-count">1</span></a></li></ul></div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>网站资讯</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章数目 :</div><div class="item-count">2</div></div><div class="webinfo-item"><div class="item-name">已运行时间 :</div><div class="item-count" id="runtimeshow" data-publishDate="2023-02-12T16:00:00.000Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总字数 :</div><div class="item-count">2.7k</div></div><div class="webinfo-item"><div class="item-name">本站访客数 :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总访问量 :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">最后更新时间 :</div><div class="item-count" id="last-push-date" data-lastPushDate="2023-03-06T06:38:27.706Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2023 By Hongzhi Zou</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div><div class="footer_custom_text">高筑墙，广积粮，缓称王。</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="translateLink" type="button" title="简繁转换">简</button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/js/tw_cn.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload/dist/lazyload.iife.min.js"></script><div class="js-pjax"><script>window.typedJSFn = {
-  init: (str) => {
-    window.typed = new Typed('#subtitle', Object.assign({
-      strings: str,
-      startDelay: 300,
-      typeSpeed: 150,
-      loop: true,
-      backSpeed: 50,
-    }, null))
-  },
-  run: (subtitleType) => {
-    if (true) {
-      if (typeof Typed === 'function') {
-        subtitleType()
-      } else {
-        getScript('https://cdn.jsdelivr.net/npm/typed.js@latest/lib/typed.min.js').then(subtitleType)
-      }
-    } else {
-      subtitleType()
-    }
-  }
+</style>
+<body class="visitor">
+<header><div class="wrap row between">
+<button class="row logo" id="home"><svg viewBox="0 0 36 38"><rect x="2" y="1" width="32" height="36" rx="8" fill="#146651" stroke="none"/><path d="M11 10v18m14-18v18M11 22l6-6 3 3 5-5" stroke="white" stroke-width="2.4"/></svg>Hongzhi<span>投资手记</span></button>
+<div class="tools"><button id="fourOpen">四日观察</button><button id="cycleOpen">主线龙头</button><button id="visit">本机预览</button><a class="row" href="/legacy/" target="_blank" rel="noopener">旧博客 ↗</a><a id="writeLink" href="/?write=1">写作</a><button id="publishOpen">准备发布</button><button id="tools"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>数据管理</button></div></div></header>
+<section class="welcome" hidden id="welcome">
+<div><span class="eyebrow">HONGZHI · 投资手记</span>
+<h1>从涨停到复盘</h1>
+<p>按概念追踪板块轮动，回看每一次判断和后续表现。</p>
+<div class="row"><button id="readFour">四日观察 <span>↗</span></button><button id="readCycle">主线龙头 <span>↗</span></button></div>
+</div>
+<svg aria-hidden="true" viewBox="0 0 480 222" preserveAspectRatio="xMaxYMid meet"><defs><pattern id="gridpaper" width="40" height="36" patternUnits="userSpaceOnUse"><path d="M0 36V0H40" stroke="#b7e9d6" opacity=".13" fill="none"/></pattern><linearGradient id="wash" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#a9f3d0" stop-opacity=".25"/><stop offset="1" stop-color="#a9f3d0" stop-opacity="0"/></linearGradient></defs><rect width="480" height="222" fill="url(#gridpaper)"/><path d="M0 185 65 156 117 165 172 99 216 127 271 73 319 93 377 46 439 62 480 27V222H0Z" fill="url(#wash)"/><path d="M0 185 65 156 117 165 172 99 216 127 271 73 319 93 377 46 439 62 480 27" stroke="#a7e3c5" stroke-width="2"/><path d="M0 146C91 188 151 163 207 143S364 66 480 122" stroke="#d7bb7f" stroke-dasharray="4 5"/><g fill="#dcf7db" stroke="#376d58" stroke-width="3"><circle cx="172" cy="99" r="5"/><circle cx="271" cy="73" r="5"/><circle cx="377" cy="46" r="6"/></g></svg>
+</section>
+<div class="wrap" id="liveInfo" role="status">正在读取公开归档…</div>
+<div id="warning" class="warn" hidden></div>
+<main class="wrap layout">
+<section>
+<div class="row between"><h1 id="heading">我的记录</h1><div class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M16 16l5 5"/></svg><input type="search" id="search" placeholder="搜索文章或股票" aria-label="搜索记录"></div></div>
+<div id="filebar" class="row divider" hidden><small id="labelFile"></small><button id="writeFile" class="btn">写入文件</button><button id="leaveFile" class="mut">退出文件模式</button></div><form id="editor" class="box composer">
+<div class="row"><select id="kind" aria-label="记录类型"><option>涨停归档</option><option>判断决策</option><option>操作记录</option><option>个股跟踪</option><option>技巧方法</option><option>交易复盘</option><option>市场笔记</option><option>随笔</option></select>
+<input id="ticker" placeholder="股票名称或代码" aria-label="股票名称或代码" list="symbols" maxlength="60" autocomplete="off"><datalist id="symbols"></datalist>
+<input type="date" required aria-label="记录日期" id="when"></div>
+<div class="row folderline"><span>归档到</span><select id="folder" aria-label="归档目录"></select><button id="organize" type="button">管理目录</button></div>
+<section id="longform" hidden>
+<input id="headline" maxlength="140" placeholder="文章标题" aria-label="文章标题">
+<div id="toolbar" role="toolbar" aria-label="正文工具">
+<select id="format" aria-label="段落样式"><option value="">段落样式</option><option value="p">正文</option><option value="h2">一级标题</option><option value="h3">二级标题</option><option value="blockquote">引用</option><option value="pre">代码块</option></select>
+<button type="button" data-act="bold" title="加粗"><b>B</b></button><button type="button" data-act="italic" title="斜体"><i>I</i></button><button type="button" data-act="underline" title="下划线"><u>U</u></button><button type="button" data-act="strikeThrough" title="删除线"><s>S</s></button><button type="button" data-act="mark" title="高亮"><mark>高亮</mark></button>
+<button type="button" data-act="insertUnorderedList">• 列表</button><button type="button" data-act="insertOrderedList">1. 编号</button>
+<button type="button" data-act="link">链接</button><button type="button" data-act="image"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m4 17 4-4 3 3 5-6 5 6"/></svg>图片</button>
+<button type="button" data-act="insertHorizontalRule">分隔线</button><button type="button" data-act="removeFormat">清除格式</button>
+<button type="button" data-act="undo" title="撤销">↶</button><button type="button" data-act="redo" title="重做">↷</button></div>
+<input type="file" id="picture" accept="image/png,image/jpeg,image/webp" multiple hidden>
+<div id="imageControls" class="row" hidden><small>已选中插图</small><button type="button" data-width="40">小图</button><button type="button" data-width="70">中图</button><button type="button" data-width="100">全宽</button><button type="button" id="removePic">移除图片</button><button type="button" id="donePic">完成</button></div>
+<div id="prose" class="reading" contenteditable="true" role="textbox" aria-label="图文正文" aria-multiline="true" data-placeholder="开始写作，或直接粘贴截图…"></div>
+<div class="row between mut" id="meta"><span id="metrics"></span><button id="proof" type="button">预览文章 ↗</button></div>
+</section>
+<div id="guide" class="mut" hidden>
+<div class="scroll"><table class="grid" aria-label="填写涨停股"><thead><tr><th>代码</th><th>名称</th><th>题材</th><th>连板</th><th>换手率 (%)</th><th>首次封板</th><th>涨停原因</th><th></th></tr></thead><tbody id="cells"></tbody></table></div>
+<div class="row between"><div class="row" style="padding:0"><button type="button" id="add">＋ 添加行</button><button type="button" id="fileDay">打开单日 JSON</button><input type="file" id="pickDay" accept=".json" hidden></div><span id="parse"></span></div></div><textarea id="body" rows="3" required placeholder="今天看到了什么？写一句自己的判断…" aria-label="正文"></textarea>
+<div class="extras" hidden id="extras"><label>资料来源<input id="source" type="url" placeholder="https://" pattern="https?://.+"></label><label>复盘日期<input type="date" id="due"></label><label style="grid-column:1/-1">下次要验证什么<input id="question" placeholder="例如，下一季回款是否有改善？"></label></div>
+<div class="row between divider"><button type="button" id="template">插入模板</button><button type="button" id="extra" aria-expanded="false">＋ 来源与复盘</button><div class="row"><small id="state" class="desktop">仅保存在本机</small><button type="button" id="cancel" hidden>取消</button><button class="primary" id="save">保存记录</button></div></div>
+</form>
+<div class="calendar row between"><div class="row"><label for="day">按日查阅</label><input id="day" type="date"><button id="resetday" class="mut">全部日期</button></div><button id="mobileTree">浏览目录 ↓</button><small id="hint">本地试写 · 尚未发布</small></div><nav class="tabs" id="tabs"></nav><div id="filter" class="row" hidden></div>
+<div id="feed"></div>
+</section>
+<aside class="side">
+<div class="box hero">
+<svg viewBox="0 0 280 160" preserveAspectRatio="none" class="art" id="art"></svg>
+<small id="today"></small><div class="row"><div><strong id="total"></strong><small>条记录</small></div><div><strong id="stocks"></strong><small>只股票</small></div><div><strong id="pending"></strong><small>待复盘</small></div></div>
+</div>
+<section class="box" id="dirs"><div class="row between"><h2>文章目录</h2><button id="manageTree">管理</button></div><div id="tree"></div></section>
+<div class="panel box"><h2>个股档案</h2><div id="list"></div></div>
+<div class="panel box"><h2>复盘清单</h2><div id="queue"></div></div>
+<div class="panel box"><h2>旧站归档</h2><a class="old" target="_blank" rel="noopener" href="https://wssf14.github.io/2023/03/02/php/">php基础概念<small>2023.03.02 ↗</small></a><a class="old" target="_blank" rel="noopener" href="https://wssf14.github.io/2023/02/12/yuanshen/">yuanshen<small>2023.02.12 ↗</small></a></div>
+<div class="mut">Hongzhi · 投资手记</div>
+</aside></main>
+<dialog id="organizer"><div class="row between"><h2>管理目录</h2><button data-dismiss>完成</button></div>
+<p>选择目录后新建下级目录，也可以重命名或移动整组文章。</p>
+<label>当前目录<select id="currentDir"></select></label>
+<div class="row"><input id="newName" placeholder="新目录名称" maxlength="40"><button class="primary" id="createDir">新建子目录</button></div>
+<div id="dirChanges"><label>目录名称<input id="renameTo" maxlength="40"></label><label>上级目录<select id="moveTo"></select></label>
+<div class="row between"><button id="delDir">删除空目录</button><button id="updateDir" class="btn">保存修改</button></div></div>
+<p class="mut" id="dirStatus" role="status"></p></dialog>
+<dialog id="reader"><div class="row between"><small id="crumb"></small><button data-dismiss>关闭 ×</button></div><article id="proofBody"></article></dialog>
+<dialog id="zoom"><button data-dismiss>关闭 ×</button><img alt="文章插图大图"></dialog>
+<dialog id="hyper"><h2>插入链接</h2><label>显示文字<input id="anchorText"></label><label>网址<input type="url" id="address" placeholder="https://"></label><div class="row between"><button data-dismiss>取消</button><button class="primary" id="makeLink">插入</button></div></dialog>
+<dialog id="four">
+<header class="row between"><div class="row"><h2>四日涨停观察</h2><span class="fy">虚构演示</span></div><nav><button data-page="pool">概念与个股</button><button data-page="rule">判断方法</button><button data-page="audit">次日验证</button></nav><button class="cyX" aria-label="关闭四日观察" data-dismiss>×</button></header>
+<div id="fourBody"></div></dialog>
+<dialog id="cycle">
+<header class="row between"><h2>主线龙头梳理</h2><div id="cyViews"><button data-cy="mine">涨停归档</button><button data-cy="demo">周期演示</button></div><button class="cyX" aria-label="关闭周期面板" data-dismiss>×</button></header>
+<div id="cyContent"></div></dialog>
+<dialog id="pubBox"><div class="row between"><h2>准备发布</h2><button data-dismiss>关闭 ×</button></div>
+<p id="pubStatus" role="status"></p><section id="pubActions" hidden><select id="pubSelect" aria-label="选择发布记录"></select><p id="pubAction"></p><textarea readonly id="pubText" aria-label="准备提交的文件"></textarea>
+<div class="row"><button id="copyPublish" class="primary">复制文件内容</button><a class="btn" target="_blank" rel="noopener" href="https://github.com/wssf14/wssf14.github.io/edit/main/journal/records.json">去 GitHub 提交 ↗</a></div>
+<p>仅仓库写入者可提交。在 GitHub 编辑区全选替换，核对变更并提交。若其他设备已更新仓库，请关闭此窗口后重试。</p><button id="downloadPublish">下载 records.json</button></section></dialog>
+<dialog id="manage"><div class="row between"><h2>数据管理</h2><button id="close">关闭 ×</button></div><p>默认保存到浏览器，未加密。清理浏览器数据、移动文件或切换设备可能导致记录不可见。请妥善保管备份。</p><div class="row"><button class="primary" id="backup">导出 JSON 备份</button><button class="btn" id="restore">导入备份</button><input type="file" accept=".json" hidden id="upload"><button class="btn" id="snapshot" hidden>导出静态博客</button><button class="btn" id="export">导出 Markdown</button></div><div id="fileOptions"><p>桌面文件模式支持读写完整 JSON。打开文件后独立编辑，保存记录后再点「写入文件」。刷新后需重新打开文件，草稿不会写入。</p><div class="row"><button class="btn" id="newFile">另存为新文件</button><button class="btn" id="openFile">打开完整 JSON</button></div></div><p>导入会合并记录，保留本地的同编号记录。导出包含当前所有已保存的记录，不含未保存的草稿。</p><button id="clear">清除示例记录</button></dialog>
+<div role="status" id="toast" hidden></div>
+<script>
+const reader=new URLSearchParams(location.search).get('write')!=='1'
+document.body.classList.toggle('visitor',reader)
+const embedded=null
+const $=id=>document.getElementById(id), h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const date=(n=0)=>{let d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+const sample=[]
+let folders=['技巧方法/复盘方法','随笔/读书笔记']
+const key='hongzhi.journal.v1',fields=['kind','ticker','when','body','question','due','source'],kinds=Array.from($('kind').options,o=>o.value)
+
+let handle=null,original='',busy=false,beforeFile=null
+const fileOptions={types:[{description:'投资手记 JSON',accept:{'application/json':['.json']}}]}
+const fullData=()=>JSON.stringify({version:1,notes,folders},null,2)
+function validate(obj){
+ if(obj.folders!==undefined&&(!Array.isArray(obj.folders)||obj.folders.some(p=>typeof p!=='string'||!kinds.includes(p.split('/')[0])||p.split('/').length>12||!p.split('/').every(validName))))throw Error()
+ if(obj.version!==1||!Array.isArray(obj.notes)||!obj.notes.every(n=>goodCycles(n.cycles)&&(!n.folder||typeof n.folder==='string'&&n.folder.split('/').length<=12&&n.folder.split('/').every(validName))&&(!n.html||typeof n.html==='string')&&(!n.title||typeof n.title==='string')&&typeof n.id==='string'&&/^[a-z0-9]+$/.test(n.id)&&fields.every(k=>typeof n[k]==='string')&&kinds.includes(n.kind)&&/^\d{4}-\d\d-\d\d$/.test(n.when)&&(!n.source||sourceOK(n.source))&&typeof n.done==='boolean'&&typeof n.sample==='boolean'))throw Error()
+ if(new Set(obj.notes.map(n=>n.id)).size!==obj.notes.length)throw Error()
 }
-</script><script>function subtitleType () {
-  if (true) {
-    typedJSFn.init(["觉得为时已晚的时候，恰恰是最早的时候。","人要是能不用睡觉就好了。"])
-  } else {
-    document.getElementById("subtitle").innerHTML = '觉得为时已晚的时候，恰恰是最早的时候。'
-  }
+function fileStatus(){
+ $('filebar').hidden=!handle
+ if(!handle)return
+ $('labelFile').textContent=handle.name+(original===fullData()?' · 已写入':' · 有修改未写入')
+ $('writeFile').disabled=busy||original===fullData()
+ $('hint').textContent='文件模式 · 保存记录后点击「写入文件」'
 }
-typedJSFn.run(subtitleType)</script></div><script src="/js/sakura.js"></script><script src="https://cdn.bootcss.com/jquery/3.4.1/jquery.min.js"></script><script src="/js/fish.js"></script><script src="/js/lete.js"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@latest/dist/canvas-fluttering-ribbon.min.js"></script><script id="click-heart" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@latest/dist/click-heart.min.js" async="async" mobile="false"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
+async function writeData(target,initial=false){
+ if(busy)return
+ busy=true;fileStatus()
+ try{
+ const previous=await (await target.getFile()).text()
+ if(initial&&previous.length){alert('请选择一个新文件名。要更新已有文件，请先打开它。');return}
+ if(!initial&&previous!==original){alert('文件已在其他位置修改。已停止写入，请先导出备份。');return}
+ const saved=fullData()
+ const stream=await target.createWritable()
+ try{await stream.write(saved);await stream.close()}catch(error){try{await stream.abort()}catch{}throw error}
+ if(!beforeFile){beforeFile={notes:structuredClone(notes),draft,folders:[...folders]};}original=saved;handle=target
+ $('manage').close();toast('已写入 '+handle.name)
+ }catch(err){if(err.name!=='AbortError')alert('无法写入文件，请导出 JSON 备份。')}
+ finally{busy=false;fileStatus()}
+}
+$('fileOptions').hidden=embedded||!window.showSaveFilePicker||!window.showOpenFilePicker
+$('newFile').onclick=async()=>{
+ if(busy)return
+ if(draft||edit||reply){alert('请先结束当前编辑。');return}
+ try{const f=await window.showSaveFilePicker({...fileOptions,suggestedName:'Hongzhi.json'})
+ await writeData(f,true)}catch(err){if(err.name!=='AbortError')alert('当前浏览器无法选择文件，请导出备份。')}
+}
+$('openFile').onclick=async()=>{
+ if(busy)return
+ if(handle&&original!==fullData()){alert('请先写入正在编辑的文件，或另存备份。');return}
+ if(draft||edit||reply){alert('请先结束当前编辑。');return}
+ try{
+ let [f]=await window.showOpenFilePicker({...fileOptions,multiple:false})
+ let raw=await (await f.getFile()).text(),data=JSON.parse(raw)
+ validate(data)
+ if(!beforeFile)beforeFile={notes,draft,folders:[...folders]}
+ handle=f;original=raw;notes=data.notes;folders=data.folders||[];draft=null
+ fill();reset();fileStatus();$('manage').close()
+ }catch(err){if(err.name!=='AbortError')alert('请打开本工具导出的完整 JSON 备份，单日文件请用表格中的「打开单日 JSON」。')}
+}
+$('writeFile').onclick=()=>writeData(handle)
+$('leaveFile').onclick=()=>{
+ if(busy)return
+ if((original!==fullData()||draft||edit||reply)&&!confirm('离开文件模式将放弃未写入的修改和未保存的草稿。确认离开？'))return
+ handle=null;original=''
+ if(beforeFile){notes=beforeFile.notes;folders=beforeFile.folders;draft=beforeFile.draft;beforeFile=null}
+ $('hint').textContent='本地试写 · 尚未发布'
+ fileStatus();fill(draft||{});reset()
+}
+window.addEventListener('beforeunload',e=>{if((!usable&&!embedded)||(handle&&(original!==fullData()||draft||busy))){e.preventDefault();e.returnValue=true}})
+
+let notes=[],draft=null,edit='',reply='',tab='全部',stock='',timer,usable=true
+function warn(){usable=false;$('warning').hidden=false;$('warning').textContent='浏览器存储不可用，当前改动可能在关闭页面后丢失。请立即导出备份。'}
+function persist(){if(embedded||reader)return;if(handle){fileStatus();if(beforeFile)return}try{if(usable)localStorage.setItem(key,JSON.stringify({notes,draft,folders}))}catch{warn()}}
+function toast(t){$('toast').hidden=false;$('toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3000)}
+if(reader){notes=[];folders=[]}else try{let saved=JSON.parse(localStorage.getItem(key));notes=saved?saved.notes:sample;draft=saved?.draft;folders=saved?.folders||folders;persist()}catch{warn()}
+const waiting=n=>!n.done&&!!(n.due||n.question)
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2)
+const sourceOK=s=>{try{return /^https?:\/\//i.test(s)&&['http:','https:'].includes(new URL(s).protocol)}catch{return false}}
+const byDate=(a,b)=>b.when.localeCompare(a.when)
+const btn=(cmd,v,inner)=>'<button data-cmd="'+cmd+'" data-v="'+h(v)+'">'+inner+'</button>'
+let importedInfo=null
+function fill(x={}){
+ importedInfo=x.importCycles||null
+ for(const f of fields)$(f).value=x[f]??(f==='kind'?board:f==='when'?date():'')
+ edit=x.edit||'';reply=x.reply||''
+ $('cancel').hidden=!(edit||reply)
+ $('save').textContent=edit?'保存修改':reply?'完成复盘':'保存记录'
+ $('state').textContent=reply?'将保留原记录':edit?'正在编辑':usable?'仅保存在本机':'临时存储'
+ showMore(!!(x.source||x.due||x.question))
+ typeChange();pickFolder(x.folder)
+ loadArticle(rich($('kind').value)?x:{})
+}
+function showMore(on){$('extras').hidden=!on;$('extra').textContent=on?'− 收起选项':'＋ 来源与复盘';$('extra').setAttribute('aria-expanded',on)}
+function typeChange(){
+ const k=$('kind').value,stocked=['操作记录','交易复盘','个股跟踪','判断决策'].includes(k)
+ $('kind').dataset.active=k
+ $('template').hidden=[board,'随笔'].includes(k)
+
+ preview()
+ $('ticker').hidden=!stocked;$('ticker').required=stocked&&k!=='判断决策'&&k!=='交易复盘';$('ticker').placeholder=$('ticker').required?'股票名称或代码':'相关股票（选填）'
+ $('body').placeholder=reply?'对照原来的判断，结果如何？有什么变化？':({'涨停归档':'粘贴当天的涨停清单，保存后按题材归类…','判断决策':'今天怎么看？准备在什么条件下行动？','操作记录':'实际做了什么？和计划有什么不同？','技巧方法':'记下一种方法、适用场景和反例…','个股跟踪':'看到了什么？写一句自己的判断…','交易复盘':'回看原计划与执行情况…','市场笔记':'市场有什么值得记下？'})[k]||'写下今天的想法…'
+}
+function read(){
+ const isRich=rich($('kind').value)
+ return {...Object.fromEntries(fields.map(f=>[f,$(f).value])),edit,reply,importCycles:importedInfo,folder:$('folder').value,title:isRich?$('headline').value.trim():'',html:isRich?sanitize(prose.innerHTML):''}
+}
+function keep(){draft=read();persist();if(!usable)$('state').textContent='请保存并导出备份';else $('state').textContent=handle?'草稿未写入文件':'草稿已存到本机'}
+$('editor').oninput=e=>{if(e.target===$('kind')||e.target===$('format'))return;$('ticker').setCustomValidity('');$('body').setCustomValidity('');keep()}
+$('kind').onchange=()=>{
+ const next=$('kind').value,prev=$('kind').dataset.active||board
+ if((rich(prev)!==rich(next)||(prev===board)!==(next===board))){
+ if(($('body').value.trim()||$('headline').value||prose.querySelector('img'))&&!confirm('切换记录类型会清空正文和标题，继续吗？')){$('kind').value=prev;return}
+ $('body').value='';loadArticle({})
+ }
+ typeChange();pickFolder(next)
+ if($('body').value||$('headline').value||edit||reply||draft)keep()
+}
+$('extra').onclick=()=>showMore($('extras').hidden)
+$('editor').addEventListener('invalid',e=>{if($('extras').contains(e.target))showMore(true)},true)
+$('editor').onsubmit=e=>{
+ e.preventDefault()
+ if(loading)return
+ if(rich($('kind').value)){
+ syncProse()
+ if(!$('headline').value.trim()){$('headline').focus();toast('请填写文章标题');return}
+ if(!$('body').value.trim()&&!prose.querySelector('img')){prose.focus();toast('请添加正文或图片');return}
+ }
+ let data=read();delete data.edit;delete data.reply;if(importedInfo&&data.kind===board)data.cycles=importedInfo;delete data.importCycles
+ data.body=data.kind===board?data.body:data.body.trim();data.ticker=$('ticker').hidden?'':data.ticker.trim().replace(/\s+/g,' ').toUpperCase();data.question=data.question.trim()
+ for(const f of ['body','ticker'])if($(f).required&&!data[f]){$(f).setCustomValidity('请输入内容');$(f).reportValidity();return}
+ if(data.kind===board){
+ const {rows,errors}=parseBoard(data.body)
+ if(!rows.length||errors.length){toast(errors[0]||'请至少填写一只股票');return}
+ if(notes.some(n=>n.kind===board&&n.when===data.when&&n.id!==edit&&!n.sample)){toast('这一天已有涨停归档，请编辑原记录');return}
+ }
+ if(data.kind===board){data.body=serialize(parseBoard(data.body).rows.map(values));notes=notes.filter(n=>n.id===edit||!n.sample||n.kind!==board||n.when!==data.when)}
+ if(data.source&&!sourceOK(data.source)){showMore(true);$('source').focus();return}
+ if(edit){let n=notes.find(n=>n.id===edit);if(!n)return;let changed=n.due!==data.due||n.question!==data.question;Object.assign(n,data,{sample:false,done:changed?false:n.done})}
+ else{
+ let id=uid(),origin=notes.find(x=>x.id===reply)
+ if(origin){origin.done=true;origin.sample=false}
+ notes.unshift({...data,id,done:false,sample:false,parent:origin?.id||''})
+ }
+ draft=null;persist();fill();reset();toast(handle?'记录已更新，请点「写入文件」':usable?'已保存到当前浏览器':'仅暂存在页面，请导出')
+}
+$('cancel').onclick=()=>{draft=null;persist();fill()}
+function reset(){archive='';themeFilter='';$('day').value='';stock='';tab='全部';$('search').value='';render()}
+$('home').onclick=reset
+$('search').oninput=render
+function render(){
+ tree()
+ const all=notes.slice().sort(byDate), names=new Map(),counts=new Map()
+ for(let n of all){
+ let entries=n.kind===board?parseBoard(n.body).rows.map(r=>[r.code,r.name+' '+r.code]):n.ticker?[[tick(n),n.ticker]]:[]
+ for(let [k,label] of entries){if(!names.has(k)||names.get(k)===k)names.set(k,label);counts.set(k,(counts.get(k)||0)+1)}
+ }
+ const symbols=[...names.keys()].sort((a,b)=>counts.get(b)-counts.get(a))
+ const queue=all.filter(waiting).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'))
+ $('total').textContent=all.length;$('pending').textContent=queue.length;$('stocks').textContent=symbols.length
+ $('today').textContent=new Date().toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'})
+ $('symbols').innerHTML=symbols.map(t=>'<option value="'+h(names.get(t))+'"></option>').join('')
+ $('list').innerHTML=symbols.map(t=>btn('symbol',t,'<span>'+h(names.get(t))+'</span><small>'+counts.get(t)+' 条 ›</small>')).join('')||'<small>保存个股记录后自动归档</small>'
+ $('queue').innerHTML=queue.map(n=>btn('locate',n.id,'<span><span class="stamp">'+h(n.due===date()?'今天':n.due||'待定')+'</span>　'+h(n.ticker||n.kind)+'<br><small style="display:block;white-space:normal">'+h(n.question||n.body.slice(0,45))+'</small></span>')).join('')||'<small>暂无待复盘事项</small>'
+ $('tabs').innerHTML=['全部',...kinds,'待复盘'].map(t=>btn('tab',t,t+(t==='待复盘'?' '+queue.length:'')).replace('<button','<button class="'+(t===tab?'active':'')+'"')).join('')
+ $('filter').hidden=!archive&&!stock&&!themeFilter;$('filter').innerHTML=archive||stock||themeFilter?btn('clear','',h(pretty(archive)||themeFilter||names.get(stock)||stock)+' ×'):''
+ let term=$('search').value.trim().toLowerCase()
+ const selected=(tab==='待复盘'?queue:all).filter(n=>(!archive||inside(folderOf(n),archive))&&(!$('day').value||n.when===$('day').value)&&(!stock||hasStock(n,stock))&&(!themeFilter||parseBoard(n.body).rows.some(r=>r.theme===themeFilter))&&(['全部','待复盘'].includes(tab)||tab===n.kind)&&[...fields.map(f=>n[f]),n.title,n.folder].join(' ').toLowerCase().includes(term))
+ $('feed').innerHTML=(selected.map(card).join('')+legacyCards(term))||'<div class="empty">暂无匹配记录<br>'+btn('clear','','查看全部记录')+'</div>'
+ $('clear').hidden=!all.some(n=>n.sample);updatePublic()
+}
+function card(n){
+ let parent=notes.find(x=>x.id===n.parent)
+ let ticker=n.ticker?btn('symbol',tick(n),'<h3>'+h(n.ticker)+'</h3>'):''
+ let badges='<span class="tag '+(n.kind==='判断决策'?'gold':n.kind==='操作记录'?'blue':'')+'">'+h(n.kind)+'</span>'+(n.sample?'<small>示例</small>':'')
+ let original=parent?'<div class="review">原记录 · '+h(parent.when)+'　'+h(parent.question||parent.body.slice(0,70))+' '+btn('locate',parent.id,'查看原文')+'</div>':''
+ let question=waiting(n)||n.done?'<div class="review">'+(n.done?'✓ 已复盘':'待复盘')+'　'+h(n.due)+'　'+h(n.question)+'</div>':''
+ let link=sourceOK(n.source)?'<a target="_blank" rel="noopener noreferrer" href="'+h(n.source)+'">资料来源 ↗</a>':''
+ return '<article id="n'+h(n.id)+'" class="box note"><div class="row between"><div class="row">'+ticker+badges+'</div><span class="code">'+btn('date',n.when,h(n.when))+'</span></div>'+original+(folderOf(n)!==n.kind?'<span class="path">'+h(pretty(folderOf(n)))+'</span>':'')+(n.kind===board?table(n):rich(n.kind)?article(n):'<p>'+h(n.body)+'</p>')+question+'<div class="row actions">'+link+(waiting(n)?btn('review',n.id,'写复盘'):'')+(n.kind===board?btn('dayfile',n.id,'导出单日 JSON'):'')+btn('edit',n.id,'编辑')+btn('delete',n.id,'删除')+'</div></article>'
+}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-cmd]');if(!b)return
+ const {cmd,v}=b.dataset,n=notes.find(x=>x.id===v)
+ if(reader&&['edit','delete','review'].includes(cmd))return
+ if(cmd==='clear')reset();if(cmd==='date'){reset();$('day').value=v;render();$('tabs').scrollIntoView({block:'start'})}
+ if(cmd==='sort'){
+ const sc=b.closest('.scroll'),pos=[sc.scrollLeft,sc.scrollTop],id=b.closest('article').id
+ direction=sortKey===v?-direction:(['level','turnoverPct'].includes(v)?-1:1);sortKey=v;render()
+ const el=$(id).querySelector('.scroll');el.scrollLeft=pos[0];el.scrollTop=pos[1];return
+ }
+ if(cmd==='dayfile'&&n){download('json',JSON.stringify(dayFile(n),null,2),n.when);return}
+ if(cmd==='tab'){archive='';themeFilter='';tab=v;render()}
+ if(cmd==='theme'){reset();tab=board;themeFilter=v;render();$('tabs').scrollIntoView({block:'start'})}
+ if(cmd==='symbol'){reset();stock=v;render();$('tabs').scrollIntoView({block:'start'})}
+ if(!n)return
+ if(cmd==='locate'){reset();let a=$('n'+n.id);a.scrollIntoView({block:'center'});a.animate([{boxShadow:'0 0 0 3px #609681'},{boxShadow:'none'}],1600)}
+ if(cmd==='edit'||cmd==='review'){
+ if((draft||edit||reply)&&!confirm('要放弃编辑框中的内容并继续吗？'))return
+ fill(cmd==='edit'?{...n,edit:n.id}:{ticker:n.ticker,kind:'交易复盘',reply:n.id})
+ keep();$('editor').scrollIntoView({block:'center'});if($('kind').value===board)$('cells').querySelector('input').focus();else if(rich($('kind').value))prose.focus();else $('body').focus()
+ if(reply)toast(n.question||n.body.slice(0,60))
+ }
+ if(cmd==='delete'&&confirm('删除这条记录？此操作无法撤销。')){
+ if(v===edit||v===reply){fill();draft=null}
+ notes=notes.filter(x=>x.id!==v);if(n.parent&&!notes.some(x=>x.parent===n.parent)){let parent=notes.find(x=>x.id===n.parent);if(parent)parent.done=false}persist();render()
+ }
+})
+$('tools').onclick=()=>$('manage').showModal()
+$('close').onclick=()=>$('manage').close()
+$('clear').onclick=()=>{
+ if(!confirm('清除所有未修改的示例记录？自己新增或修改的内容会保留。'))return
+ if(notes.some(n=>n.sample&&(n.id===edit||n.id===reply))){alert('请先结束当前编辑。');return}
+ notes=notes.filter(n=>!n.sample);persist();reset();$('manage').close()
+}
+function download(ext,content,name='Hongzhi-'+date()){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));a.download=name+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+$('backup').onclick=()=>download('json',JSON.stringify({version:1,notes,folders},null,2))
+$('export').onclick=()=>download('md',notes.slice().sort(byDate).map(n=>['## '+n.when+' '+n.ticker+' '+n.kind+(n.sample?'（示例）':''),(n.title?'### '+n.title+'\n\n':'')+pretty(folderOf(n))+'\n\n'+(n.html?sanitize(n.html):n.body),n.source?'来源 '+n.source:'',n.question||n.due?(n.done?'已复盘 ':'待复盘 ')+n.due+' '+n.question:''].filter(Boolean).join('\n\n')).join('\n\n---\n\n'))
+$('restore').onclick=()=>$('upload').click()
+$('upload').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return
+ try{
+ const obj=JSON.parse(await f.text())
+ validate(obj)
+ const ids=new Set(notes.map(n=>n.id)),added=obj.notes.filter(n=>{if(ids.has(n.id))return false;ids.add(n.id);return true})
+ notes=notes.concat(added);folders=[...new Set(folders.concat(obj.folders||[]))];pickFolder($('folder').value);persist();reset();$('manage').close();toast('已合并 '+added.length+' 条记录')
+ }catch{alert('无法读取，请选择本工具导出的 JSON 备份。')}
+ e.target.value=''
+}
+$('art').innerHTML=Array.from({length:18},(_,i)=>'<path d="M '+(70+i*6)+' 180 Q 225 '+(55+i*9)+' 240 '+(75+i*5)+' T 315 '+(0+i*6)+'" stroke="#7fc6a8" stroke-width=".8"/>').join('')
+
+let publicMode=reader,themeFilter=''
+const board='涨停归档'
+
+let sortKey='level',direction=-1
+const keys=['code','name','theme','level','turnoverPct','firstSeal','reason']
+const titles=['代码','名称','题材','连板','换手率 (%)','首次封板','涨停原因']
+const ratePattern=/^(?:\d+(?:\.\d+)?|\.\d+)\s*[%％]?$/
+function splitRows(text){
+ return text.split(/\r?\n/).filter(line=>line.trim()).map(line=>{
+ let a=line.split(line.includes('\t')?/\t/:/[,，]/.test(line)?/[,，]/:/\s+/).map(v=>v.trim())
+ if(a.length<7){
+ if(a.length===5&&a[4]&&!ratePattern.test(a[4]))a.splice(4,0,'','')
+ if(a.length===6&&!/^\d{1,2}[:：]\d\d/.test(a[5]))a.splice(5,0,'')
+ }
+ return Array.from({length:7},(_,i)=>i===6?a.slice(6).join('，'):a[i]||'')
+ }).filter((a,i)=>i||!/^(股票|证券)?代码$/.test(a[0]))
+}
+function parseBoard(text){
+ const rows=[],errors=[],seen=new Set()
+ splitRows(text).forEach(([code,name,theme,level,rate,firstSeal,reason],i)=>{
+ const fail=m=>errors.push('第 '+(i+1)+' 行'+m)
+ if(/^\d{1,5}$/.test(code))code=code.padStart(6,'0')
+ level=level==='首板'?'1':level.replace(/(连)?板$/,'')
+ if(!/^\d{6}$/.test(code)||!name||!theme||!/^[1-9]\d?$/.test(level))return fail('请填写代码、名称、题材和正整数连板数')
+ if(seen.has(code))return fail('代码重复')
+ if(['-','—','--'].includes(rate))rate=''
+ const turnoverPct=rate?Number(rate.replace(/[%％]/g,'')):null
+ if(rate&&(!ratePattern.test(rate)||!Number.isFinite(turnoverPct)))return fail('换手率无效，请填 12.5 或 12.5%')
+ firstSeal=firstSeal.replace(/：/g,':').replace(/^(\d):/,'0$1:')
+ if(firstSeal&&!/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/.test(firstSeal))return fail('首次封板请填 09:35 或 09:35:20')
+ seen.add(code);rows.push({code,name,theme,level:+level,turnoverPct,firstSeal,reason})
+ })
+ return {rows,errors}
+}
+const values=r=>keys.map(k=>r[k]??'')
+const serialize=a=>a.map(row=>row.join('\t')).join('\n')
+function line(cells=[]){
+ return '<tr>'+titles.map((t,i)=>'<td><input autocomplete="off" aria-label="'+t+'" '+(i===0||i===3?'inputmode="numeric"':i===4?'inputmode="decimal"':'')+' placeholder="'+['6 位代码','股票名','题材','1','12.50','09:35','选填'][i]+'" value="'+h(cells[i])+'"></td>').join('')+'<td><button type="button" aria-label="删除行" class="remove">×</button></td></tr>'
+}
+function drawGrid(a){
+ $('cells').innerHTML=(a.length?a:[[],[]]).map(line).join('')
+}
+function gridValues(){return Array.from($('cells').rows,tr=>Array.from(tr.querySelectorAll('input'),el=>el.value.trim()))}
+function syncGrid(){
+ $('body').value=serialize(gridValues().filter(a=>a.some(Boolean)))
+ const {rows,errors}=parseBoard($('body').value)
+ $('parse').textContent=errors[0]|| (rows.length?'已录入 '+rows.length+' 只':'支持从表格粘贴多行')
+ $('parse').style.color=errors.length?'#ad4624':'#60766d'
+ keep()
+}
+function preview(){
+ let on=$('kind').value===board
+ $('guide').hidden=!on;$('longform').hidden=!rich($('kind').value);$('body').hidden=on||!$('longform').hidden;$('body').required=!$('body').hidden
+ if(!on)return
+ drawGrid(splitRows($('body').value))
+ $('parse').textContent='支持从表格粘贴多行'
+}
+$('cells').oninput=syncGrid
+$('cells').onclick=e=>{
+ if(!e.target.closest('.remove'))return
+ e.target.closest('tr').remove()
+ if(!$('cells').rows.length)drawGrid([[]])
+ syncGrid()
+}
+$('add').onclick=()=>{$('cells').insertAdjacentHTML('beforeend',line());$('cells').lastChild.querySelector('input').focus()}
+$('cells').onpaste=e=>{
+ const raw=e.clipboardData.getData('text/plain')
+ if(!/[\t\r\n]/.test(raw)&&raw.split(/[,，]/).length<4)return
+ e.preventDefault()
+ let a=gridValues(),start=e.target.closest('tr').sectionRowIndex
+ const incoming=splitRows(raw)
+ if(!incoming.length)return
+ if(!a[start].some(Boolean))a.splice(start,1)
+ a.splice(start,0,...incoming)
+ drawGrid(a);syncGrid()
+}
+$('fileDay').onclick=()=>$('pickDay').click()
+$('pickDay').onchange=async e=>{
+ let f=e.target.files[0];if(!f)return
+ try{
+ const data=JSON.parse(await f.text())
+ if(!goodCycles(data.cycles)||data.schema!=='hongzhi.limit-up.v1'||!Array.isArray(data.rows)||!data.rows.length||!/^\d{4}-\d{2}-\d{2}$/.test(data.date)||!data.rows.every(r=>keys.every(k=>['string','number'].includes(typeof r[k])||r[k]==null)&&keys.every(k=>!(/[\r\n\t]/.test(String(r[k]))))))throw Error()
+ const body=serialize(data.rows.map(values)),parsed=parseBoard(body)
+ if(parsed.errors.length||parsed.rows.length!==data.rows.length||new Date(data.date).toISOString().slice(0,10)!==data.date)throw Error()
+ if((draft||edit||reply)&&!confirm('打开文件将替换当前草稿，继续吗？'))return
+ const prior=notes.find(n=>n.kind===board&&n.when===data.date&&!n.sample)
+ fill({kind:board,when:data.date,body,importCycles:data.cycles,edit:prior?.id||'',source:sourceOK(data.source)?data.source:'',due:typeof data.due==='string'?data.due:'',question:typeof data.question==='string'?data.question:''})
+ keep();toast(prior?'已载入，保存后更新当天归档':'已载入，请核对后保存')
+ }catch{alert('请打开本工具导出的有效单日涨停 JSON。')}
+ e.target.value=''
+}
+function dayFile(n){
+ return {schema:'hongzhi.limit-up.v1',date:n.when,source:n.source,question:n.question,due:n.due,cycles:n.cycles||[],rows:parseBoard(n.body).rows}
+}
+function sortRows(a,b){
+ let x=a[sortKey],y=b[sortKey]
+ if(x==null||x==='')return y==null||y===''?0:1
+ if(y==null||y==='')return -1
+ return direction*(typeof x==='number'?x-y:x.localeCompare(y,'zh-CN'))||a.code.localeCompare(b.code)
+}
+function table(n){
+ let rows=parseBoard(n.body).rows.filter(r=>(!themeFilter||r.theme===themeFilter)&&(!stock||r.code===stock)).sort(sortRows)
+ let rates=rows.map(r=>r.turnoverPct).filter(v=>v!=null)
+ const avg=rates.length?(rates.reduce((a,b)=>a+b,0)/rates.length).toFixed(2)+'%':'—'
+ const max=Math.max(1,...rates)
+ const header=keys.map((k,i)=>'<th scope="col" '+(sortKey===k?'aria-sort="'+(direction>0?'ascending':'descending')+'"':'')+'>'+btn('sort',k,h(i===4?'换手率':titles[i])+' '+(sortKey===k?(direction>0?'↑':'↓'):'↕'))+'</th>').join('')
+ return '<div class="board"><div class="row between"><h3>'+h(n.when.slice(5).replace('-',' 月 '))+' 日涨停表</h3><small>'+rows.length+' 只 · '+new Set(rows.map(r=>r.theme)).size+' 个题材 · 首板 '+rows.filter(r=>r.level===1).length+' 只 · 平均换手率 <b title="只统计已填写的换手率">'+avg+'</b></small></div>'+
+ '<div class="scroll"><table class="matrix" aria-label="每日涨停记录"><thead><tr>'+header+'</tr></thead><tbody>'+rows.map(r=>'<tr><td class="code">'+h(r.code)+'</td><td>'+btn('symbol',r.code,h(r.name))+'</td><td>'+btn('theme',r.theme,h(r.theme))+'</td><td><span class="tag '+(r.level>1?'gold':'')+'">'+(r.level===1?'首板':r.level+' 板')+'</span></td><td class="rate">'+(r.turnoverPct==null?'—':'<span style="--bar:'+(100*r.turnoverPct/max)+'%">'+r.turnoverPct.toFixed(2)+'%</span>')+'</td><td>'+h(r.firstSeal||'—')+'</td><td>'+h(r.reason||'—')+'</td></tr>').join('')+'</tbody></table></div></div>'
+}
+function tick(n){return n.ticker.match(/\d{6}/)?.[0]||n.ticker}
+function hasStock(n,t){return tick(n)===t||(n.kind===board&&parseBoard(n.body).rows.some(r=>r.code===t))}
+$('visit').onclick=()=>{
+ publicMode=!publicMode
+ document.body.classList.toggle('visitor',publicMode)
+ $('visit').textContent=publicMode?'返回写作':'本机预览'
+ $('heading').textContent=publicMode?'投资手记':'我的记录'
+ $('hint').textContent=publicMode?'访客视角预览 · 仅本机可见':'本地试写 · 尚未发布'
+ reset();if(!publicMode)fileStatus()
+}
+$('day').onchange=render
+$('resetday').onclick=()=>{$('day').value='';render()}
+
+$('template').onclick=()=>{
+ if(rich($('kind').value)){
+ if((prose.textContent.trim()||prose.querySelector('img'))&&!confirm('用方法模板替换正文和图片？'))return
+ prose.innerHTML='<h2>适用场景</h2><p>在什么条件下使用？</p><h2>执行步骤</h2><ol><li>记录观察到的事实</li><li>写下验证方法</li></ol><h2>失效条件与反例</h2><p>哪些情况需要重新判断？</p>'
+ syncProse();keep();prose.focus();return
+ }
+ if($('body').value.trim()&&!confirm('要用模板替换编辑框中的文字吗？'))return
+ $('body').value=({'判断决策':'观察到的信号：\n我的判断：\n计划与触发条件：\n什么情况会改变判断：','操作记录':'操作与时间：\n成交价与仓位：\n操作理由：\n是否按计划执行：','技巧方法':'方法名称：\n适用场景：\n执行步骤：\n失效条件与反例：','交易复盘':'原计划：\n实际结果：\n偏差与改进：','市场笔记':'市场情绪：\n主要题材：\n明日关注：','个股跟踪':'信息摘要：\n我的判断：\n后续观察：'})[$('kind').value]||''
+ keep();$('body').focus()
+}
+
+const rich=k=>['技巧方法','随笔'].includes(k)
+const inside=(p,root)=>p===root||p.startsWith(root+'/')
+function folderOf(n){return typeof n.folder==='string'&&inside(n.folder,n.kind)?n.folder:n.kind}
+function parents(p){let parts=p.split('/');return parts.map((_,i)=>parts.slice(0,i+1).join('/'))}
+function paths(){
+ return [...new Set([...kinds,...folders,...notes.map(folderOf)].flatMap(parents))].sort((a,b)=>a.localeCompare(b,'zh-CN'))
+}
+const pretty=p=>p.split('/').join(' › ')
+let archive='',closed=new Set()
+function choices(id,arr,selected){
+ const el=$(id)
+ el.innerHTML=arr.map(p=>'<option value="'+h(p)+'">'+h(pretty(p))+'</option>').join('')
+ if(arr.includes(selected))el.value=selected
+}
+function pickFolder(path){
+ const kind=$('kind').value
+ choices('folder',paths().filter(p=>inside(p,kind)),path||kind)
+}
+function tree(){
+ let arr=paths(),visible=arr.filter(p=>notes.some(n=>inside(folderOf(n),p))||(!publicMode&&(folders.some(d=>inside(d,p))||rich(p))))
+ const branch=p=>{
+ const count=notes.filter(n=>inside(folderOf(n),p)).length
+ const kids=visible.filter(c=>c.slice(0,c.lastIndexOf('/')<0?0:c.lastIndexOf('/'))===p)
+ const name=p.split('/').at(-1)
+ const link=btn('folder',p,'<span>'+h(name)+'</span><small>'+count+'</small>').replace('<button','<button class="'+(archive===p?'selected':'')+'"')
+ if(!kids.length)return '<div class="leaf '+(p.includes('/')?'nested':'')+'">'+link+'</div>'
+ return '<details data-path="'+h(p)+'" '+(closed.has(p)?'':'open')+'><summary>'+link+'</summary>'+kids.map(branch).join('')+'</details>'
+ }
+ $('tree').innerHTML=visible.filter(p=>!p.includes('/')).sort((a,b)=>Number(rich(b))-Number(rich(a))).map(branch).join('')
+ $('dirs').hidden=publicMode&&!visible.length
+}
+$('tree').addEventListener('toggle',e=>{const d=e.target;if(d.isConnected&&d.tagName==='DETAILS'){if(d.open)closed.delete(d.dataset.path);else closed.add(d.dataset.path)}},true)
+$('tree').onclick=e=>{
+ let b=e.target.closest('button[data-cmd=folder]')
+ if(!b)return
+ e.preventDefault();const p=b.dataset.v
+ reset();archive=p;tab=p.split('/')[0];render();$('tabs').scrollIntoView({block:'start'})
+}
+$('mobileTree').onclick=()=>$('dirs').scrollIntoView({block:'center'})
+function managePath(p){
+ const arr=paths()
+ choices('currentDir',arr,p);p=$('currentDir').value
+ $('dirChanges').hidden=!p.includes('/')
+ $('renameTo').value=p.split('/').at(-1)
+ choices('moveTo',arr.filter(d=>d.split('/')[0]===p.split('/')[0]&&!inside(d,p)),p.slice(0,p.lastIndexOf('/')))
+ $('newName').value='';$('dirStatus').textContent=''
+}
+function openDirs(p){managePath(p);$('organizer').showModal()}
+$('organize').onclick=()=>openDirs($('folder').value)
+$('manageTree').onclick=()=>openDirs(archive||'技巧方法')
+$('currentDir').onchange=e=>managePath(e.target.value)
+function dirError(msg){$('dirStatus').textContent=msg}
+function validName(s){return s&&s!=='.'&&s!=='..'&&!/[\\/\u0000-\u001f]/.test(s)}
+function finishFolder(p,selected,msg){
+ folders=[...new Set(folders.flatMap(parents).filter(p=>p.includes('/')))]
+ pickFolder(selected)
+ if(draft)draft.folder=$('folder').value
+ managePath(p);dirError(msg);persist();render()
+}
+$('createDir').onclick=()=>{
+ const parent=$('currentDir').value,name=$('newName').value.trim(),p=parent+'/'+name
+ if(!validName(name))return dirError('请输入有效名称，不能包含斜杠。')
+ if(paths().includes(p))return dirError('同名目录已存在。')
+ if(p.split('/').length>12)return dirError('目录最多支持 12 层。')
+ folders.push(p);closed.delete(parent)
+ finishFolder(p,inside(p,$('kind').value)?p:$('folder').value,'已新建「'+name+'」，可继续创建下级目录。')
+}
+$('updateDir').onclick=()=>{
+ const prev=$('currentDir').value,name=$('renameTo').value.trim(),next=$('moveTo').value+'/'+name
+ if(!prev.includes('/')||!validName(name))return dirError('请输入有效名称。')
+ if(prev===next)return dirError('目录未变化。')
+ if(paths().includes(next))return dirError('目标目录中已存在同名目录。')
+ const move=p=>inside(p,prev)?next+p.slice(prev.length):p
+ if(paths().some(p=>move(p).split('/').length>12))return dirError('移动后将超过 12 层。')
+ const selected=move($('folder').value)
+ folders=paths().filter(p=>p.includes('/')).map(move)
+ for(let n of notes)n.folder=move(folderOf(n))
+ archive=move(archive);closed.clear()
+ finishFolder(next,selected,'已更新目录及其中的文章。')
+}
+$('delDir').onclick=()=>{
+ const p=$('currentDir').value
+ if(!p.includes('/')||notes.some(n=>inside(folderOf(n),p))||paths().some(d=>d!==p&&inside(d,p)))return dirError('请先移动目录中的文章和子目录。')
+ const up=p.slice(0,p.lastIndexOf('/'))
+ folders=folders.filter(d=>d!==p)
+ if(archive===p)archive=up
+ finishFolder(up,$('folder').value===p?up:$('folder').value,'已删除空目录。')
+}
+for(const b of document.querySelectorAll('[data-dismiss]'))b.onclick=()=>b.closest('dialog').close()
+
+
+const prose=$('prose'),safeTags=new Set('P DIV B STRONG EM I U S STRIKE BR H2 H3 BLOCKQUOTE PRE CODE OL UL LI HR MARK A IMG'.split(' '))
+function sanitize(value){
+ const template=document.createElement('template');template.innerHTML=value
+ const scrub=node=>{
+ if(node.nodeType===3)return h(node.nodeValue)
+ if(node.nodeType!==1)return ''
+ let tag=node.tagName
+ if(['STYLE','SCRIPT','SVG','IFRAME','OBJECT','MATH'].includes(tag))return ''
+ if(tag==='IMG'){
+ const src=node.getAttribute('src')||''
+ const width=['40','70','100'].includes(node.dataset.width)?' data-width="'+node.dataset.width+'"':''
+ return /^data:image\/(png|jpeg|webp);base64,[a-zA-Z0-9+/=]+$/.test(src)?'<img src="'+src+'"'+width+' alt="'+h(node.getAttribute('alt')||'文章插图')+'">':''
+ }
+ const children=Array.from(node.childNodes,scrub).join('')
+ if(tag==='A'){
+ const target=node.getAttribute('href')
+ return sourceOK(target)?'<a href="'+h(target)+'" target="_blank" rel="noopener noreferrer">'+children+'</a>':children
+ }
+ if(tag==='SPAN'&&node.style.backgroundColor==='rgb(255, 235, 170)')tag='MARK'
+ if(!safeTags.has(tag))return children
+ return '<'+tag+'>'+(tag==='BR'||tag==='HR'?'':children+'</'+tag+'>')
+ }
+ return Array.from(template.content.childNodes,scrub).join('')
+}
+let chosen=null
+function choosePicture(img){
+ if(chosen)chosen.classList.remove('chosen')
+ chosen=img
+ $('imageControls').hidden=!img
+ if(img)img.classList.add('chosen')
+}
+prose.onclick=e=>choosePicture(e.target.tagName==='IMG'?e.target:null)
+$('imageControls').onclick=e=>{
+ if(!chosen)return
+ if(e.target.dataset.width){chosen.dataset.width=e.target.dataset.width;syncProse();keep()}
+ if(e.target.id==='removePic'){const r=new Range();r.selectNode(chosen);cursor=r;action('delete');choosePicture(null)}
+ if(e.target.id==='donePic')choosePicture(null)
+}
+function stats(){
+ const t=prose.innerText||prose.textContent||''
+ $('metrics').textContent=t.replace(/\s/g,'').length+' 字 · '+prose.querySelectorAll('img').length+' 张图片'
+}
+function syncProse(){
+ if(chosen&&!chosen.isConnected)choosePicture(null)
+ if(!rich($('kind').value))return
+ $('body').value=prose.innerText||prose.textContent||''
+ stats()
+}
+let cursor=null,loading=0,epoch=0
+function loadArticle(x){
+ epoch++;cursor=null;choosePicture(null)
+ $('headline').value=x.title||''
+ prose.innerHTML=x.html?sanitize(x.html):h(x.body||'').replace(/\n/g,'<br>')
+ stats()
+}
+function remember(){
+ const sel=getSelection()
+ if(sel.rangeCount&&prose.contains(sel.anchorNode)&&prose.contains(sel.focusNode))cursor=sel.getRangeAt(0).cloneRange()
+}
+document.addEventListener('selectionchange',remember)
+function restore(){
+ const r=cursor&&prose.contains(cursor.commonAncestorContainer)?cursor.cloneRange():null
+ prose.focus()
+ const sel=getSelection()
+ if(r){sel.removeAllRanges();sel.addRange(r)}else{sel.selectAllChildren(prose);sel.collapseToEnd()}
+}
+function action(cmd,arg){
+ restore();document.execCommand(cmd,false,arg);remember();syncProse();keep()
+}
+$('format').onchange=e=>{if(e.target.value)action('formatBlock',e.target.value);e.target.value=''}
+$('toolbar').onmousedown=e=>{remember();if(e.target.closest('button'))e.preventDefault()}
+$('toolbar').onclick=e=>{
+ let op=e.target.closest('button')?.dataset.act
+ if(!op)return
+ if(op==='image'){$('picture').click();return}
+ if(op==='link'){
+ $('anchorText').value=cursor?.toString()||'';$('address').value='';$('hyper').showModal();$('address').focus();return
+ }
+ if(op==='mark'){action('hiliteColor','#ffebaa');return}
+ action(op)
+}
+$('makeLink').onclick=()=>{
+ const u=$('address').value.trim()
+ if(!sourceOK(u)){ $('address').setCustomValidity('请输入 http 或 https 网址');$('address').reportValidity();return }
+ $('hyper').close();action('insertHTML','<a href="'+h(u)+'">'+h($('anchorText').value.trim()||u)+'</a>&nbsp;')
+}
+$('address').oninput=()=>$('address').setCustomValidity('')
+async function pictures(files){
+ const at=epoch;loading++;$('save').disabled=true
+ try{
+ for(let f of files){
+ if(!/^image\/(jpeg|webp|png)$/.test(f.type)){toast('请选择 PNG、JPG 或 WebP 图片');continue}
+ const bitmap=await createImageBitmap(f),scale=Math.min(1,1800/Math.max(bitmap.width,bitmap.height))
+ const c=document.createElement('canvas');c.width=Math.max(1,Math.round(bitmap.width*scale));c.height=Math.max(1,Math.round(bitmap.height*scale))
+ const ctx=c.getContext('2d');ctx.drawImage(bitmap,0,0,c.width,c.height);bitmap.close()
+ const src=c.toDataURL('image/webp',.9)
+ if(at!==epoch||!rich($('kind').value))break
+ action('insertHTML','<img alt="文章插图" src="'+src+'"><br>')
+ }
+ }catch{toast('图片读取失败，请尝试其他图片。')}
+ finally{loading--;$('save').disabled=!!loading}
+}
+$('picture').onchange=e=>{pictures([...e.target.files]);e.target.value=''}
+prose.onpaste=e=>{
+ e.preventDefault();remember()
+ let files=[...e.clipboardData.files]
+ if(files.length)pictures(files);else action('insertText',e.clipboardData.getData('text/plain'))
+}
+prose.ondragover=e=>e.preventDefault()
+prose.ondrop=e=>{e.preventDefault();remember();pictures([...e.dataTransfer.files])}
+prose.oninput=syncProse
+function article(n){
+ let box=document.createElement('div');box.className='reading'
+ box.innerHTML=n.html?sanitize(n.html):h(n.body)
+ let titles=[...box.querySelectorAll('h2,h3')].filter(x=>x.textContent.trim())
+ let toc=titles.length?'<details class="toc" open><summary>文章目录</summary>'+titles.map((x,i)=>{x.dataset.section=i;return '<button type="button" class="'+(x.tagName==='H3'?'sub':'')+'" data-jump="'+i+'">'+h(x.textContent)+'</button>'}).join('')+'</details>':''
+ return (n.title?'<h2 class="articleTitle">'+h(n.title)+'</h2>':'')+toc+box.outerHTML
+}
+$('proof').onclick=()=>{
+ const x=read();$('crumb').textContent=pretty(folderOf(x))
+ $('proofBody').innerHTML=article(x)
+ $('reader').showModal();$('reader').scrollTop=0
+}
+document.addEventListener('click',e=>{
+ if(e.target.hasAttribute('data-jump'))e.target.closest('article').querySelector('[data-section="'+e.target.dataset.jump+'"]')?.scrollIntoView({block:'center'})
+ if(e.target.matches('.reading img')&&!prose.contains(e.target)){$('zoom').querySelector('img').src=e.target.src;$('zoom').showModal()}
+})
+
+
+// START_DEMO_ONLY
+
+;(()=>{
+const meta=[
+ ['液冷散热','分歧后修复','看首板扩散能否传到中位股。'],
+ ['人形机器人','高位分歧','高位股仍在，后排承接转弱。'],
+ ['低空物流','轮动试探','出现新首板，持续性待验证。']
+]
+const data=[
+ ['样例甲',0,'AI 服务器','高度股','1234','延续观察','连续封板，题材重新出现低位涨停。','成交集中在前排，连续性可能只属于个股。','收盘保持前高，且同组至少一只首板晋级。','跌破前日低点，或同组晋级数为零。','无法区分锁仓和流动性不足。'],
+ ['样例乙',0,'数据中心','前排断板','012断','反包观察','断板日缩量，收盘仍守住上一涨停日实体中点。','尚未收复断板日最高价，概念修复可能由新标的带动。','后两日内收盘越过断板日最高价，且同概念有其他股票晋级。','先收盘跌破断板日最低价，或两日到期。','缩量回落也可能是需求不足。先看能否放量收复，不推断持仓人意图。'],
+ ['样例丙',0,'电源管理','中军候选','1断01','已再涨停','间隔两个交易日重新收盘涨停，成交额位居组内前列。','再涨停不代表突破前高，仍要核对价格区间。','回踩守住突破位且相对概念表现为正。','收盘失守突破位。','换手放大可能是分歧，也可能是筹码转移。'],
+ ['样例丁',0,'温控','低位首板','01断1','已再涨停','断板后重回涨停。','尚无次日反馈。','下一交易日同组有晋级。','下一交易日板块无晋级且家数减少。','样本不足。'],
+ ['样例戊',0,'储能温控','低位首板','0001','待补证','板块扩散时出现的新首板。','跨概念驱动未确认。','同一催化下出现连续两日共振。','仅副概念活跃。','需要更多成交信息。'],
+ ['样例己',1,'精密减速器','前排','123断','风险观察','断板日放量冲高回落，收盘接近日低。','若同组修复且快速收复失地，派发解释减弱。','次日继续放量跌破断板低点，板块同步走弱。','收盘收复断板高点且同组有晋级。','形态与卖压增加相符，无法确认资金身份或出货。'],
+ ['样例庚',1,'灵巧手','高度股','0123','延续观察','连板高度上移。','板块广度缩窄，存在个股独立行情的可能。','收盘保持前高且跟随股恢复。','收盘跌破前日低点或板块无新增首板。','仅凭连板无法判断筹码集中度。'],
+ ['样例辛',1,'丝杠','后排','1断00','风险观察','离开涨停表后持续弱于板块。','缺少放量破位证据。','相对表现继续为负且再破阶段低点。','相对板块转强并收复前高。','弱于同组不等于出货。'],
+ ['样例壬',1,'传感器','中位股','01断0','待补证','首板后未晋级。','缺少完整价格区间。','补齐高低价后重新筛查。','超过验证窗口。','无法判断。'],
+ ['样例癸',2,'无人配送','前排','0012','延续观察','题材连续两天出现涨停，首板晋级。','观察窗口短，难以判断是轮动还是主线。','同组有新首板且高度继续提升。','同组没有晋级。','缺少长窗口对比。'],
+ ['样例子',2,'卫星导航','低位首板','0001','待补证','首日伴随前排晋级。','可能由副概念独立驱动。','同一概念继续扩散。','首板次日明显弱于同组。','无法判断。'],
+ ['样例丑',1,'智能制造','后排','01断0','风险观察','断板后未跟随板块高度股。','前期成交不足，有流动性干扰。','量增价跌延续。','重新收复断板高点。','需要核对异常公告。']
+]
+for(const a of data){a[4]=a[4].replace('10断','1断0')}
+let concept=-1,category='',active=1,keyword='',view='pool',scope='主概念'
+const root=$('fourBody')
+const color=x=>x==='风险观察'?'risk':x==='反包观察'?'bounce':x==='延续观察'?'':'other'
+const badge=x=>'<span class="fflag '+color(x)+'">'+h(x)+'</span>'
+function rows(){
+ const selected=data.filter(a=>(concept<0||a[1]===concept)&&(!category||category===a[5])&&[a[0],meta[a[1]][0],a[2],a[3]].join(' ').toLowerCase().includes(keyword.toLowerCase()))
+ if(!selected.includes(data[active]))active=selected.length?data.indexOf(selected[0]):-1
+ $('fpRows').innerHTML=selected.map(a=>{
+ const j=data.indexOf(a)
+ return '<tr class="'+(j===active?'focus':'')+'" data-stock="'+j+'"><td><button>'+a[0]+'</button></td><td>'+meta[a[1]][0]+'<small>＋ '+a[2]+'</small></td><td>'+a[3]+'</td><td><span class="ftrace">'+[...a[4]].map(c=>'<i class="'+(c==='断'?'back':+c?'hit':'')+'">'+(c==='0'?'·':c)+'</i>').join('')+'</span></td><td>'+badge(a[5])+'</td></tr>'
+ }).join('')||'<tr><td colspan="5">没有匹配的样例，请清除筛选。</td></tr>'
+ $('fpCount').textContent=selected.length+' / '+data.length+' 只'
+ const a=data[active]
+ $('fpDetail').innerHTML=!a?'选择样例查看判断依据。':'<div class="fline"><h3>'+a[0]+' · '+a[3]+'</h3>'+badge(a[5])+'</div><div class="ftags"><button data-sector="'+a[1]+'">'+meta[a[1]][0]+'</button><button data-tag="'+a[2]+'">'+a[2]+'</button></div><section><b>支持证据</b>'+a[6]+'</section><section class="neg"><b>反证与其他解释</b>'+a[7]+'</section><div class="fcheck"><section><b>确认条件</b>'+a[8]+'</section><section class="neg"><b>失效条件</b>'+a[9]+'</section></div><section><b>量价解读</b>'+a[10]+'</section><p class="fmut">演示数据不代表实际行情，不构成投资建议。</p>'
+}
+function page(){
+ $('four').querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('pressed',b.dataset.page===view))
+ if(view!=='pool'){
+ const items=view==='audit'?[
+ ['01　冻结当日判断','保存当日概念归属、角色、证据、条件、失效位和规则版本。次日新增验证结果，历史判断原样保留。'],
+ ['02　按时间顺序验证','依次核对后续两个交易日的收盘。先满足确认条件记为已确认，先触发失效条件记为已失效。到期均未触发记为未兑现。停牌或数据不足单列。'],
+ ['03　比较同类样本','延续与反包分开统计。对比同日、同涨跌幅制度、相似连板高度和概念阶段的基准组，同时列出有效样本数、失效率和缺失量。'],
+ ['04　防止重复记功','同一只股票同一轮信号只跟踪一次。已经实现的修复不追加为新预测。规则改动只对后续样本生效。']
+ ]:[
+ ['01　四日股票池','含报告日的最近四个交易日，任一日收盘涨停就入池，按证券代码去重。断板继续跟踪。仅盘中触板单列。上市特殊期、停牌、ST 和不同涨跌幅制度分组。'],
+ ['02　先辨概念，再看行业','主概念由当日催化及公告证据确定。叠加概念保留，主表只归一次。未确认催化时标为待核。行业仅作补充。'],
+ ['03　板块阶段和个股角色分开','回看 20 个交易日的涨停家数、同概念晋级、昨日板反馈及炸板率。最高连板只记高度，龙头还要验证启动先后与跟随，成交额与联动支持中军候选。'],
+ ['04　延续与反包分开','延续要求个股仍强、板块有跟随。反包候选须先断板、守住参考位且尚未收复断板高点。已重新涨停与已收复高点分别记录。'],
+ ['05　量价只能提出假设','缩量回踩可能是承接，也可能缺少需求。放量滞涨可能是卖压，也可能是正常换手。必须给出反证、次日验证和无法判断的情形。'],
+ ['06　规则算数，模型解释','云端脚本负责采集、计算、筛选和验证。模型只引用输入里的事实，输出有限的候选解释和风险。缺少关键数据时不发布新结论。']
+ ]
+ root.innerHTML='<p class="fmut">方法草案 V1 · 尚未用历史样本校准，不提供胜率预测</p><div class="fguide">'+items.map(([t,p])=>'<section class="fbox"><h3>'+t+'</h3><p>'+p+'</p></section>').join('')+'</div>'+(view==='audit'?'<div class="fbox"><h3>验证记录示例</h3><div class="fscroll"><table><thead><tr><th>对象</th><th>当时信号</th><th>确认条件</th><th>T+1</th><th>T+2</th></tr></thead><tbody><tr><td>样例乙</td><td>反包观察</td><td>越过断板日高点且同组晋级</td><td>待验证</td><td>待验证</td></tr></tbody></table></div></div>':'')
+ return
+ }
+ root.innerHTML='<div class="fline"><b>概念轮动 <span class="fmut">　T−3 到 T · 按主概念计数</span></b><span class="fmut">以下均为虚构样例，仅作复盘方法演示</span></div><div class="fsectors">'+meta.map(([name,phase,description],i)=>{
+ const ns=[0,1,2,3].map(j=>data.filter(a=>a[1]===i&&+a[4][j]>0).length)
+ return '<button data-sector="'+i+'" class="fbox '+(concept===i?'picked':'')+'"><div class="fline"><b>'+name+'</b>'+badge(phase)+'</div><div class="fspark">'+ns.map(n=>'<span style="--v:'+n*22+'%">'+n+' 只</span>').join('')+'</div><span class="fmut">'+description+'</span></button>'
+ }).join('')+'</div><div class="fcols"><section class="fbox"><div class="fline"><h3>四日样本池　<small id="fpCount"></small></h3><input id="fpSearch" type="search" value="'+h(keyword)+'" placeholder="查股票、概念或角色" aria-label="筛选样例"></div><div class="fbar">'+['','延续观察','反包观察','已再涨停','风险观察','待补证'].map(k=>'<button data-classify="'+k+'" class="'+(category===k?'pressed':'')+'">'+(k||'全部')+'</button>').join('')+'<button data-resetpool>重置</button></div><div class="fscroll"><table><thead><tr><th>股票</th><th>主概念 / 叠加</th><th>组内位置</th><th>四日轨迹 →</th><th>观察类别</th></tr></thead><tbody id="fpRows"></tbody></table></div><p class="fmut">数字为当日连板数，断为涨停次日未封板，· 为其他未涨停日。点击股票查看证据。</p></section><aside id="fpDetail" class="fbox fdetail"></aside></div>'
+ $('fpSearch').oninput=e=>{keyword=e.target.value;rows()};rows()
+}
+$('fourOpen').onclick=()=>{$('four').showModal();page()}
+$('four').onclick=e=>{
+ const el=e.target.closest('button[data-page],[data-stock],button[data-classify],button[data-sector],button[data-tag],button[data-resetpool]');if(!el)return
+ const d=el.dataset
+ if(d.stock!=null){active=+d.stock;rows();if(innerWidth<1100)$('fpDetail').scrollIntoView({block:'start'});return}
+ if(d.page)view=d.page
+ if(d.classify!=null)category=d.classify
+ if(d.sector!=null){concept=concept===+d.sector?-1:+d.sector;category='';keyword=''}
+ if(d.tag){concept=-1;keyword=d.tag;category=''}
+ if(d.resetpool!=null){category='';keyword='';concept=-1}
+ page();$('four').scrollTop=0
+}
+})()
+
+
+function simulation(){
+ const themes=[
+ ['电网设备',['a','ab','abcde','abcdefg','abgh','abhijk','bhijklmno'],['观察','启动','扩散','加速','分歧','修复','扩散'],['主攻','云桥电器','临江机电','川岭科技、远山配电','原最高板退出涨停表，板块仍扩散。观察次日中位股能否继续晋级。']],
+ ['机器人',['abcde','abcdefg','abcde','ab','a','hi','h'],['扩散','加速','分歧','退潮','退潮','修复','分歧'],['退潮','云杉工业','未标注','未标注','新首板没有继续扩散。']],
+ ['算力',['','a','ab','c','def','dg','dghi'],['无涨停','观察','启动','分歧','扩散','分歧','修复'],['轮动','海屿光学','未标注','新湾电子','连续两天保留同一只高度股。']],
+ ['大消费',['a','ab','a','ab','ac','a','a'],['观察','扩散','分歧','修复','分歧','收缩','高位独立'],['轮动','南原食品','未标注','未标注','高度抬升，板块内没有新首板。']],
+ ['半导体',['ab','a','bc','bcd','b','ef','efg'],['观察','分歧','修复','扩散','分歧','启动','扩散'],['轮动','朝禾微电','未标注','未标注','仍需跟踪连续性。']]
+ ]
+ const names=[['松岭电气','云桥电器','丰川电力','越海电器','山原机电','','','临江机电','川岭科技','远山配电'],['朝星智造','南林精密','','','','','','云杉工业'],['','','','海屿光学','','','新湾电子'],['南原食品'],['','','','','朝禾微电']]
+ const days=Array.from({length:7},(_,i)=>({when:'第 '+(i+1)+' 日',rows:[],cycles:[]}))
+ themes.forEach(([theme,series,stages,detail],j)=>series.forEach((s,i)=>{
+ const day=days[i]
+ for(let c of s){
+ const index=c.charCodeAt(0)-97,code='99'+j+String(index+1).padStart(3,'0')
+ let level=1;for(let k=i-1;k>=0&&series[k].includes(c);k--)level++
+ day.rows.push({code,theme,name:names[j][index]||theme+'·'+c.toUpperCase(),level,turnoverPct:+(4+(index*7+i*3+j)%23+.35).toFixed(2),firstSeal:'09:'+String(31+(index*3+i)%29),reason:'虚构演示'})
+ }
+ const [position,leader,anchor,followers,view]=i===6?detail:[i<2&&j===1||i>=2&&j===0?'主攻':'轮动','','','','']
+ day.cycles.push({theme,stage:stages[i],position,leader,anchor,followers,view})
+ }))
+ return days
+}
+// END_DEMO_ONLY
+
+
+let cyMode='mine',cyIndex=-1,cyName='',cyWindow=7,cyStage='',cyEditing=false
+const cyFields=['position','stage','leader','anchor','followers','view']
+const stages=['观察','启动','扩散','加速','分歧','收缩','修复','退潮','高位独立','无涨停']
+const positions=['主攻','轮动','潜在主线','退潮','无明确主线']
+const pill=(s,k='')=>'<span class="cyLabel '+k+'">'+h(s)+'</span>'
+function roles(a,b,c){return '<div class="cyRoles">'+pill('龙头','warm')+'<div>'+h(a||'待确认')+'</div>'+pill('中军')+'<div>'+h(b||'未标注')+'</div>'+pill('跟风','cool')+'<div>'+h(c||'未标注')+'</div></div>'}
+function goodCycles(x){
+ return !x||Array.isArray(x)&&x.every(o=>o&&typeof o.theme==='string'&&cyFields.every(f=>typeof o[f]==='string'))
+}
+function storedDays(){
+ return notes.filter(n=>n.kind===board&&!n.sample).sort((a,b)=>a.when.localeCompare(b.when)).map(n=>({when:n.when,rows:parseBoard(n.body).rows,cycles:n.cycles||[],id:n.id}))
+}
+function cyDays(){return cyMode==='demo'?simulation():storedDays()}
+function groupAt(day,theme){return day?day.rows.filter(r=>r.theme===theme).sort((a,b)=>b.level-a.level||a.code.localeCompare(b.code)):[]}
+const headOf=a=>a.filter(r=>r.level===a[0]?.level)
+function summaryAt(days,i,t){
+ const now=groupAt(days[i],t),prev=groupAt(days[i-1],t),older=groupAt(days[i-2],t),record=days[i]?.cycles.find(c=>c.theme===t)||{}
+ const n=now.length,m=prev.length,high=now[0]?.level||0
+ const advance=prev.filter(a=>now.some(b=>b.code===a.code&&b.level===a.level+1)).length
+ const first=now.filter(a=>a.level===1).length
+ const stage=record.stage||(!n?'无涨停':!i?'观察':!m?'新出现':n>m?older.length>m?'修复候选':'扩散':n<m?high>=(prev[0]?.level||0)?'分歧候选':'收缩':n===1&&high>=3?'高位独立':'持平')
+ return {now,prev,record,n,m,high,advance,first,stage}
+}
+function cyOptions(items,sel){return items.map(x=>'<option '+(x===sel?'selected':'')+' value="'+h(x)+'">'+h(x||'未标注')+'</option>').join('')}
+function showCycle(){
+ const box=$('cyContent')
+ for(let b of $('cyViews').children){b.hidden=!!embedded&&b.dataset.cy!=='mine';b.classList.toggle('sel',b.dataset.cy===cyMode)}
+ 
+ const days=cyDays(),demo=cyMode==='demo'
+ if(!days.length&&embedded){box.innerHTML='<div class="cyEmpty">暂无涨停表。</div>';return}
+ if(!days.length){box.innerHTML='<div class="cyEmpty"><h3>还没有已保存的涨停表</h3><p>归档将按日期汇总各板块的涨停记录。</p><br><button class="btn" data-cy="demo">先看 7 日虚构演示</button></div>';return}
+ if(cyIndex<0||cyIndex>=days.length)cyIndex=days.length-1
+ const end=cyIndex,start=Math.max(0,end-cyWindow+1),today=days[end]
+ const dates=days.slice(start,end+1)
+ const pool=[...new Set(dates.flatMap(d=>[...d.rows,...d.cycles].map(o=>o.theme)))]
+ const all=pool.map(t=>({t,...summaryAt(days,end,t)})).sort((a,b)=>b.n-a.n||b.high-a.high)
+ const visible=all.filter(r=>!cyStage||cyStage===r.stage)
+ if(!visible.some(r=>r.t===cyName))cyName=visible[0]?.t||''
+ const selected=visible.find(r=>r.t===cyName)
+ const metric=(label,value)=>'<div><small>'+label+'</small><b>'+value+'</b></div>'
+ const note=demo?'虚构演示 · 7 个模拟交易日，阶段和角色为示例标注，不代表真实行情。':'按已录入的归档日比较。缺失交易日不补零，跨日数据请核对是否连续。'
+ const dayLabel=d=>demo?d.when:d.when.slice(5)
+ const head='<div class="row between"><div class="row cyBar"><strong>截至</strong><select id="cyDate" aria-label="截至日期">'+days.map((d,i)=>'<option value="'+i+'" '+(i===end?'selected':'')+'>'+h(d.when)+'</option>').reverse().join('')+'</select><select id="cyWindow" aria-label="回看范围">'+[5,7,10,20].map(k=>'<option value="'+k+'" '+(cyWindow===k?'selected':'')+'>近 '+k+' 期</option>').join('')+'</select><select id="cyStage" aria-label="当期阶段"><option value="">所有阶段</option>'+cyOptions([...new Set(all.map(x=>x.stage))],cyStage)+'</select></div>'+pill(demo?'示例数据':'涨停归档',demo?'warm':'')+'</div><p class="cyHint">'+note+'</p>'
+ const grid='<div class="cyPanel"><div class="row between"><h3>板块周期对照</h3><small>上行显示阶段，下行显示涨停家数 / 最高连板。点击单元格回看当期。</small></div><div class="cyScroll" id="cyGrid"><table class="heat"><thead><tr><th>板块</th>'+dates.map((d,i)=>'<th class="'+(start+i===end?'current':'')+'"><button data-idx="'+(i+start)+'">'+h(dayLabel(d))+'</button></th>').join('')+'<th>板块地位</th></tr></thead><tbody>'+visible.map(({t,record})=>'<tr class="'+(t===cyName?'focus':'')+'"><td><button data-theme-name="'+h(t)+'">'+h(t)+'</button></td>'+dates.map((d,i)=>{
+ const q=summaryAt(days,start+i,t)
+ const color=/退潮|收缩/.test(q.stage)?'#e6ebee':/分歧/.test(q.stage)?'#fcebcf':/修复/.test(q.stage)?'#dfeafb':/扩散|加速/.test(q.stage)?'#cde9da':q.n?'#eff5ed':'#f7f8f8'
+ return '<td><button class="cell '+(t===cyName&&i+start===end?'sel':'')+'" style="background:'+color+'" data-idx="'+(i+start)+'" data-theme-name="'+h(t)+'">'+h(q.stage)+'<small>'+q.n+' 只 / '+(q.high?q.high+' 板':'—')+'</small></button></td>'
+ }).join('')+'<td>'+pill(record.position||'待判断',record.position==='主攻'?'warm':record.position==='退潮'?'fade':'cool')+'</td></tr>').join('')+'</tbody></table></div></div>'
+ if(!selected){box.innerHTML=head+grid;return}
+ const {t,record:r,now,prev,high,n,m,advance,first,stage}=selected
+ const leaders=headOf(now),old=headOf(prev),off=old.filter(a=>!now.some(b=>b.code===a.code))
+ const desc=off.length?'上期最高板 '+off.map(o=>o.name).join('、')+' 本期不在该板块涨停表，需查收盘表现。':m&&n?'上期最高板仍在本期该板块涨停表。':'缺少可对照的上期高度股。'
+ const names=leaders.map(x=>x.name).join('、')||'无'
+ const evolution=dates.map((d,j)=>{
+ const q=summaryAt(days,start+j,t),a=headOf(q.now),lead=q.record.leader||a.map(r=>r.name).join(' / ')||'—'
+ return '<td><button data-idx="'+(start+j)+'" data-theme-name="'+h(t)+'" style="line-height:1.6;padding:6px 3px;display:block;max-width:165px;overflow:hidden;text-overflow:ellipsis" title="'+h(lead)+'">'+h(lead)+'<small style="display:block;font-size:11px">'+(q.record.leader?'标注龙头':a.length?'最高 '+q.high+' 板':'未上榜')+'</small></button></td>'
+ }).join('')
+ const followRow='<tr style="background:#f6faf8"><td><b>'+h(t)+'</b><br><small>龙头追踪</small></td>'+evolution+'<td><small>标注优先</small></td></tr>'
+ const detail='<div class="cySummary"><section class="cyPanel"><div class="row between"><h3>'+h(t)+' · '+h(today.when)+'</h3>'+pill(stage,r.stage?'':'cool')+'</div><div class="cyStats">'+metric('涨停家数',n+(end?' <small>'+(n>m?'+':'')+(n-m)+'</small>':''))+metric('新增首板',first)+metric('最高连板',high||'—')+metric('上期晋级',m?advance+' / '+m:'—')+'</div><div class="cyCall"><b>本期最高板</b>　'+h(names)+'<br>'+h(desc)+'</div></section><section class="cyPanel"><div class="row between"><h3>板块角色与判断</h3>'+(!demo&&!publicMode?'<button data-edit-cycle>编辑判断</button>':pill(demo?'演示标注':'归档','fade'))+'</div>'+roles(r.leader,r.anchor,r.followers)+'<p class="cyHint">'+h(r.view||'暂未填写。仅凭涨停表无法判定中军。')+'</p></section></div>'
+ const editor=cyEditing&&!demo&&!publicMode?'<section class="cyPanel"><h3>记录当日判断</h3><br><div class="cyFields">'+cyFields.map((f,i)=>'<label>'+['板块地位','周期阶段','龙头','中军','跟风','依据 / 次日验证'][i]+(i<2?'<select id="cy_'+f+'">'+cyOptions(['',...(i?stages:positions)],r[f])+'</select>':'<input id="cy_'+f+'" value="'+h(r[f]||'')+'">')+'</label>').join('')+'</div><br><div class="row between"><button data-edit-cycle>取消</button><button id="cySave" class="primary">保存到当日归档</button></div></section>':''
+ const list='<div class="cyPanel"><div class="row between"><h3>涨停明细 · '+h(t)+'</h3>'+(!demo?'<button id="cyLink">查看当日完整涨停表 ↗</button>':'')+'</div><div class="cyScroll"><table><thead><tr><th>股票</th><th>代码</th><th>上期连板</th><th>本期连板</th><th>换手率</th><th>首次封板</th><th>备注</th></tr></thead><tbody>'+now.map(a=>'<tr><td>'+h(a.name)+'</td><td>'+h(a.code)+'</td><td>'+(prev.find(x=>x.code===a.code)?.level||'—')+'</td><td>'+a.level+'</td><td>'+(a.turnoverPct==null?'—':a.turnoverPct.toFixed(2)+'%')+'</td><td>'+h(a.firstSeal||'—')+'</td><td>'+h(a.reason||'—')+'</td></tr>').join('')+'</tbody></table></div><p class="cyHint">晋级为上期同题材涨停股中，本期连板数恰好增加一板的家数。未标注时按家数变化提示扩散、收缩或持平，前期收缩后回升提示修复候选，家数减少但高度维持提示分歧候选。阶段仅供复盘。</p></div>'
+ box.innerHTML=head+grid.replace("</tbody>",()=>followRow+"</tbody>")+detail+editor+list
+ if($('cySave'))$('cySave').onclick=()=>{
+ const rec=notes.find(a=>a.id===today.id)
+ rec.cycles=[...(rec.cycles||[]).filter(x=>x.theme!==t),{theme:t,...Object.fromEntries(cyFields.map(f=>[f,$('cy_'+f).value.trim()]))}]
+ cyStage='';cyEditing=false;persist();render();showCycle()
+ }
+ if($('cyLink'))$('cyLink').onclick=()=>{$('cycle').close();reset();$('day').value=today.when;tab=board;render();$('tabs').scrollIntoView()}
+ const sc=$('cyGrid');sc.scrollLeft=sc.scrollWidth;requestAnimationFrame(()=>sc.scrollLeft=sc.scrollWidth)
+}
+$('cycleOpen').onclick=()=>{
+ cyMode=storedDays().length||embedded?'mine':'demo';cyIndex=-1;cyStage='';cyName='';cyEditing=false
+ $('cycle').showModal();showCycle();$('cycle').scrollTop=0
+}
+$('cycle').addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ const v=b.dataset
+ if(cyEditing&&(v.cy||v.idx!==undefined||v.themeName!==undefined)&&!confirm('放弃未保存的板块判断？'))return
+ if(v.cy){cyMode=v.cy;cyIndex=-1;cyName='';cyStage='';$('cycle').scrollTop=0}
+ else if(v.idx!==undefined||v.themeName!==undefined){if(v.idx!==undefined){cyIndex=+v.idx;cyStage=''}if(v.themeName)cyName=v.themeName}
+ else if(b.hasAttribute('data-edit-cycle')){cyEditing=!cyEditing;showCycle();$('cySave')?.scrollIntoView({block:'center'});return}
+ else return
+ cyEditing=false;showCycle()
+})
+$('cycle').onchange=e=>{
+ const {id,value}=e.target
+ if(cyEditing&&['cyDate','cyWindow','cyStage'].includes(id)&&!confirm('放弃未保存的板块判断？')){e.target.value=({cyDate:cyIndex,cyWindow,cyStage})[id];return}
+ if(id==='cyDate'){cyIndex=+value;cyStage=''}
+ else if(id==='cyWindow')cyWindow=+value
+ else if(id==='cyStage')cyStage=value
+ else return
+ cyEditing=false;showCycle()
+}
+
+
+const legacyArticles=[
+ {title:'php基础概念',when:'2023-03-02',url:'/2023/03/02/php/',category:'技术笔记',summary:'从静态网页与动态网页的区别说起，整理 PHP 的语法、变量、数据类型和运算符。'},
+ {title:'yuanshen',when:'2023-02-12',url:'/2023/02/12/yuanshen/',category:'游戏随笔',summary:'原神游玩记录，从入坑时的回忆到版本活动和抽卡经历。'}
+]
+function legacyCards(term){
+ if(!reader||tab!=='全部'||archive||stock||themeFilter)return ''
+ return legacyArticles.filter(a=>(!$('day').value||a.when===$('day').value)&&Object.values(a).join(' ').toLowerCase().includes(term)).map(a=>'<article class="box note legacyArticle"><div class="row between"><span class="tag">'+a.category+'</span><time>'+a.when+'</time></div><a href="'+a.url+'">'+a.title+'<span>↗</span></a><div class="snippet">'+a.summary+'</div></article>').join('')
+}
+async function getRecords(latest=false){
+ let r=await fetch(latest?'https://raw.githubusercontent.com/wssf14/wssf14.github.io/main/journal/records.json?check='+Date.now():'/journal/records.json',{cache:'no-store'}).catch(()=>null)
+ if(latest&&!r?.ok)r=await fetch('https://api.github.com/repos/wssf14/wssf14.github.io/contents/journal/records.json?ref=main',{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'}})
+ if(!r?.ok)throw Error('读取失败')
+ const obj=await r.json()
+ validate(obj)
+ return obj
+}
+$('readFour').onclick=()=>$('fourOpen').click()
+$('readCycle').onclick=()=>$('cycleOpen').click()
+let publishing=null
+$('publishOpen').onclick=async()=>{
+ const dlg=$('pubBox')
+ $('pubStatus').textContent='正在核对 GitHub 主分支上的公开记录…'
+ $('pubActions').hidden=true
+ dlg.showModal()
+ try{
+ const obj=await getRecords(true)
+ publishing=obj
+ const local=notes.filter(n=>!n.sample)
+ $('pubSelect').innerHTML=local.map(n=>'<option value="'+h(n.id)+'">'+h(n.when+' · '+n.kind+' · '+(n.title||n.ticker||n.body).slice(0,34))+'</option>').join('')
+ $('pubStatus').textContent=local.length?'已核对 '+obj.notes.length+' 条公开记录。本次只合并下方选中的一条。':'请先保存一条本地记录。'
+ $('pubActions').hidden=!local.length
+ if(local.length)$('pubSelect').onchange()
+ }catch{$('pubStatus').textContent='暂时无法核对仓库的最新版本，请稍后重试。当前内容仍保留在本机，可在数据管理中导出备份。'}
+}
+$('pubSelect').onchange=()=>{
+ const n=notes.find(a=>a.id===$('pubSelect').value)
+ const prior=publishing.notes.find(a=>a.id===n.id||n.kind===board&&a.kind===board&&a.when===n.when)
+ const copy={...n,id:prior?.id||n.id}
+ if(!copy.parent||!publishing.notes.some(a=>a.id===copy.parent))delete copy.parent
+ const files=[copy,...publishing.notes.filter(a=>a.id!==copy.id)]
+ $('pubAction').textContent=(prior?'将替换同编号或同日涨停归档。':'将新增一条公开记录。')+'正文、图片、来源和复盘信息都会公开。'
+ $('pubText').value=JSON.stringify({version:1,notes:files,folders:[...new Set(files.map(folderOf))]},null,2)
+}
+$('copyPublish').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('pubText').value);$('pubAction').textContent='已复制。请在 GitHub 文件编辑区全选替换，再检查差异并提交。'}
+ catch{$('pubText').select();$('pubAction').textContent='浏览器未允许自动复制，请手动复制选中的内容。'}
+}
+$('downloadPublish').onclick=()=>download('json',$('pubText').value,'records')
+function updatePublic(){
+ if(!reader)return
+ const flat=notes.length===0
+ $('dirs').hidden=false
+ $('queue').parentElement.nextElementSibling.hidden=true
+ $('tree').insertAdjacentHTML('beforeend','<a class="old" href="/archives/">旧站归档 <small>2 篇 ↗</small></a><a class="old" href="/2023/03/02/php/">php基础概念<small>03.02</small></a><a class="old" href="/2023/02/12/yuanshen/">yuanshen<small>02.12</small></a>')
+ $('list').parentElement.hidden=!$('list').querySelector('button')
+ $('queue').parentElement.hidden=!$('queue').querySelector('button')
+ $('hint').textContent=flat?'旧文 2 篇':'共 '+(notes.length+2)+' 条'
+}
+function startBlog(){
+ if(reader){
+ document.querySelector('header').classList.add('readerHeader')
+ $('visit').remove();$('tools').hidden=true;$('heading').textContent='全部文章'
+ $('welcome').hidden=false
+ document.querySelector('.side>.mut').textContent='Hongzhi Zou · 记录股票、技术与生活。'
+ $('writeLink').hidden=false
+ $('mobileTree').textContent='文章目录 ↓'
+ render()
+ getRecords().then(obj=>{
+ notes=obj.notes.filter(n=>!n.sample);folders=obj.folders||[]
+ $('liveInfo').textContent=notes.some(n=>n.kind===board)?'已公开的涨停表可在主线龙头中回看。四日观察为方法演示。':'四日观察与主线龙头目前展示虚构样例，仅用于说明复盘方法。'
+ render()
+ }).catch(()=>{$('liveInfo').textContent='暂时无法读取新增记录，以下旧文仍可阅读。';render()})
+ }else{
+ $('welcome').hidden=true
+ $('home').onclick=()=>location.assign('/')
+ $('writeLink').textContent='公开首页';$('writeLink').href='/'
+ $('liveInfo').textContent='写作区 · 保存只写入本机，点击「准备发布」后由 GitHub 验证仓库写入权限。'
+ document.querySelector('.side>.mut').textContent='草稿保存在本浏览器，切换设备前请导出 JSON 备份。公开文章以 GitHub 已提交的内容为准。'
+ fill(draft||{});render()
+ }
+}
+startBlog()
+
+</script></body></html>
