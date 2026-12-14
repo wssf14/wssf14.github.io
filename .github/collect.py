@@ -222,7 +222,7 @@ def main():
     check(set(heights)==set(pools[-1]) and set(yesterday)==set(pools[-2]),'current or previous stock pool mismatch')
     check(not set(heights)&(down|broken),'conflicting market status')
     for c,h in heights.items():
-        check(h>=1 and all((c in pools[-i])==(i<=h) for i in range(1,5)), 'sequence mismatch')
+        check(h>=1 and all((c in pools[-i])==(i<=h) for i in range(1,min(5,h+2))), 'sequence mismatch')
     codes=sorted(set().union(*pools))
     q=quotes(codes,day)
     report=analyse(dates,pools,heights,broken,down,q)
