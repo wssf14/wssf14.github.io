@@ -35,12 +35,23 @@ def attempt(key, fn):
         print("CHECK", key, "FAILED", type(ex).__name__, getattr(ex, "code", ""), flush=True)
         return None
 
-def pool(day, route, sort):
+def pool(day, route, sort, page_size=10000, reference_day=None):
     # Public Eastmoney quote pool parameters as used by AKShare stock_ztb_em.
-    data = get("https://push2ex.eastmoney.com/" + route, dict(
-        ut="7eea3edcaed734bea9cbfc24409ed989", dpt="wz.ztzt", Pageindex=0,
-        pagesize=10000, sort=sort, date=day))["data"]
-    rows = data["pool"]
+    def page(index):
+        return get("https://push2ex.eastmoney.com/" + route, dict(
+            ut="7eea3edcaed734bea9cbfc24409ed989", dpt="wz.ztzt", Pageindex=index,
+            pagesize=page_size, sort=sort, date=day))["data"]
+    data = page(0)
+    rows = list(data["pool"])
+    n = int(data["tc"])
+    if n > 6000:
+        raise ValueError("unexpected total")
+    for i in range(1,math.ceil(n/page_size)):
+        time.sleep(1)
+        part = page(i)
+        if part["qdate"] != data["qdate"] or int(part["tc"]) != n:
+            raise ValueError("snapshot changed")
+        rows.extend(part["pool"])
     same = str(data.get("qdate", "")).replace("-", "") == day
     count = len(rows)
     codes = {r["c"] for r in rows if re.fullmatch(r"\d{6}", str(r["c"]))}
@@ -55,6 +66,8 @@ def pool(day, route, sort):
             raise ValueError("cross-source conflict")
         # The historical endpoint can report the latest quote date for older requests.
         same = same or (ref and day < "20261214")
+    if reference_day is not None:
+        same = same or str(data.get("qdate")) == reference_day
     if not same or len(codes) != count or str(data.get("tc")) != str(count):
         raise ValueError("unverified snapshot")
     return {r["c"]: r for r in rows}
@@ -113,10 +126,16 @@ if __name__ == "__main__":
     for d in ("20261210","20261209","20261208"):
         daily.append(attempt(d,lambda: pool(d,"getTopicZTPool","fbt:asc")))
         time.sleep(1)
+    for i, d in enumerate(("20261214","20261211","20261210","20261209","20261208")):
+        if daily[i] is None:
+            daily[i] = attempt("repaginate_"+d,lambda:pool(d,"getTopicZTPool","amount:desc",50))
     if all(daily[:4]):
         print("CHECK four_day_unique",len(set().union(*daily[:4])))
     if feeds[2]:
         print("CHECK disputed_close_in_broken","603119" in feeds[2])
     ready = ready and all(daily)
+    yest = attempt("yesterday",lambda:pool(day,"getYesterdayZTPool","zs:desc"))
+    if yest and feeds[1]:
+        print("CHECK previous_matches_yesterday",set(yest)==set(feeds[1]))
     print("CHECK sample_ready",bool(ready and concept))
     sys.exit(0 if ready and concept else 1)
