@@ -14,4 +14,4 @@ jobs:
         with:
           persist-credentials: false
       - name: Check public feeds without publishing
-        run: python3 .github/market_trial.py --replay
+        run: python3 .github/diagnose.py
