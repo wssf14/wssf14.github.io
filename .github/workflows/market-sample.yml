@@ -2,9 +2,9 @@ name: Market data sample
 on:
   push:
     branches: ['check/market-sample-20261214']
-  workflow_dispatch:
+    paths: ['.github/collect.py','.github/workflows/market-sample.yml']
 permissions:
-  contents: read
+  contents: write
 jobs:
   sample:
     runs-on: ubuntu-latest
@@ -12,6 +12,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
-      - name: Check public feeds without publishing
-        run: python3 .github/diagnose.py
+          persist-credentials: true
+      - name: Generate closing note on the staging branch
+        run: python3 .github/collect.py --initial
+      - name: Save staged note
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- market/2026-12-14.json market/archive.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Prepare December 14 research note'
+            git push origin HEAD:refs/heads/check/market-sample-20261214
+          fi
