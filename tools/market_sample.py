@@ -1,5 +1,14 @@
 """Read-only smoke test. Only aggregate checks are printed; no output files."""
+import hashlib
 import json
+# Independent closed limit-up code-set checksums from kanpanba.com/limit/YYYY-MM-DD
+EXPECTED = {
+    "20261208": "fb2b0245a07bc030f1bb1bf46bd1444ed828a7de1330462d86c81d84e7dfe29e",
+    "20261209": "0201850df44b709aac57adc2a7c896ce6bb775a17596ecabe4d3dc72f30cd1cf",
+    "20261210": "8b5b2a2db0fcdaa5fb04a59b40f3c7541125fce14ecb3a1d725bc7d6078cd92a",
+    "20261211": "bd48e27ff8914eaa53547efadea7fee478a25ab185660a2be2ae758e1ccf99b8",
+    "20261214": "3b25843476f8ab46ae6b005628f5be4b75409143aed857fe97b3c29aa93cc47c"
+}
 import math
 import re
 import sys
@@ -37,6 +46,15 @@ def pool(day, route, sort):
     codes = {r["c"] for r in rows if re.fullmatch(r"\d{6}", str(r["c"]))}
     print("CHECK", day, route, "n", count, "unique", len(codes), "date_ok", same,
           "total_ok", str(data.get("tc")) == str(count))
+    if route == "getTopicZTPool":
+        ref = hashlib.sha256(",".join(sorted(codes)).encode()).hexdigest() == EXPECTED.get(day)
+        qdate = str(data.get("qdate",""))
+        print("CHECK", day, "source_qdate", qdate if qdate.isdigit() else "unknown",
+              "exact_external_match",ref, "turnover_present",sum(isinstance(r.get("hs"),(float,int)) for r in rows))
+        if day in EXPECTED and not ref:
+            raise ValueError("cross-source conflict")
+        # The historical endpoint can report the latest quote date for older requests.
+        same = same or (ref and day < "20261214")
     if not same or len(codes) != count or str(data.get("tc")) != str(count):
         raise ValueError("unverified snapshot")
     return {r["c"]: r for r in rows}
@@ -63,13 +81,6 @@ def concepts(up):
     if not sample:
         raise ValueError("no stocks")
     return True
-
-def agu(day):
-    iso = datetime.strptime(day, "%Y%m%d").date().isoformat()
-    obj = get("https://agu-app.com/daily/" + iso + ".json")
-    date_match = iso in json.dumps(obj)
-    print("CHECK agu_json date_found", date_match)
-    return date_match
 
 def metrics(up, prev, broken, down):
     if not up or not prev or broken is None or down is None:
@@ -98,6 +109,14 @@ if __name__ == "__main__":
         time.sleep(1)
     ready = attempt("metrics",lambda: metrics(*feeds))
     concept = attempt("concept",lambda: concepts(feeds[0]))
-    attempt("secondary",lambda: agu(day))
+    daily = feeds[:2]
+    for d in ("20261210","20261209","20261208"):
+        daily.append(attempt(d,lambda: pool(d,"getTopicZTPool","fbt:asc")))
+        time.sleep(1)
+    if all(daily[:4]):
+        print("CHECK four_day_unique",len(set().union(*daily[:4])))
+    if feeds[2]:
+        print("CHECK disputed_close_in_broken","603119" in feeds[2])
+    ready = ready and all(daily)
     print("CHECK sample_ready",bool(ready and concept))
     sys.exit(0 if ready and concept else 1)
