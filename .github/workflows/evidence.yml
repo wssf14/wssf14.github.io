@@ -1,0 +1,21 @@
+name: Validate five-session inputs
+on:
+  push:
+    branches: ['check/five-day-20261215']
+    paths: ['.github/collect.py', '.github/workflows/evidence.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u .github/collect.py
+      - name: Stage validated indicators
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add session.json
+          git commit -m 'Check daily market indicators'
+          git push origin HEAD:refs/heads/check/five-day-20261215
