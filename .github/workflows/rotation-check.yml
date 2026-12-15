@@ -1,0 +1,23 @@
+name: Verify market context
+on:
+  push:
+    branches: ['check/rotation-20261215']
+    paths: ['.github/rotation.py', '.github/workflows/rotation-check.yml']
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 - <<'PY'
+          import sys, json
+          sys.path.insert(0,'.github')
+          import rotation as r
+          d=json.load(open('market/2026-12-15.json'))
+          print('CONTEXT',json.dumps(r.sources(d),ensure_ascii=False))
+          PY
