@@ -1,16 +1,16 @@
 name: A-share evening journal
 on:
   schedule:
-    # UTC. Beijing 20:00, 20:20, 20:45, 21:17, 23:05 and 00:27 next day.
+    # UTC. Beijing 20:00, 20:07, 20:20, 20:45, 21:17, 23:05 and 00:27 next day.
     - cron: '0 12 * * 1-5'
-    - cron: '20,45 12 * * 1-5'
+    - cron: '7,20,45 12 * * 1-5'
     - cron: '17 13 * * 1-5'
     - cron: '5 15 * * 1-5'
     - cron: '27 16 * * 1-5'
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/collect.py', '.github/workflows/market-daily.yml']
+    paths: ['.github/collect.py', '.github/signals.py', '.github/workflows/market-daily.yml']
 permissions:
   contents: write
   pages: write
@@ -34,12 +34,14 @@ jobs:
           dates=json.loads((root/'archive.json').read_text())
           d=json.loads((root/(dates[0]+'.json')).read_text())
           assert d['date']==dates[0] and len(d['rows'])==len({r['c'] for r in d['rows']})
-          assert all(d['counts'][i]==sum(r['path'][i] for r in d['rows'])==sum(g['ns'][i] for g in d['groups']) for i in range(4))
-          assert collect.commentary(d)
+          assert all(d['counts'][i]==sum(r['path'][i] for r in d['rows'])==sum(g['ns'][i] for g in d['groups']) for i in range(len(d["dates"])))
+          import signals
           print('Validated', d['date'],len(d['rows']), 'securities')
           PY
-      - name: Validate session and prepare four-day review
+      - name: Collect five sessions and validate trade date, daily bars and turnover
         run: python3 -u .github/collect.py
+      - name: Analyse volume, sentiment, concept rotation and auction candidates
+        run: python3 -u .github/signals.py
       - name: Publish only validated journal data
         env:
           GH_TOKEN: ${{ github.token }}
@@ -54,5 +56,5 @@ jobs:
           git commit -m "Archive market research $(TZ=Asia/Shanghai date +%F)"
           git pull --rebase origin main
           git push origin HEAD:main
-          echo "Published $(head -c 12 market/archive.json) on main" >> "$GITHUB_STEP_SUMMARY"
+          echo "Published $(date -u +%FT%TZ) on main" >> "$GITHUB_STEP_SUMMARY"
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent || echo "::warning::Pages refresh unavailable. Readers can use the validated archive on main."
