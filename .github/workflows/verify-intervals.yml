@@ -1,0 +1,31 @@
+name: Verify intraday coverage
+on:
+  push:
+    branches: [check/intraday-20261215]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -u - <<'PY'
+          import sys,json
+          sys.path.insert(0,'.github')
+          from collect import read
+          for s in ['sz000721','sh600519']:
+              for i,fn in enumerate([
+                 lambda:read('https://ifzq.gtimg.cn/appstock/app/kline/mkline',{'param':s+',m5,,100'})['data'][s]['m5'],
+                 lambda:read('https://web.ifzq.gtimg.cn/appstock/app/kline/mkline',{'param':s+',m5,,100'})['data'][s]['m5'],
+                 lambda:read('https://web.ifzq.gtimg.cn/appstock/app/day/query',{'code':s})['data'][s]['data'],
+                 lambda:read('https://push2his.eastmoney.com/api/qt/stock/kline/get',dict(secid=('0.' if s.startswith('sz') else '1.')+s[2:],klt=5,fqt=0,beg='20261215',end='20261215',lmt=100,fields1='f1,f2,f3,f4,f5,f6',fields2='f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61'))['data']['klines']
+              ]):
+                  try:
+                      a=fn()
+                      print('CHECK',s,i,len(a),str(a[0])[:160],str(a[-1])[:160])
+                      if i<2:print('SUM',s,sum(float(x[5]) for x in a[-48:]),a[-48][:6],a[-25][:6])
+                      if i==2:print('DETAIL',str(a)[-165:])
+                  except Exception as e:print('ERR',i,str(e)[:80])
+          PY
