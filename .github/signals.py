@@ -148,6 +148,8 @@ def analyse(d,context=None):
     return d
 
 def publish(d):
+    from rebound import analyse as track_pullbacks
+    track_pullbacks(d)
     root=Path('market')
     root.mkdir(exist_ok=True)
     check(d['date']==d['dates'][-1] and len(d['dates'])==5,'bad report date')
@@ -169,7 +171,7 @@ if __name__=='__main__':
             if len(d.get('dates',[]))==5:
                 ctx=sources(d)
                 previous=d.get('rotation',{})
-                if 'rotation' not in d or set(ctx['flow'])-set(previous.get('flow',{})) or any(k in ctx and k not in previous for k in ('sh','sz','wide','div')):
+                if 'rebound' not in d or d['rebound'].get('missing') or 'rotation' not in d or set(ctx['flow'])-set(previous.get('flow',{})) or any(k in ctx and k not in previous for k in ('sh','sz','wide','div')):
                     prior={k:previous[k] for k in ('sh','sz','wide','div') if k in previous}
                     ctx={**prior,**ctx,'flow':{**previous.get('flow',{}),**ctx['flow']}}
                     publish(analyse(d,ctx))

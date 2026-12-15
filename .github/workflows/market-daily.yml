@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/collect.py', '.github/signals.py', '.github/rotation.py', '.github/workflows/market-daily.yml']
+    paths: ['.github/collect.py', '.github/signals.py', '.github/rotation.py', '.github/rebound.py', '.github/workflows/market-daily.yml']
 permissions:
   contents: write
   pages: write
@@ -21,7 +21,7 @@ jobs:
   daily:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 16
     steps:
       - uses: actions/checkout@v4
       - name: Check the published archive
@@ -40,7 +40,7 @@ jobs:
           PY
       - name: Collect five sessions and validate trade date, daily bars and turnover
         run: python3 -u .github/collect.py
-      - name: Analyse market breadth, fund flow, sector cycles and auction priorities
+      - name: Analyse market breadth, fund flow, sector cycles, intraday recoveries and auction priorities
         run: python3 -u .github/signals.py
       - name: Publish only validated journal data
         env:
