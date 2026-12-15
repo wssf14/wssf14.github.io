@@ -1,8 +1,12 @@
 name: A-share evening journal
 on:
   schedule:
-    # Beijing 20:00, then two catch-up opportunities if no note exists.
-    - cron: '0,20,45 12 * * 1-5'
+    # UTC. Beijing 20:00, 20:20, 20:45, 21:17, 23:05 and 00:27 next day.
+    - cron: '0 12 * * 1-5'
+    - cron: '20,45 12 * * 1-5'
+    - cron: '17 13 * * 1-5'
+    - cron: '5 15 * * 1-5'
+    - cron: '27 16 * * 1-5'
   workflow_dispatch:
   push:
     branches: [main]
@@ -35,18 +39,20 @@ jobs:
           print('Validated', d['date'],len(d['rows']), 'securities')
           PY
       - name: Validate session and prepare four-day review
-        if: github.event_name != 'push'
-        run: python3 .github/collect.py
+        run: python3 -u .github/collect.py
       - name: Publish only validated journal data
-        if: github.event_name != 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git add -- market/
-          if git diff --cached --quiet; then exit 0; fi
+          if git diff --cached --quiet; then
+            echo 'No new archive. See the collector step for the session date.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "Archive market research $(TZ=Asia/Shanghai date +%F)"
           git pull --rebase origin main
           git push origin HEAD:main
+          echo "Published $(head -c 12 market/archive.json) on main" >> "$GITHUB_STEP_SUMMARY"
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent || echo "::warning::Pages refresh unavailable. Readers can use the validated archive on main."

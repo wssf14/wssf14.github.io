@@ -219,8 +219,11 @@ def commentary(r):
 
 def main():
     now=datetime.now(CN)
-    day=now.date().isoformat()
-    if now.hour<20 or now.weekday()>4:
+    # If a scheduled job was delayed past midnight, finish the previous session.
+    session=(now-timedelta(hours=6)).date()
+    day=session.isoformat()
+    print('CHECK Beijing',now.isoformat(),'session',day)
+    if 6<=now.hour<20 or session.weekday()>4:
         print('Outside evening window')
         return
     datefile=out/(day+'.json')
@@ -245,6 +248,7 @@ def main():
     check(len(q)>=len(codes)*.95,'insufficient closing coverage')
     report=analyse(dates,pools,heights,broken,down,q)
     report['brief']=commentary(report)
+    check(all(report['counts'][i]==sum(r['path'][i] for r in report['rows'])==sum(g['ns'][i] for g in report['groups']) for i in range(4)), 'archive totals mismatch')
     print('CHECK close',dates,report['counts'],len(codes),len(broken),len(down),report['advanced'],report['prev'])
     print('CHECK themes',[(r['g'],r['ns'],r['lead'],r['mid']) for r in report['groups'][:7]])
     print('CHECK states',[(k,sum(r['state']==k for r in report['rows'])) for k in sorted(set(r['state'] for r in report['rows']))])
