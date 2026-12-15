@@ -211,7 +211,7 @@ def read_cycle(d,ctx,phase_fn):
                 broad=len(gains)>=3 and sum(v>0 for v in gains)*2>len(gains)
                 relative=broad and med>0 and wide is not None and med>wide
                 bid=relative and net is not None and net>0 and (weak_index or risk)
-                if bid and spread is not None and spread>0:support=.7
+                if bid and spread is not None and spread>0 and div>0:support=.7
                 tag=('样本较少' if len(gains)<3 else '防守轮动待确认' if bid else
                      '相对走强，待验证资金' if relative else '未见普遍走强')
                 shelter.append(dict(name=name,size=len(gains),median=med,status=tag,relative=relative))
@@ -267,17 +267,12 @@ def read_cycle(d,ctx,phase_fn):
         r['contextScore']=round(.8*g['heat']+adj,2)
         r['priority']=round(r['score']+r['contextScore'],2)
         r['rationale']=reasons
-    ranked=sorted(candidates,key=lambda r:(-r['priority'],r['px'],r['c']))
+    from leadership import apply
+    ranked=apply(d,context)
     d['ranked']=[r['c'] for r in ranked]
     for event in d['handoffs']:
         event['first'].sort(key=lambda c:d['ranked'].index(c) if c in d['ranked'] else len(rows))
-    # Highlight sector representatives separately from the full watch order.
-    chosen=[]
-    for name in d['directions']:
-        best=next((r for r in ranked if r['g']==name),None)
-        if best:chosen.append(best)
-
-    context['firstLook']=[r['c'] for r in chosen[:3]]
+    context['firstLook']=[r['c'] for r in ranked if r['tier']=='先看承接'][:3]
     context['cautious']=is_thin
     d['rotation']=context
     print('ROTATION',d['date'],d['directions'],context['firstLook'],context['cooled'])

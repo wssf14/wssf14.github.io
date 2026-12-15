@@ -141,9 +141,9 @@ def evaluate(r,g,s,d):
     cold=d['mode']=='防守'
     peers=[x['chg'] for x in d['rows'] if x['c']!=r['c'] and x['g']==g['g'] and x.get('chg') is not None]
     relative=round(r['chg']-median(peers),2) if len(peers)>=3 else None
-    old=[x['y'] for x in d['rows'] if x.get('old')==r.get('old') and x.get('y')]
-    role=('昨日板块最高板' if r['y']>=2 and r['y']==max(old,default=0) else
-          '昨日中位连板' if r['y']>=2 else '昨日首板' if r['y'] else str(ago)+' 个交易日前封板')
+    old=[x['beforeRun'] for x in d['rows'] if x['oldTheme']==r['oldTheme'] and x['beforeRun']]
+    role=('昨日板块最高板' if r['beforeRun']>=2 and r['beforeRun']==max(old,default=0) else
+          '昨日中位连板' if r['beforeRun']>=2 else '昨日首板' if r['y'] else str(ago)+' 个交易日前封板')
     support=[]
     caution=[]
     if held:support.append('回到均价上方并企稳' if below else '尾盘守住均价')
@@ -177,6 +177,22 @@ def evaluate(r,g,s,d):
            (held or (bounce>=1.5 and tail>0 and loc>=55 and not retreat)))
     tier=('优先核对' if valid and score>=4 and held and tail>=-.3 and not (high and cold)
           else '等修复' if valid and score>=1 else '暂缓')
+    env=d.get('playbook',{})
+    access=g.get('access',{})
+    former=(role=='昨日板块最高板')
+    if former:support.append('昨日同题材最高板，先比较核心修复')
+    if access.get('fading') or (env.get('shelter') and not access.get('defensive')):
+        caution.append('题材退潮或资金偏向其他防守方向')
+        if tier=='优先核对':tier='等修复'
+        score-=1
+    if (cold or env.get('late')) and not former:
+        if tier=='优先核对':tier='等修复'
+        if relative is not None and relative<=-3:
+            tier='暂缓'
+            caution.append('同题材中明显落后，等前排企稳')
+        score-=.75
+    if former and held and not sold:score+=.5
+    score=round(score,2)
     if cold:caution.append('市场处于防守期')
     if not valid and not caution:caution.append('回升幅度或均价支撑不足')
     return dict(tier=tier,score=score,ago=ago,role=role,previous=prev,threshold=ref,gap=gap,

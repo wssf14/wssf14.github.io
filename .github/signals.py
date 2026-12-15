@@ -78,7 +78,7 @@ def histories(d,previous=None):
         except (OSError, ValueError):previous={}
     archive={x['c']:x for x in previous.get('rows',[]) if previous.get('date')==prev}
     for r in d['rows']:
-        for key in ('skip','priority','rationale','contextScore','handoff','scopePlus','limitNote'):
+        for key in ('seat','seatWhy','tier','decision','skip','priority','rationale','contextScore','handoff','scopePlus','limitNote'):
             r.pop(key,None)
         old=archive.get(r['c'],{})
         r['beforeRun']=max(r['y'],old.get('closingRun',old.get('h',0)),r['h']-1)
@@ -152,7 +152,7 @@ def classify(r,g):
     if (r['z']>=1 or r['end']>r['f']) and r['end']>=r['f']:r['watch'].append('弱转强待验')
     if h==2 and r['lowBase']:r['watch'].append('低位二进三')
     if r['bursts']>=2:r['watch'].append('兑现风险')
-    r['score']=sum([int(0<r['cap']<100),2*(p<=15),int(p<=10),2*r['lowBase'],
+    r['score']=sum([2*r['lowBase'],
         2*(r['trend']=='多头排列'),int(3<=mass<=22),2*int(r['confirmed']),
         int(r['v5']>=1.3),int(g['k']>0),
         -2*(r['bursts']>=2),-2*(mass>=30),-2*(v>=4)])
@@ -187,8 +187,10 @@ def analyse(d,context=None,previous=None):
     check(all(d['counts'][i]==sum(r['path'][i] for r in rows)==sum(g['ns'][i] for g in gs) for i in range(5)),'archive totals mismatch')
     check(all(x['scope'] and x['vol']>=1.3 and not x['flat'] and x['end']<'13:00' and x['f']<'13:00' for x in shortlist),'watch filters')
     print('CHECK analysed',d['date'],d['phase'],len(rows),'directions',d['directions'],'rotation',drains)
-    for x in sorted(shortlist,key=lambda r:-r['priority']):
-        print('WATCH',x['n'],x['g'],x['watch'],x['score'])
+    ranked_rows={r['c']:r for r in shortlist}
+    for c in d['ranked']:
+        x=ranked_rows[c]
+        print('WATCH',x['n'],x['g'],x['watch'],x['tier'],x['priority'])
     return d
 
 def publish(d):
@@ -215,7 +217,7 @@ if __name__=='__main__':
             if len(d.get('dates',[]))==5:
                 ctx=sources(d)
                 previous=d.get('rotation',{})
-                if 'handoffs' not in d or 'rebound' not in d or d['rebound'].get('missing') or 'rotation' not in d or set(ctx['flow'])-set(previous.get('flow',{})) or any(k in ctx and k not in previous for k in ('sh','sz','wide','div')):
+                if 'playbook' not in d or 'handoffs' not in d or 'rebound' not in d or d['rebound'].get('missing') or 'rotation' not in d or set(ctx['flow'])-set(previous.get('flow',{})) or any(k in ctx and k not in previous for k in ('sh','sz','wide','div')):
                     prior={k:previous[k] for k in ('sh','sz','wide','div') if k in previous}
                     ctx={**prior,**ctx,'flow':{**previous.get('flow',{}),**ctx['flow']}}
                     publish(analyse(d,ctx))

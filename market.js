@@ -117,7 +117,7 @@ function reboundChart(x,s){
 function reboundNote(x,g,s,d,full){
  const f=(v,u='')=>Number.isFinite(v)?v.toFixed(2)+u:'—'
  const p=t=>'<p>'+esc(t)+'</p>'
- const marks=[g.lead,g.mid].filter(n=>n&&n!==x.n).join('、')
+ const marks=[g.access?.anchor||g.lead,g.access&&!g.access.wide?'':g.mid].filter(n=>n&&n!==x.n).join('、')
  const hurdle=s.previous===s.threshold?'先收复昨收 '+f(s.previous):'先收复昨收 '+f(s.previous)+'，再看能否站回今日开盘 '+f(x.open)
  const trigger=s.tier==='暂缓'?'先等放量止跌并收回均价，单次高开不足以改变判断。':'若竞价强于同板块，开盘后回踩能守住分时均价，再看放量收复关键位。'
  return reboundChart(x,s)+
@@ -146,13 +146,13 @@ function five(d){
  const notes=x=>'<div class="qfacts">'+esc(metrics(x))+'</div><p>量为前一日 <b>'+num(x.vol)+' 倍</b>、前五日均量 '+num(x.v5)+' 倍。'+esc(x.trend)+'，较近 20 日低点上涨 '+num(x.rise20,1)+'%。'+esc(x.prevFlat?'前一板是一字，昨日基数偏低。':'')+esc(x.z>0?'开板 '+x.z+' 次，'+x.end+' 回封。':x.end?'最后封板 '+x.end+'。':'')+'</p>'
  const focus=x=>{
   const g=theme(x),peer=list.find(o=>o.g===x.g&&o.h===x.h&&o.c!==x.c)
-  const cmp=[g.lead,g.mid].filter(n=>n&&n!==x.n).join('、')
+  const cmp=[g.access?.anchor||g.lead,g.access&&!g.access.wide?'':g.mid].filter(n=>n&&n!==x.n).join('、')
   const compare=peer?'对比同梯队的'+peer.n+'，若对方高开而本股低开，接力优先级下降。':cmp?'看'+cmp+'能否同步走强，只有单股冲高时降低预期。':'板块缺少同行验证，先观察是否有新首板。'
   const clue=x.prevFlat&&x.h>1?'前一板成交基数低，单看日量倍数会高估增量。':x.bursts>=2?'本轮已有两次放量，优先观察兑现压力，不能因再放量而上调预期。':x.z>=2?'多次开板后封住，短线抛压尚待消化，次日先按有分歧看待。':x.vol>=3?'单日成交放大到三倍以上，需要新的承接。':x.h===2?'二板后能否继续走强，先看板块是否有首板跟上。':'先验证首板次日有没有板块接力。'
   const ma=x.ma5>=x.ma10&&x.px>=x.ma5?'均线顺排':x.px>=Math.max(x.ma5,x.ma10)?'已站回两线，但五日线仍低于十日线':'均线尚未共同支撑'
   return ma+'，距十日线 '+num((x.px/x.ma10-1)*100,1)+'%。'+clue+compare
  }
- const ticket=x=>'<div class="qticket"><div>'+show(x)+' '+tag(x.g)+' '+tag(x.role)+' '+(x.confirmed?tag('弱转强待验'):'')+'</div>'+notes(x)+(x.rationale?'<p>'+esc(x.rationale.join(' · '))+'</p>':'')+'<p>'+esc(focus(x))+'</p><p><b>竞价验证</b>　'+esc(auction(x))+'</p><p class="qwarn">'+esc(flagRisk(x))+'。</p></div>'
+ const ticket=x=>'<div class="qticket"><div>'+show(x)+' '+tag(x.g)+' '+tag(x.seat||x.role)+' '+(x.confirmed?tag('弱转强待验'):'')+'</div>'+notes(x)+(x.rationale?'<p>'+esc(x.rationale.join(' · '))+'</p>':'')+'<p>'+esc(focus(x))+'</p><p><b>竞价验证</b>　'+esc(auction(x))+'</p><p class="qwarn">'+esc(flagRisk(x))+'。</p></div>'
  const directions=d.directions.map(n=>d.groups.find(g=>g.g===n))
  const moods=d.mood
  const current=moods.at(-1),prior=moods.at(-2)
@@ -161,10 +161,10 @@ function five(d){
  const general='<div class="qband"><div><h3>'+esc(headingText)+'</h3><p>'+esc(d.outlook)+'</p><p>昨日涨停股中，今日上涨 '+d.profit+' / '+d.premiumN+'，平均涨幅 '+num(d.premium)+'%。前一日连板晋级 '+d.advanced+' / '+d.prev+'。</p></div><div class="qspark"><div><b>交易日</b>'+moods.map(m=>'<span>'+m.date.slice(5)+'</span>').join('')+'</div>'+[['advance','上涨'],['up','涨停'],['down','跌停']].map(([key,title])=>'<div><b>'+title+'</b>'+moods.map(m=>'<span>'+esc(m[key]??'—')+'</span>').join('')+'</div>').join('')+'</div></div>'
  const rotation=d.groups.filter(g=>g.drain).map(g=>g.g+'中位股 '+g.lost+'/'+g.middle+' 断板或下跌').join('，')
  const active=d.rows.filter(x=>x.h>=3&&x.scope)
- const high=active.filter(x=>x.watch.length)
+ const high=active.filter(x=>x.watch.length&&(!x.tier||x.tier==='先看承接'))
  const skipText=active.map(x=>x.n+'（'+x.h+'板，'+(x.skip||'观察')+'）').join('、')
  const link=(url,n)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(n)+' ↗</a>'
- const foot='<div class="mfoot"><details><summary>分析口径、数据来源与局限</summary><p>五日池为最近五个交易日至少一次收盘涨停的股票，共 '+d.rows.length+' 只。以最近涨停时的同花顺涨停原因和看盘吧题材为线索，按关键词归入机器人、电力、电网设备、算力、华为、半导体等主概念。按最近主概念回看五天，同一股票只计一次，其他题材可搜索。历史题材可能随最新事件重新归类。龙头候选按高度和首封时间排序，中军候选取同组其他涨停股中成交额最大者，其余为跟风梯队。角色均为待验证假设。</p><p>收盘价和总市值按腾讯行情，当日换手采用腾讯口径，最近涨停日另列同花顺换手。均线为前复权收盘价简单平均。五日涨幅自五个交易日前收盘算起，放量按成交量至少为前一日 1.3 倍，同时不低于前五日均量。日线一字、午后首封或最后回封、数据缺项、跌破双均线、连板中第三次放量均排除。连板放量计数按本轮连续封板期间日量相对前一日逐日计算。</p><p>沪深普通主板股收盘价不超过30元，或超过30元且低于40元、总市值低于100亿元，纳入个股筛选。小市值适度加分。原最高板至少四板后断板时，比较同主概念其他首板。板块封板未减少、有多只放量、资金或昨日封板股表现支持时，低位换手首板可适度上调。并列最高板仍有晋级时不触发。近20日低点涨幅不超过42%、五日涨幅不超过32%、高于十日线不超过25%时标为低位起步。高位跟踪指三板及以上。按板块热度、个股低价、放量回封、均线和换手等排序。涨停、跌停、炸板按东方财富池，市场上涨家数参考 Agu 非ST统计，缺失不补零。上涨不超过1000家标记冰点观察，跌停达到15只或增加5只且涨停未增时优先防守。昨日同概念至少4只封板，2板至次高板至少2只且过半或一半掉队，仅提示分歧。板块比较参考封板宽度、变化、放量、连板、昨日封板股表现及同花顺概念资金。汽车等宽泛方向的相关概念资金降权，缺失时不计分。近五日早期封板稀少而今日至少两只标为新题材试探，限于当前窗口。分支按涨停原因关键词识别。板块代表按方向顺序列出，完整竞价表另按个股量价叠加板块和市场情绪排序。均为可调整的研究条件，未做胜率回测，不能推断资金意图。</p></details>收盘后形成观察条件，不包含次日实际竞价。仅供复盘，不构成投资建议。<br>'+link('https://data.10jqka.com.cn/','同花顺')+link('https://www.kanpanba.com/limit/'+d.date,'看盘吧')+link('https://quote.eastmoney.com/ztb/','东方财富')+link('https://gu.qq.com/','腾讯行情')+link('https://metafunt.com/moneyflow','Metafunt 概念资金')+link('https://agu-app.com/daily/'+d.date,'Agu')+'</div>'
+ const foot='<div class="mfoot"><details><summary>分析口径、数据来源与局限</summary><p>五日池为最近五个交易日至少一次收盘涨停的股票，共 '+d.rows.length+' 只。以最近涨停时的同花顺涨停原因和看盘吧题材为线索，按关键词归入机器人、电力、电网设备、算力、华为、半导体等主概念。按最近主概念回看五天，同一股票只计一次，其他题材可搜索。历史题材可能随最新事件重新归类。龙头候选按高度和首封时间排序，中军候选取同组其他涨停股中成交额最大者，其余为跟风梯队。角色均为待验证假设。</p><p>收盘价和总市值按腾讯行情，当日换手采用腾讯口径，最近涨停日另列同花顺换手。均线为前复权收盘价简单平均。五日涨幅自五个交易日前收盘算起，放量按成交量至少为前一日 1.3 倍，同时不低于前五日均量。日线一字、午后首封或最后回封、数据缺项、跌破双均线、连板中第三次放量均排除。连板放量计数按本轮连续封板期间日量相对前一日逐日计算。</p><p>沪深普通主板股收盘价不超过30元，或超过30元且低于40元、总市值低于100亿元，纳入个股筛选。同档同分时先比较封板时间，再参考小市值和低价。原最高板至少四板后断板时，比较同主概念其他首板。板块封板未减少、有多只放量、资金或昨日封板股表现支持时，低位换手首板可适度上调。并列最高板仍有晋级时不触发。近20日低点涨幅不超过42%、五日涨幅不超过32%、高于十日线不超过25%时标为低位起步。高位跟踪指三板及以上。先按周期分层，再比较板块、放量回封、均线和换手。涨停、跌停、炸板按东方财富池，市场上涨家数参考 Agu 非ST统计，缺失不补零。上涨不超过1000家标记冰点观察，跌停达到15只或增加5只且涨停未增时优先防守。昨日同概念至少4只封板，2板至次高板至少2只且过半或一半掉队，仅提示分歧。板块比较参考封板宽度、变化、放量、连板、昨日封板股表现及同花顺概念资金。汽车等宽泛方向的相关概念资金降权，缺失时不计分。近五日早期封板稀少而今日至少两只标为新题材试探，限于当前窗口。分支按涨停原因关键词识别。首板按板块内首封时间排序，同分钟并列。处于首板前1/3、首封不晚于10:00且末封不晚于10:30，列为主动前排候选。龙头和中军按高度与成交额单列，时间先后不能证明主动性。市场回暖或发酵、上涨与涨停家数增加、昨日涨停股平均收益为正、连板晋级率不低于20%（无连板样本时略过）时，再结合板块扩散、资金或溢价、分支及个股换手上调后排。均为可调整的研究条件，未做胜率回测，不能推断资金意图。</p></details>收盘后形成观察条件，不包含次日实际竞价。仅供复盘，不构成投资建议。<br>'+link('https://data.10jqka.com.cn/','同花顺')+link('https://www.kanpanba.com/limit/'+d.date,'看盘吧')+link('https://quote.eastmoney.com/ztb/','东方财富')+link('https://gu.qq.com/','腾讯行情')+link('https://metafunt.com/moneyflow','Metafunt 概念资金')+link('https://agu-app.com/daily/'+d.date,'Agu')+'</div>'
  const allstats=[['涨停池',d.up],['炸板',d.broken],['跌停',d.down],['封板率',pct(d.up,d.up+d.broken)],['连板 / 最高',d.streak+' / '+d.level+'板'],['连板晋级率',pct(d.advanced,d.prev)]]
  const tabs5={daily:'收盘复盘',rotation:'板块周期',auction:'竞价预期',rebound:'反包观察',limits:'涨停归档',leaders:'主线龙头',five:'五日观察'}
  box.innerHTML='<div class="mhead"><div><h2>收盘手记</h2><small id="mmsg">规则复盘 · 量价与板块周期</small></div><select id="mdate" aria-label="日报日期">'+options(dates,d.date)+'</select></div><div class="mstats">'+allstats.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div><div class="mnav">'+Object.entries(tabs5).map(([id,t])=>button('data-tab="'+id+'" aria-pressed="'+(tab===id)+'"',t)).join('')+'</div><div id="mview"></div>'+foot
@@ -194,13 +194,23 @@ function five(d){
  const branches=g=>(g.branches||[]).map(s=>s.name+' '+s.prev+'→'+s.names.length+(s.proxy&&ctx.flow[s.proxy]?'（'+s.proxy+' '+money(ctx.flow[s.proxy][0])+'）':''))
  const links=g=>Object.entries(g.links||{}).map(([name,items])=>name+'（'+items.slice(0,3).join('、')+'）')
  const expand=g=>[...branches(g),...links(g).map(x=>'标签交集 · '+x)].join('，')
+ const plan=d.playbook
+ const label=t=>'<span class="cycleTag '+(t==='暂缓'?'hold':t==='等确认'?'wait':'')+'">'+esc(t)+'</span>'
+ const priorityList=plan?list.filter(x=>x.tier==='先看承接'):list
+ const anchor=g=>g.access?.anchor||g.lead||'—'
+ const reference=g=>[anchor(g)!=='—'?'高度或首封 '+anchor(g)+(g.access?.closeOnly?'（收盘口径）':''):'',g.mid&&g.ns[4]>=3?'中军候选 '+g.mid:''].filter(Boolean).join('，')
+ const dashboard=plan?'<section class="cycleBox"><div class="cycleTop"><b>'+esc(d.phase+' · '+plan.plan)+'</b>'+tag(plan.flow)+'</div>'+para(plan.why)+para(plan.path)+
+  '<div class="cycleCounts">'+['先看承接','等确认','暂缓'].map((t,i)=>'<span>'+label(t)+' <b>'+plan.counts[i]+'</b> 只</span>').join('')+'</div></section>':''
+ const strategy=plan?heading('按板块选角色','板块热度与个股顺序分开比较')+
+  table(['题材','当前侧重','高度或首封参照','中军候选','先看承接','后排条件'],directions.map(g=>line(pill('data-g',g.g),tag(g.access.stance),esc(anchor(g)+(g.access.closeOnly?'（收盘口径）':'')),esc(g.access.wide&&g.mid||'—'),esc(priorityList.filter(x=>x.g===g.g).map(x=>x.n).join('、')||'空缺'),esc(g.access.guide)))):''
+ const tiers=plan?heading('竞价分层 · 量价筛选通过 '+list.length+' 只','点股名核对角色、量价和降级原因')+table(['股票','顺序','角色','题材','判断依据','首封 / 末封','量 / 昨','收盘 / 元','总市值 / 亿','观察'],list.map(x=>line(show(x),label(x.tier),esc(x.seat),esc(x.g),'<div class="cycleWhy">'+esc(x.decision)+'</div>',esc(x.f+' / '+x.end),num(x.vol)+'×',num(x.px),num(x.cap),esc(x.state)))):''
  const action=heading('下一交易日 · 竞价顺序',d.phase+' · 09:25 看开盘价，09:30 后看承接')+
   '<p class="qnone">'+esc(ctx?.cautious?'先看昨日跌停股的低开幅度是否收窄。若亏钱效应继续扩大，降低连板预期，优先观察核心能否稳住。':d.outlook)+'</p>'+
   (first.length?'<div class="rfirst">'+first.map((x,i)=>{
    const g=theme(x)
-   return '<div><small>0'+(i+1)+'　'+esc(g.g)+' · '+esc(g.scene)+'</small><div>'+show(x)+' '+tag(x.state)+'</div>'+para((x.confirmed?'分歧回封后先核对高开与竞价量。':'对照同梯队的开盘溢价。')+scan(g)+'。')+'<small>'+esc(flowText(g))+'</small></div>'
-  }).join('')+'</div>':'<p class="qnone">热门方向暂无可核对代表，保留对板块整体的观察。</p>')+
-  '<p class="qnone">'+esc('先按热门方向各看一只，再比较全部入围股。若板块中军与前排同步走弱，下调该方向的顺序。若原主线率先修复，也可以调回前列。')+'</p>'
+   return '<div><small>0'+(i+1)+'　'+esc(g.g)+' · '+esc(g.scene)+'</small><div>'+show(x)+' '+tag(x.seat||x.state)+'</div>'+para(x.decision||((x.confirmed?'分歧回封后先核对高开与竞价量。':'对照同梯队的开盘溢价。')+scan(g)+'。'))+'<small>'+esc(x.seatWhy||'')+'</small>'+para(reference(g))+'<small>'+esc(flowText(g))+'</small></div>'
+  }).join('')+'</div>':'<p class="qnone">暂无优先个股，先看各板块核心的承接。</p>')+
+  '<p class="qnone">'+esc('按当前周期核对前排，最多展示前三只。若板块中军和前排同步走弱，下调该方向。后排需等前排晋级且板块继续扩散。')+'</p>'
  const rb=d.rebound, stocks=new Map(d.rows.map(x=>[x.c,x]))
  const rbRows=(rb?.order||[]).map(c=>({x:stocks.get(c),s:rb.data[c]}))
  const handoff=d.handoffs?.length?heading('一进二 · 龙头断板后的补涨','昨日同题材最高板至少四连板')+
@@ -209,7 +219,7 @@ function five(d){
    const note=names.some(x=>x.handoff?.bonus>0)?'板块和量价都有配合，优先比较低位换手首板。':'先看原龙头能否止跌、板块有无新增涨停。若只有单股冲高，降低接力预期。'
    return '<div class="rlead"><b>'+esc(e.g+' · '+e.leader+' '+e.height+' 连板后断板')+'</b>'+
    para('板块封板 '+g.ns[3]+' → '+g.ns[4]+'。'+e.why.join('，')+'。'+note)+
-   (names.map(x=>'<p>'+show(x)+' '+tag(x.handoff?'一进二 · '+x.handoff.reason:'未入围')+' '+esc(x.handoff?num(x.px)+' 元 · '+num(x.cap)+' 亿 · 量为昨日 '+num(x.vol)+' 倍 · 换手 '+num(x.turn)+'% · '+x.end+' 末封':x.skip||'量价条件不足')+'</p>').join('')||para('今日没有同题材新首板。'))+'</div>'
+   (names.map(x=>'<p>'+show(x)+' '+tag(x.handoff?(x.tier||'一进二')+' · '+x.handoff.reason:'未入围')+' '+esc(x.handoff?num(x.px)+' 元 · '+num(x.cap)+' 亿 · 量为昨日 '+num(x.vol)+' 倍 · 换手 '+num(x.turn)+'% · '+x.end+' 末封':x.skip||'量价条件不足')+'</p>').join('')||para('今日没有同题材新首板。'))+'</div>'
   }).join(''):d.handoffs?heading('一进二 · 龙头断板后的补涨','暂无符合条件的断板信号'):''
  const disputed=(d.limitReview||[]).map(c=>stocks.get(c)).filter(Boolean)
  const heightReview=disputed.length?heading('收盘高度核对','池内统计保留数据源原值')+disputed.map(x=>{
@@ -242,7 +252,7 @@ function five(d){
     (rb.missing.length?'<p class="qnone">'+esc('未评级　'+rb.missing.map(c=>stocks.get(c)?.n||c).join('、'))+'</p>':'')+
     '<p class="qnone">最近五个交易日曾涨停、今日收绿的沪深普通主板股。30 元以内纳入，超过 30 元且低于 40 元须总市值低于 100 亿元。昨天涨停和更早涨停分开比较。近 20 日位置以区间低点为 0%、高点为 100%。</p>'+
     '<p class="qnone">腾讯分时或东方财富五分钟行情，按 48 个时段核验。图中开盘后按五分钟收盘价采样，可能漏掉瞬时低点。量柱红涨绿跌，首段含集合竞价。上涨段和下跌段的成交量不能代表主力净买卖。缺少同期数据时显示 —。</p>'+
-    '<p class="qnone">尾盘守均价、低点后放量回升和板块走强会提高排名。收盘跌停、放量走弱、跌破双均线或收复距离超过 7% 等情况暂缓。防守期对高位股更谨慎。分档用于次日核对，未经胜率回测。</p>'
+    '<p class="qnone">尾盘守均价、低点后放量回升和板块走强会提高排名。收盘跌停、放量走弱、跌破双均线或收复距离超过 7% 等情况暂缓。防守期或高潮期优先核对原核心的分时承接，明显落后于同题材的普通成员暂缓。分档用于次日核对，未经胜率回测。</p>'
   const renderTable=()=>{
    const k=$('rbfilter').value,q=$('rbsearch').value.trim().toLowerCase()
    const selected=rbRows.filter(({x,s})=>(k==='全部'||k===s.tier||(k==='昨天涨停'&&s.ago===1)||(k==='早前涨停'&&s.ago>1))&&[x.c,x.n,x.g,...x.tags].join(' ').toLowerCase().includes(q))
@@ -272,7 +282,7 @@ function five(d){
     para(gate(g)+'。')+pill('data-g',g.g)+'</details>').join('')
   v.innerHTML=heading('板块周期轮动',bench)+missing+
    '<div class="rlead"><b>'+esc(d.phase+' · '+(directions[0]?directions[0].g+directions[0].scene:'等待主线确认'))+'</b>'+para(shift)+para(d.outlook+'昨日连板晋级 '+d.advanced+'/'+d.prev+'，昨日封板股平均涨幅 '+money(d.premium,'%')+'。')+'</div>'+
-   heading('近五日 · 市场情绪与热点','按交易日回看，表格可左右滑动')+trend+
+   dashboard+strategy+heading('近五日 · 市场情绪与热点','按交易日回看，表格可左右滑动')+trend+
    heading('资金与题材的四条线索','按收盘信号推断，资金去向仍需次日验证')+
    grid([card('主线与分支',tree||para('暂未识别到有共性的分支。')),card('降温与修复条件',cooled+para(drain)),card('回流与新方向',compare||para('未出现明显的回流或新方向。')),card('防守与避险',para(guard)+defense+'<small>仅比较五日涨停池内样本，无法代表全板块。</small>'+para('若进攻方向重新放量、红利相对强度回落，防守切换的解释就会减弱。'))])+
    heading('概念对照','点击概念进入五日观察')+comparison+
@@ -282,24 +292,24 @@ function five(d){
  }
  if(tab==='daily'||tab==='auction'){
   const dir=directions.map((g,i)=>{
-   const names=list.filter(x=>x.g===g.g).slice(0,3).map(x=>x.n)
+   const names=priorityList.filter(x=>x.g===g.g).slice(0,3).map(x=>x.n)
    return '<div class="qticket"><h3><small>0'+(i+1)+'</small>　'+pill('data-g',g.g)+'　'+flag(g.scene||g.view)+'</h3><div class="rpath">'+path(g.ns)+'<small>五日封板</small></div>'+
-    (ctx?para(flowText(g)+'。'+carry(g)+'。'):'')+para('连板 '+g.k+' 只，放量非一字 '+g.strong+' 只。高度代表 '+(g.lead||'—')+'，中军候选 '+(g.mid||'—')+'。'+gate(g)+'。')+
-    (branches(g).length?para('分支　'+branches(g).join('、')):'')+'<small>量价入围　'+esc(names.join('、')||'暂无')+'</small></div>'
+    (ctx?para(flowText(g)+'。'+carry(g)+'。'):'')+para('连板 '+g.k+' 只，放量非一字 '+g.strong+' 只。'+reference(g)+'。'+gate(g)+'。')+
+    (branches(g).length?para('分支　'+branches(g).join('、')):'')+(g.access?'<p>'+tag(g.access.stance)+esc(g.access.guide)+'</p>':'')+'<small>先看承接　'+esc(names.join('、')||'暂无')+'</small></div>'
   })
   const opening=tab==='daily'?heading('热门方向 · 优先复盘','结合封板、资金净额与昨日封板股表现')+(dir.length?grid(dir):'<p class="qnone">没有至少两只封板的题材。</p>')+general:''
   const qlist=tab==='auction'?heading('全部入围 · 综合比较','点击股名展开量价与否决条件')+table(['个股','观察','题材','收盘 / 元','总市值 / 亿','轮动依据','量 / 昨','末封','连板放量','验证重点'],list.map(x=>line(show(x),esc(x.state),esc(x.g),num(x.px),num(x.cap),esc((x.rationale||[]).join(' · ')),num(x.vol)+'×',esc(x.end),x.bursts+' 次',esc(x.confirmed?'分歧回封后能否高开':'同梯队谁先获得溢价')))):''
   const pivot=heading('轮动对竞价的影响',ctx?bench:d.phase)+'<p class="qnone">'+esc(shift+drain)+'</p>'+(ctx?'<p class="qnone">'+esc(guard)+'</p>':'')+'<div class="mtools">'+button('data-tab="rotation"','查看板块周期 →')+'</div>'
-  v.innerHTML=missing+opening+'<div id="qbox" hidden></div>'+(tab==='daily'?pivot+action:action+pivot)+handoff+heightReview+intro+qlist+
-   watchGroup('低位二进三',list.filter(x=>x.watch.includes('低位二进三')),'没有同时符合位置、放量与时间要求的二板股。')+
-   watchGroup('一进二 · 前两只',list.filter(x=>x.h===1),'没有符合放量与封板时间要求的首板。')+
+  v.innerHTML=missing+dashboard+opening+'<div id="qbox" hidden></div>'+(tab==='daily'?pivot+action:action+tiers+pivot)+handoff+heightReview+intro+(plan?'':qlist)+
+   watchGroup('低位二进三 · 先看承接',priorityList.filter(x=>x.watch.includes('低位二进三')),'暂无进入优先层的低位二板，竞价分层表保留其余样本。')+
+   watchGroup('一进二 · 优先层前两只',priorityList.filter(x=>x.h===1),'当前没有通过周期和量价判断的优先首板。')+
    watchGroup('高位龙头 · 三板及以上',high,skipText?skipText+'。只用于观察市场高度。':'没有符合条件的高位股。')+
    heading('二板排除记录','不强行凑票')+'<p class="qnone">'+esc(d.rows.filter(x=>x.h===2&&x.scope&&!x.watch.length).map(x=>x.n+' · '+x.skip).join('　')||'无额外排除')+'</p><div class="mtools">'+button('class="btn" data-tab="auction"','竞价预期 · '+list.length+' 只')+button('class="btn" data-tab="five"','查看五日池 · '+d.rows.length+' 只')+'</div>'
   return
  }
 
  if(tab==='leaders'){
-  v.innerHTML='<div id="qbox" hidden></div>'+heightReview+handoff+'<div class="mtools">按最近一次涨停的主概念归类 · 点击概念查看个股<small>'+seq(d.dates.map(x=>x.slice(5)))+'</small></div><div class="mt"><table><thead><tr>'+['概念','阶段','五日封板数','放量非一字','龙头 / 首封代表','中军候选','跟风梯队','昨日中位掉队'].map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+d.groups.map(g=>{
+  v.innerHTML='<div id="qbox" hidden></div>'+dashboard+strategy+heightReview+handoff+'<div class="mtools">按最近一次涨停的主概念归类 · 点击概念查看个股<small>'+seq(d.dates.map(x=>x.slice(5)))+'</small></div><div class="mt"><table><thead><tr>'+['概念','阶段','五日封板数','放量非一字','龙头 / 首封代表','中军候选','其他封板股','昨日中位掉队'].map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+d.groups.map(g=>{
    let other=d.rows.filter(r=>r.h&&r.g===g.g&&r.n!==g.lead&&r.n!==g.mid)
    return '<tr><td>'+pill('data-g',g.g)+'</td><td>'+flag(g.stage)+'</td><td>'+path(g.ns)+'</td><td>'+g.strong+'</td><td>'+esc(g.lead||'—')+'</td><td>'+esc(g.mid||'—')+'</td><td>'+esc(other.slice(0,3).map(r=>r.n).join('、')||'—')+(other.length>3?' 等'+other.length+'只':'')+'</td><td>'+(g.middle?g.lost+' / '+g.middle:'—')+'</td></tr>'
   }).join('')+'</tbody></table></div>'
@@ -307,11 +317,11 @@ function five(d){
  }
  const universe=tab==='five'?d.rows:d.rows.filter(x=>x.h)
  const select=(id,items,val,title)=>'<select aria-label="'+title+'" id="'+id+'"><option value="">'+title+'</option>'+options([...new Set(items)],val)+'</select>'
- v.innerHTML='<div class="mtools"><input id="msearch" placeholder="股票名称、代码或题材" aria-label="搜索股票与题材" value="'+esc(query)+'">'+select('mgroup',universe.map(x=>x.g),group,'全部主概念')+select('mstate',['竞价入围','小市值扩展','断板补涨','弱转强待验','低位二进三','兑现风险',...universe.map(x=>x.state)],state,'全部观察')+button('data-clear','清空')+'<small id="mcount"></small></div><div id="mextra"></div><div id="mtable"></div>'
+ v.innerHTML='<div class="mtools"><input id="msearch" placeholder="股票名称、代码或题材" aria-label="搜索股票与题材" value="'+esc(query)+'">'+select('mgroup',universe.map(x=>x.g),group,'全部主概念')+select('mstate',['竞价入围','先看承接','等确认','暂缓','小市值扩展','断板补涨','弱转强待验','低位二进三','兑现风险',...universe.map(x=>x.state)],state,'全部观察')+button('data-clear','清空')+'<small id="mcount"></small></div><div id="mextra"></div><div id="mtable"></div>'
  draw5()
 }
 function draw5(){
- const d=data,full=tab==='five',row=d.rows.filter(x=>(full||x.h)&&(!state||x.state===state||(state==='小市值扩展'&&x.scopePlus)||x.watch.includes(state)||(state==='竞价入围'&&x.watch.length))&&(!group||x.g===group)&&[x.n,x.c,x.g,x.why,...x.tags].join(' ').toLowerCase().includes(query.toLowerCase().trim()))
+ const d=data,full=tab==='five',row=d.rows.filter(x=>(full||x.h)&&(!state||x.tier===state||x.state===state||(state==='小市值扩展'&&x.scopePlus)||x.watch.includes(state)||(state==='竞价入围'&&x.watch.length))&&(!group||x.g===group)&&[x.n,x.c,x.g,x.why,...x.tags].join(' ').toLowerCase().includes(query.toLowerCase().trim()))
  if(order)row.sort((x,y)=>x[order]==null?1:y[order]==null?-1:(rev?-1:1)*(typeof x[order]==='number'?x[order]-y[order]:String(x[order]).localeCompare(String(y[order]))))
  $('mcount').textContent=row.length+' 只 · '+d.dates.map(x=>x.slice(5)).join(' / ')+' · 点股名看依据'
  const sort=(id,t)=>button('data-sort="'+id+'"',t+(order===id?rev?' ↓':' ↑':' ↕'))
@@ -319,7 +329,7 @@ function draw5(){
  if(!full)th.splice(10,1)
  const f=(v,u='')=>Number.isFinite(v)?v.toFixed(2)+u:'—'
  $('mtable').innerHTML='<div class="mt"><table><thead><tr>'+th.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+row.map(x=>{
-  let cols=[button('data-code="'+x.c+'"',x.n)+'<small>'+x.c+'</small>',f(x.px),f(x.cap),pill('data-g',x.g),flag(d.rebound?.data?.[x.c]?'反包 · '+d.rebound.data[x.c].tier:x.state),f(x.turn,'%'),f(x.vol,'×'),f(x.v5,'×'),f(x.gain,'%'),f(x.ma5)+' / '+f(x.ma10),path(x.path,true),x.h||'—',x.h?esc(x.f):'—',x.h?esc(x.end||'—'):'—',x.h&&x.z>=0?x.z:'—',esc(x.role)]
+  let cols=[button('data-code="'+x.c+'"',x.n)+'<small>'+x.c+'</small>',f(x.px),f(x.cap),pill('data-g',x.g),flag(d.rebound?.data?.[x.c]?'反包 · '+d.rebound.data[x.c].tier:x.state)+(x.tier?'<small>'+esc(x.tier)+'</small>':''),f(x.turn,'%'),f(x.vol,'×'),f(x.v5,'×'),f(x.gain,'%'),f(x.ma5)+' / '+f(x.ma10),path(x.path,true),x.h||'—',x.h?esc(x.f):'—',x.h?esc(x.end||'—'):'—',x.h&&x.z>=0?x.z:'—',esc(x.seat||x.role)]
   if(!full)cols.splice(10,1)
   return '<tr>'+cols.map(v=>'<td>'+v+'</td>').join('')+'</tr>'
  }).join('')+'</tbody></table>'+(row.length?'':'<div class="mtools">没有符合条件的股票</div>')+'</div>'
@@ -332,9 +342,9 @@ function detail5(c){
  const bar=(name,vs)=>'<div><b>'+name+'</b>'+vs.map(v=>'<span>'+esc(v)+'</span>').join('')+'</div>'
  const study=d.rebound?.data?.[c]
  const reasons=x.limitNote?x.state:study?'反包 · '+study.tier:x.skip||x.watch.join(' · ')||x.risk||x.state
- const note=study?reboundNote(x,g,study,d,true):x.watch.length?'<p>'+esc(x.confirmed?'分歧回封后，次日高开且板块同步有溢价，才构成弱转强候选。':'观察次日竞价相对同梯队强度，不追缩量一字。')+' 昨收 '+f(x.px)+'，高开 1% 约 '+f(x.px*1.01)+'。若开盘失守昨收或同题材走弱，取消预期。'+(x.bursts>=2?'已两次放量，警惕第三次放量滞涨。':'')+'</p>':''
- const supplement=(x.scopePlus?'<p><b>小市值扩展</b>　股价超过 30 元且低于 40 元，总市值低于 100 亿元。</p>':'')+(x.limitNote?'<p>'+esc((x.risk?'原始池标记为'+x.risk+'。':'')+x.limitNote)+'</p>':'')+(x.handoff?'<p>断板补涨　'+esc(x.handoff.leader+' '+x.handoff.height+'板后断板，'+x.handoff.reason+'。'+(x.handoff.bonus?'板块承接支持适度上调。':'未因断板额外加分。'))+'</p>':'')
- const html='<div class="qhead"><b>'+esc(x.n)+' · '+esc(reasons)+'</b>'+button('data-hide','收起 ×')+'</div><p>'+esc(x.g)+' · '+esc(x.role)+' · '+esc(g.stage)+'　归类依据为 '+esc(x.why)+'。相关标签 '+esc(x.tags.join('、')||'—')+'</p><p>收盘 '+f(x.px)+' 元 · 总市值 '+f(x.cap)+' 亿 · 换手 '+f(x.turn)+'% · MA5 / MA10 为 '+f(x.ma5)+' / '+f(x.ma10)+'。量为昨日 '+f(x.vol)+' 倍，前五日均量的 '+f(x.v5)+' 倍。'+(x.scope&&x.trend?esc(x.trend)+' · '+esc(x.position)+'。':'')+'</p>'+
+ const note=study?reboundNote(x,g,study,d,true):x.tier==='暂缓'?'<p>量价条件通过，当前周期暂缓。'+(x.bursts>=2?'已两次放量，留意兑现。':'')+'</p>':x.watch.length?'<p>'+esc(x.confirmed?'分歧回封后，次日高开且板块同步有溢价，才构成弱转强候选。':'观察次日竞价相对同梯队强度，不追缩量一字。')+' 昨收 '+f(x.px)+'，高开 1% 约 '+f(x.px*1.01)+'。若开盘失守昨收或同题材走弱，取消预期。'+(x.bursts>=2?'已两次放量，警惕第三次放量滞涨。':'')+'</p>':''
+ const supplement=(x.seatWhy?'<p><b>'+esc(x.tier||'板块角色')+'</b>　'+esc(x.seatWhy)+'。'+esc(x.decision||'')+'</p>':'')+(x.rationale?'<p>'+esc(x.rationale.join(' · '))+'</p>':'')+(x.scopePlus?'<p><b>小市值扩展</b>　股价超过 30 元且低于 40 元，总市值低于 100 亿元。</p>':'')+(x.limitNote?'<p>'+esc((x.risk?'原始池标记为'+x.risk+'。':'')+x.limitNote)+'</p>':'')+(x.handoff?'<p>断板补涨　'+esc(x.handoff.leader+' '+x.handoff.height+'板后断板，'+x.handoff.reason+'。'+(x.handoff.bonus?'板块承接支持适度上调。':'未因断板额外加分。'))+'</p>':'')
+ const html='<div class="qhead"><b>'+esc(x.n)+' · '+esc(reasons)+'</b>'+button('data-hide','收起 ×')+'</div><p>'+esc(x.g)+' · '+esc(x.seat||x.role)+' · '+esc(g.stage)+'　归类依据为 '+esc(x.why)+'。相关标签 '+esc(x.tags.join('、')||'—')+'</p><p>收盘 '+f(x.px)+' 元 · 总市值 '+f(x.cap)+' 亿 · 换手 '+f(x.turn)+'% · MA5 / MA10 为 '+f(x.ma5)+' / '+f(x.ma10)+'。量为昨日 '+f(x.vol)+' 倍，前五日均量的 '+f(x.v5)+' 倍。'+(x.scope&&x.trend?esc(x.trend)+' · '+esc(x.position)+'。':'')+'</p>'+
  '<p>20日区间 '+f(x.lo20)+' 至 '+f(x.hi20)+'，收盘处于区间的 '+f(x.pos)+'%。最近一次入涨停池 '+d.dates[x.path.lastIndexOf(1)]+'，首封 '+esc(x.f)+'，末封 '+esc(x.end||'未核')+'，开板 '+(x.z>=0?x.z+' 次':'未知')+'。'+(x.limitNote?'':'本轮连板放量 '+(x.bursts??'—')+' 次。')+'</p>'+supplement+
  (x.closes?'<div class="qspark">'+bar('日期',d.dates.map(t=>t.slice(5)))+bar('收盘',x.closes.map(f))+bar('万手',x.vols.map(f))+'</div>':'')+note
  const panel=$('mextra')||$('qbox')

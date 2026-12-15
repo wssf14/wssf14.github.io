@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/collect.py', '.github/signals.py', '.github/rotation.py', '.github/rebound.py', '.github/workflows/market-daily.yml']
+    paths: ['.github/collect.py', '.github/signals.py', '.github/rotation.py', '.github/leadership.py', '.github/rebound.py', '.github/workflows/market-daily.yml']
 permissions:
   contents: write
   pages: write
