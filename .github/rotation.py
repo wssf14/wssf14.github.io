@@ -68,6 +68,51 @@ def sources(d):
 def signed(v):
     return f'{v:+.2f}'.rstrip('0').rstrip('.')
 
+def handoffs(d,by):
+    rows=d['rows']
+    prior={}
+    for r in rows:
+        if r['beforeRun']>=4:prior.setdefault(r['oldTheme'],[]).append(r)
+    events=[]
+    for name,leaders in sorted(prior.items()):
+        height=max(r['beforeRun'] for r in leaders)
+        top=[r for r in leaders if r['beforeRun']==height]
+        # A tied leader still advancing means the sector has not lost its top rung.
+        if any(r['closingRun'] or r.get('limitNote') or r.get('chg') is None for r in top):continue
+        g=by.get(name)
+        if not g:continue
+        old='、'.join(r['n'] for r in top)
+        first=[r for r in rows if r['g']==name and r['h']==1 and not r['beforeRun'] and not r.get('limitNote')]
+        rotation=(g['ns'][-1]>=g['ns'][-2] and g['strong']>=2)
+        carry=g['carry']>0 or g['flowSupport']>0
+        negative=(g['flowSupport']<0 or g['carry']<0 or any(r['chg']<=-7 for r in top))
+        weak=g['ns'][-1]<g['ns'][-2]
+        evidence=[]
+        if rotation:evidence.append('封板数持平或增加且至少两只放量')
+        elif weak:evidence.append('板块封板减少')
+        if g['flowSupport']>0:evidence.append('相关概念净流入')
+        if g['flowSupport']<0:evidence.append('相关概念净流出')
+        if g['carry']<0:evidence.append('昨日涨停股平均下跌')
+        elif g['carry']>0:evidence.append('昨日涨停股仍有溢价')
+        if any(r['chg']<=-7 for r in top):evidence.append('原高标大跌')
+        if d['mode']=='防守':evidence.append('市场处于防守期')
+        if not evidence:evidence.append('等待板块出现更多承接')
+        for r in first:
+            if not r['watch']:continue
+            # A break alone is never a reason to promote the entire group.
+            good=rotation and carry and not negative and r['lowBase'] and r['turn']<30 and r['vol']<4
+            bonus=(.5 if d['mode']=='防守' else 1.2) if good else 0
+            reason='板块有承接' if good else '先看板块修复' if weak or negative else '等同梯队验证'
+            if r['vol']>=4:reason+='，留意巨量分歧'
+            r['handoff']=dict(leader=old,height=height,reason=reason,bonus=bonus)
+            r['watch'].append('断板补涨')
+        events.append(dict(g=name,leader=old,height=height,why=evidence,
+            first=[r['c'] for r in first]))
+    d['handoffs']=events
+    print('HANDOFF',[(e['g'],e['leader'],e['height'],len(e['first'])) for e in events])
+    print('SCOPE',[(x['n'],x.get('state')) for x in rows if x.get('scopePlus')])
+
+
 def read_cycle(d,ctx,phase_fn):
     gs,rows=d['groups'],d['rows']
     by={g['g']:g for g in gs}
@@ -192,6 +237,7 @@ def read_cycle(d,ctx,phase_fn):
     context['emerging']=[g['g'] for g in hot if g['scene']=='新题材试探']
     context['recovering']=[g['g'] for g in hot if g['scene']=='回流修复']
     d['directions']=[g['g'] for g in hot[:4]]
+    handoffs(d,by)
     candidates=[r for r in rows if r['watch']]
     for r in candidates:
         g=by[r['g']]
@@ -201,6 +247,11 @@ def read_cycle(d,ctx,phase_fn):
         if g['shelter']:reasons.append('防守方向相对走强')
         if g['carry']<0:reasons.append('昨日封板股承压')
         adj=0
+        if r.get('scopePlus'):reasons.append('总市值不足100亿')
+        if r.get('handoff'):
+            event=r['handoff']
+            reasons.append(event['leader']+str(event['height'])+'板断板，'+event['reason'])
+            adj+=event['bonus']
         if is_thin:
             if r['bursts']>=2 or r['prevFlat']:adj-=2;reasons.append('退潮期防兑现')
             if r['h']==1 and n>=3 and r['confirmed']:adj+=1;reasons.append('分歧后回封')
@@ -218,6 +269,8 @@ def read_cycle(d,ctx,phase_fn):
         r['rationale']=reasons
     ranked=sorted(candidates,key=lambda r:(-r['priority'],r['px'],r['c']))
     d['ranked']=[r['c'] for r in ranked]
+    for event in d['handoffs']:
+        event['first'].sort(key=lambda c:d['ranked'].index(c) if c in d['ranked'] else len(rows))
     # Highlight sector representatives separately from the full watch order.
     chosen=[]
     for name in d['directions']:

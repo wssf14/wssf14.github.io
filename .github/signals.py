@@ -61,16 +61,55 @@ def groups(rows):
             r['role']='前期成员' if not r['h'] else '独立' if n==1 else ('龙头候选' if r['h']>=2 else '首封代表') if r==lead else '中军候选' if r==mid else '跟风梯队'
     return sorted(result,key=lambda g:(-g['ns'][-1],-g['k'],-g['strong'],g['g']))
 
+def main_board(r):
+    return r['c'].startswith(('00','60')) and 'ST' not in r['n'].upper() and '退' not in r['n']
+
+def eligible(r):
+    p=r.get('px') or 0
+    cap=r.get('cap') or 0
+    return main_board(r) and 0<p<40 and (p<=30 or 0<cap<100)
+
+def histories(d,previous=None):
+    # Match the previous *trading day*. A five-session membership vector
+    # alone can only see four consecutive boards before the current day.
+    prev=d['dates'][-2]
+    if previous is None:
+        try:previous=json.loads((Path('market')/(prev+'.json')).read_text(encoding='utf-8'))
+        except (OSError, ValueError):previous={}
+    archive={x['c']:x for x in previous.get('rows',[]) if previous.get('date')==prev}
+    for r in d['rows']:
+        for key in ('skip','priority','rationale','contextScore','handoff','scopePlus','limitNote'):
+            r.pop(key,None)
+        old=archive.get(r['c'],{})
+        r['beforeRun']=max(r['y'],old.get('closingRun',old.get('h',0)),r['h']-1)
+        r['oldTheme']=r.get('old') or old.get('g') or r['g']
+        r['closingRun']=r['h']
+        if main_board(r) and r['beforeRun'] and r.get('closes') and (r.get('chg') or 0)>9:
+            # Compare in cents with half-up rounding. Never rewrite the vendor pool.
+            last=round(r['closes'][-2]*100)
+            close=round(r['px']*100)
+            if close==(last*11+5)//10 and abs((close/last-1)*100-r['chg'])<=.12:
+                r['closingRun']=max(r['h'],r['beforeRun']+1)
+                if r['closingRun']!=r['h']:
+                    r['limitNote']='收盘价连续达涨停价 '+str(r['closingRun'])+' 天，涨停池与收盘口径不同。保留池内原数，单列跟踪，不作断板或新首板。'
+        if r['beforeRun']>=4 and not r['h'] and not r['closingRun'] and (r.get('chg') is None or
+                (r['chg']>9 and main_board(r) and not r.get('closes'))):
+            r['limitNote']='前高标收盘状态待核，不触发断板补涨。'
+        if r.get('limitNote') and r['closingRun']:
+            r['role']='收盘高度观察'
+    d['limitReview']=[x['c'] for x in d['rows'] if x.get('limitNote')]
+
 def classify(r,g):
     h=r['h']
-    main=r['c'].startswith(('00','60')) and 'ST' not in r['n'].upper() and '退' not in r['n']
-    r['scope']=main and 0<(r.get('px') or 999)<=30
+    main=main_board(r)
+    r['scope']=eligible(r)
+    r['scopePlus']=r['scope'] and r['px']>30
     r['score']=0
     r['confirmed']=r['z']>0 or r['end']>r['f']
     r['watch']=[]
     if not r['scope']:
         r['state']='仅板块'
-        r['skip']='非普通沪深主板' if not main else '超过30元' if r.get('px') else '收盘价缺失'
+        r['skip']='非普通沪深主板' if not main else '收盘价缺失' if not r.get('px') else '股价达到40元' if r['px']>=40 else '市值缺失' if not r.get('cap') else '超过30元且总市值达到100亿'
         return
     if not all(r.get(k) is not None for k in ('ma10','ma5','turn','cap','vol','v5','pos','gain')):
         r['state']='待核验'
@@ -84,6 +123,10 @@ def classify(r,g):
     r['lowBase']=r['rise20']<=42 and r['gain']<=32 and p/r['ma10']<=1.25
     r['position']='低位起步' if r['lowBase'] else '高位' if r['rise20']>=60 or r['gain']>=40 else '中位'
     r['trend']='多头排列' if p>=r['ma5']>=r['ma10'] else '站上双线' if p>=max(r['ma5'],r['ma10']) else '双线下方' if p<min(r['ma5'],r['ma10']) else '均线之间'
+    if r.get('limitNote'):
+        r['state']='收盘高度观察' if r['closingRun'] else '待核验'
+        r['skip']=r['limitNote']
+        return
     if not h:
         r['state']='风险观察' if r['risk'] or r.get('chg',0)<=-5 else '未封板'
         if not r['risk'] and v>=1.3 and r['v5']>=1 and r['chg']>0 and p>r['open'] and p>=max(r['ma5'],r['ma10']) and p>=r['low']+.7*(r['high']-r['low']) and r['high']>r['low'] and heat>=2:
@@ -109,12 +152,12 @@ def classify(r,g):
     if (r['z']>=1 or r['end']>r['f']) and r['end']>=r['f']:r['watch'].append('弱转强待验')
     if h==2 and r['lowBase']:r['watch'].append('低位二进三')
     if r['bursts']>=2:r['watch'].append('兑现风险')
-    r['score']=sum([2*(p<=15),int(p<=10),2*r['lowBase'],
+    r['score']=sum([int(0<r['cap']<100),2*(p<=15),int(p<=10),2*r['lowBase'],
         2*(r['trend']=='多头排列'),int(3<=mass<=22),2*int(r['confirmed']),
         int(r['v5']>=1.3),int(g['k']>0),
         -2*(r['bursts']>=2),-2*(mass>=30),-2*(v>=4)])
 
-def analyse(d,context=None):
+def analyse(d,context=None,previous=None):
     rows=d['rows']
     for r in rows:
         if any(t in ('间接持股宇树','宇树科技','宇树') for t in r['tags']):
@@ -126,6 +169,7 @@ def analyse(d,context=None):
     check(len(rows)==len({x['c'] for x in rows}) and d['up']==sum(bool(x['h']) for x in rows),'bad membership')
     gs=d['groups']=groups(rows)
     by={g['g']:g for g in gs}
+    histories(d,previous)
     drains=[g['g'] for g in gs if g['drain']]
     for r in rows:
         r.pop('transfer',None)
@@ -171,7 +215,7 @@ if __name__=='__main__':
             if len(d.get('dates',[]))==5:
                 ctx=sources(d)
                 previous=d.get('rotation',{})
-                if 'rebound' not in d or d['rebound'].get('missing') or 'rotation' not in d or set(ctx['flow'])-set(previous.get('flow',{})) or any(k in ctx and k not in previous for k in ('sh','sz','wide','div')):
+                if 'handoffs' not in d or 'rebound' not in d or d['rebound'].get('missing') or 'rotation' not in d or set(ctx['flow'])-set(previous.get('flow',{})) or any(k in ctx and k not in previous for k in ('sh','sz','wide','div')):
                     prior={k:previous[k] for k in ('sh','sz','wide','div') if k in previous}
                     ctx={**prior,**ctx,'flow':{**previous.get('flow',{}),**ctx['flow']}}
                     publish(analyse(d,ctx))
