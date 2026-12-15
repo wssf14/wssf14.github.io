@@ -61,7 +61,7 @@ def groups(rows):
             r['role']='前期成员' if not r['h'] else '独立' if n==1 else ('龙头候选' if r['h']>=2 else '首封代表') if r==lead else '中军候选' if r==mid else '跟风梯队'
     return sorted(result,key=lambda g:(-g['ns'][-1],-g['k'],-g['strong'],g['g']))
 
-def classify(r,g,drains):
+def classify(r,g):
     h=r['h']
     main=r['c'].startswith(('00','60')) and 'ST' not in r['n'].upper() and '退' not in r['n']
     r['scope']=main and 0<(r.get('px') or 999)<=30
@@ -82,7 +82,6 @@ def classify(r,g,drains):
     mass=r['turn']
     r['rise20']=round((p/r['lo20']-1)*100,1)
     r['lowBase']=r['rise20']<=42 and r['gain']<=32 and p/r['ma10']<=1.25
-    r['transfer']=[x for x in drains if x!=r['g']] if h==2 else []
     r['position']='低位起步' if r['lowBase'] else '高位' if r['rise20']>=60 or r['gain']>=40 else '中位'
     r['trend']='多头排列' if p>=r['ma5']>=r['ma10'] else '站上双线' if p>=max(r['ma5'],r['ma10']) else '双线下方' if p<min(r['ma5'],r['ma10']) else '均线之间'
     if not h:
@@ -109,14 +108,13 @@ def classify(r,g,drains):
     r['watch'].append(r['state'])
     if (r['z']>=1 or r['end']>r['f']) and r['end']>=r['f']:r['watch'].append('弱转强待验')
     if h==2 and r['lowBase']:r['watch'].append('低位二进三')
-    if r['transfer']:r['watch'].append('跨题材')
     if r['bursts']>=2:r['watch'].append('兑现风险')
-    r['score']=sum([min(heat,5),2*(p<=15),int(p<=10),2*r['lowBase'],
+    r['score']=sum([2*(p<=15),int(p<=10),2*r['lowBase'],
         2*(r['trend']=='多头排列'),int(3<=mass<=22),2*int(r['confirmed']),
-        2*bool(r['transfer']),int(r['v5']>=1.3),int(g['k']>0),
+        int(r['v5']>=1.3),int(g['k']>0),
         -2*(r['bursts']>=2),-2*(mass>=30),-2*(v>=4)])
 
-def analyse(d):
+def analyse(d,context=None):
     rows=d['rows']
     for r in rows:
         if any(t in ('间接持股宇树','宇树科技','宇树') for t in r['tags']):
@@ -130,7 +128,8 @@ def analyse(d):
     by={g['g']:g for g in gs}
     drains=[g['g'] for g in gs if g['drain']]
     for r in rows:
-        classify(r,by[r['g']],drains)
+        r.pop('transfer',None)
+        classify(r,by[r['g']])
     shortlist=sorted([r for r in rows if r['watch']],key=lambda r:(-r['score'],r['px'],r['c']))
     d['ranked']=[x['c'] for x in shortlist]
     d['phase'],d['mode'],d['outlook']=cycle(d['mood'])
@@ -139,11 +138,12 @@ def analyse(d):
     d['premium']=round(sum(previous)/len(previous),2) if previous else None
     d['premiumN']=len(previous)
     d['profit']=sum(x>0 for x in previous)
-    d['directions']=[g['g'] for g in sorted(gs,key=lambda g:(g['view']!='梯队延续候选',-g['strong'],-g['ns'][-1])) if g['ns'][-1]>=2 and g['strong']][:4]
+    from rotation import read_cycle, sources
+    read_cycle(d,context if context is not None else sources(d),cycle)
     check(all(d['counts'][i]==sum(r['path'][i] for r in rows)==sum(g['ns'][i] for g in gs) for i in range(5)),'archive totals mismatch')
     check(all(x['scope'] and x['vol']>=1.3 and not x['flat'] and x['end']<'13:00' and x['f']<'13:00' for x in shortlist),'watch filters')
     print('CHECK analysed',d['date'],d['phase'],len(rows),'directions',d['directions'],'rotation',drains)
-    for x in shortlist:
+    for x in sorted(shortlist,key=lambda r:-r['priority']):
         print('WATCH',x['n'],x['g'],x['watch'],x['score'])
     return d
 
@@ -159,4 +159,19 @@ if __name__=='__main__':
     if f.exists():
         publish(analyse(json.loads(f.read_text(encoding='utf-8'))))
     else:
-        print('No new session to analyse.')
+        # Re-evaluate a previously archived session on upgrade or late flow data.
+        from collect import CN, datetime, timedelta
+        from rotation import sources
+        target=(datetime.now(CN)-timedelta(hours=6)).date().isoformat()
+        report=Path('market')/(target+'.json')
+        if report.exists():
+            d=json.loads(report.read_text(encoding='utf-8'))
+            if len(d.get('dates',[]))==5:
+                ctx=sources(d)
+                previous=d.get('rotation',{})
+                if 'rotation' not in d or set(ctx['flow'])-set(previous.get('flow',{})) or any(k in ctx and k not in previous for k in ('sh','sz','wide','div')):
+                    prior={k:previous[k] for k in ('sh','sz','wide','div') if k in previous}
+                    ctx={**prior,**ctx,'flow':{**previous.get('flow',{}),**ctx['flow']}}
+                    publish(analyse(d,ctx))
+                else:
+                    print('No new session or additional context.')

@@ -64,3 +64,19 @@
 #market .qband>div{min-width:0}
 #market .qgrid:last-child{padding-bottom:20px}
 @media(max-width:850px){#market .qgrid,#market .qband{grid-template-columns:minmax(0,1fr)}#market .qband{padding:12px;gap:8px}#market .qgrid{gap:9px}#market .qticket{padding:13px}#market .mnav{overflow-x:auto;gap:16px;justify-content:flex-start}#market .mnav button{font-size:13px}#market .qspark>div{font-size:12px;min-width:268px}#market .qhead{padding-top:18px}}
+
+#market .rlead,#market .rfolds,#market .rfirst{margin:4px var(--pad) 14px}
+#market .rlead{border-radius:10px;border-left:4px solid #1e7057;background:#f1f6f2;padding:16px 18px}
+#market .rlead b{font-size:18px;color:#145541}
+#market .rfirst{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:10px}
+#market .rfirst>div{background:#f2f7f4;padding:14px;border-radius:10px}
+#market .rfirst button,#market .qticket h3 button{font-size:18px;font-weight:bold}
+#market .rfirst p,#market .rlead p,#market .rmore p{font-size:14px}
+#market .rfirst small:first-child{color:#24644f;display:block;margin-bottom:7px}
+#market .rmore{border-top:1px solid #dae6de;padding:11px 4px}
+#market .rmore summary{cursor:pointer;color:#195e49;font-weight:600}
+#market .rmore[open]{padding-bottom:16px}
+#market .rpath{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+#market .qticket h3{font-size:16px;color:#1a5446}
+#market .qticket h3 small{font-weight:500}
+@media(max-width:700px){#market .mnav:has([data-tab=rotation]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 7px}#market .mnav button{padding:10px 0 7px}#market .rlead{padding:12px}}
