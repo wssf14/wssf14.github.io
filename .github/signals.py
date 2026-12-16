@@ -208,7 +208,7 @@ if __name__=='__main__':
         publish(analyse(json.loads(f.read_text(encoding='utf-8'))))
     else:
         # Re-evaluate a previously archived session on upgrade or late flow data.
-        from collect import CN, datetime, timedelta
+        from collect import CN, datetime, timedelta, advances, retry
         from rotation import sources
         target=(datetime.now(CN)-timedelta(hours=6)).date().isoformat()
         report=Path('market')/(target+'.json')
@@ -217,7 +217,15 @@ if __name__=='__main__':
             if len(d.get('dates',[]))==5:
                 ctx=sources(d)
                 previous=d.get('rotation',{})
-                if 'playbook' not in d or 'handoffs' not in d or 'rebound' not in d or d['rebound'].get('missing') or 'rotation' not in d or set(ctx['flow'])-set(previous.get('flow',{})) or any(k in ctx and k not in previous for k in ('sh','sz','wide','div')):
+                refreshed=False
+                for item in d['mood']:
+                    if item.get('advance') is None:
+                        count=retry(lambda:advances(item['date']),True)
+                        if isinstance(count,int) and count>=0:
+                            item['advance']=count
+                            refreshed=True
+                            print('CHECK recovered breadth',item['date'],count)
+                if refreshed or 'playbook' not in d or 'handoffs' not in d or 'rebound' not in d or d['rebound'].get('missing') or 'rotation' not in d or set(ctx['flow'])-set(previous.get('flow',{})) or any(k in ctx and k not in previous for k in ('sh','sz','wide','div')):
                     prior={k:previous[k] for k in ('sh','sz','wide','div') if k in previous}
                     ctx={**prior,**ctx,'flow':{**previous.get('flow',{}),**ctx['flow']}}
                     publish(analyse(d,ctx))

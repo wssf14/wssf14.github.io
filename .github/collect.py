@@ -185,7 +185,7 @@ def candles(c,dates,px,height):
       prevVol=ratios[-2],prevFlat=one(-2),preHigh=round(max(hi[-21:-1]),2) if len(hi)>=21 else None)
 
 # Historical counts of rising issues excluding ST, verified against dated Agu summaries.
-BASE={'2026-12-09':977,'2026-12-10':4558,'2026-12-11':2817,'2026-12-14':3655,'2026-12-15':2106}
+BASE={'2026-12-09':977,'2026-12-10':4558,'2026-12-11':2817,'2026-12-14':3655,'2026-12-15':2106,'2026-12-16':1452}
 def advances(d):
     if d in BASE:
         return BASE[d]
