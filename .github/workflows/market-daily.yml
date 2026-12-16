@@ -24,6 +24,11 @@ jobs:
     timeout-minutes: 16
     steps:
       - uses: actions/checkout@v4
+      - name: Record actual start and scheduled slot
+        env:
+          SLOT: ${{ github.event.schedule }}
+        run: |
+          printf 'Start %s, trigger %s, schedule %s\n' "$(TZ=Asia/Shanghai date -Iseconds)" "$GITHUB_EVENT_NAME" "$SLOT" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Check the published archive
         run: |
           python3 - <<'PY'
@@ -48,7 +53,7 @@ jobs:
         run: |
           git add -- market/
           if git diff --cached --quiet; then
-            echo 'No new archive. See the collector step for the session date.' >> "$GITHUB_STEP_SUMMARY"
+            echo "No change. Latest archived trading day $(python3 -c 'import json;print(json.load(open("market/archive.json"))[0])')" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           git config user.name 'github-actions[bot]'

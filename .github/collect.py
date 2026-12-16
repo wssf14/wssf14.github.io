@@ -1,4 +1,4 @@
-"""Collect four completed sessions and prepare a static research note."""
+"""Collect five completed sessions and prepare a static research note."""
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from html import unescape
@@ -241,10 +241,13 @@ def main():
     yesterday=retry(lambda:pool(day,'getYesterdayZTPool','zs:desc'))
     broken=retry(lambda:pool(day,'getTopicZBPool','fbt:asc'))
     down=retry(lambda:pool(day,'getTopicDTPool','fund:asc'))
+    print('CHECK membership',len(heights),len(pools[-1]),len(yesterday),len(pools[-2]),
+          'today differences',sorted(set(heights)^set(pools[-1])),
+          'prior differences',sorted(set(yesterday)^set(pools[-2])))
     check(set(heights)==set(pools[-1]) and set(yesterday)==set(pools[-2]),'current or previous stock pool mismatch')
     check(not set(heights)&(down|broken),'conflicting market status')
     for c,h in heights.items():
-        check(h>=1 and all((c in pools[-i])==(i<=h) for i in range(1,min(6,h+2))), 'sequence mismatch')
+        check(h>=1 and all((c in pools[-i])==(i<=h) for i in range(1,min(6,h+2))), f'sequence mismatch {c} height {h}')
     codes=sorted(set().union(*pools))
     q=quotes(codes,day)
     check(len(q)>=len(codes)*.95,'insufficient closing coverage')
