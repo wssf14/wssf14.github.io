@@ -1,16 +1,17 @@
 name: A-share evening journal
 on:
   schedule:
-    # UTC. Beijing 20:00, 20:07, 20:20, 20:45, 21:17, 23:05 and 00:27 next day.
+    # UTC. Primary at 20:00 Beijing. Off-peak retries include the next morning.
+    # Daytime runs audit yesterday only, without collecting today's live quotes.
     - cron: '0 12 * * 1-5'
     - cron: '7,20,45 12 * * 1-5'
-    - cron: '17 13 * * 1-5'
+    - cron: '17 0,4,8,13-23 * * 1-5'
     - cron: '5 15 * * 1-5'
     - cron: '27 16 * * 1-5'
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/collect.py', '.github/signals.py', '.github/rotation.py', '.github/leadership.py', '.github/rebound.py', '.github/workflows/market-daily.yml']
+    paths: ['.github/journal.py', '.github/collect.py', '.github/signals.py', '.github/rotation.py', '.github/leadership.py', '.github/rebound.py', '.github/workflows/market-daily.yml']
 permissions:
   contents: write
   pages: write
@@ -24,31 +25,14 @@ jobs:
     timeout-minutes: 16
     steps:
       - uses: actions/checkout@v4
-      - name: Record actual start and scheduled slot
+      - name: Check the publication window, collect and verify the expected trading day
+        id: journal
         env:
           SLOT: ${{ github.event.schedule }}
-        run: |
-          printf 'Start %s, trigger %s, schedule %s\n' "$(TZ=Asia/Shanghai date -Iseconds)" "$GITHUB_EVENT_NAME" "$SLOT" | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Check the published archive
-        run: |
-          python3 - <<'PY'
-          import json, pathlib, sys
-          sys.path.insert(0, '.github')
-          import collect
-          root=pathlib.Path('market')
-          dates=json.loads((root/'archive.json').read_text())
-          d=json.loads((root/(dates[0]+'.json')).read_text())
-          assert d['date']==dates[0] and len(d['rows'])==len({r['c'] for r in d['rows']})
-          assert all(d['counts'][i]==sum(r['path'][i] for r in d['rows'])==sum(g['ns'][i] for g in d['groups']) for i in range(len(d["dates"])))
-          import signals
-          print('Validated', d['date'],len(d['rows']), 'securities')
-          PY
-      - name: Collect five sessions and validate trade date, daily bars and turnover
-        run: python3 -u .github/collect.py
-      - name: Analyse market breadth, fund flow, sector cycles, intraday recoveries and auction priorities
-        run: python3 -u .github/signals.py
+        run: python3 -u .github/journal.py
       - name: Publish only validated journal data
         env:
+          DAY: ${{ steps.journal.outputs.day }}
           GH_TOKEN: ${{ github.token }}
         run: |
           git add -- market/
@@ -58,8 +42,9 @@ jobs:
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Archive market research $(TZ=Asia/Shanghai date +%F)"
+          git commit -m "Archive market research $DAY"
           git pull --rebase origin main
+          python3 -c 'import sys,os; sys.path.insert(0,".github"); import journal; journal.verify(os.environ["DAY"],journal.collect.out)'
           git push origin HEAD:main
           echo "Published $(date -u +%FT%TZ) on main" >> "$GITHUB_STEP_SUMMARY"
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent || echo "::warning::Pages refresh unavailable. Readers can use the validated archive on main."

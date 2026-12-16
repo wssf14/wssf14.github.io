@@ -202,15 +202,16 @@ def publish(d):
     (root/(d['date']+'.json')).write_text(json.dumps(d,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     (root/'archive.json').write_text(json.dumps(sorted((f.stem for f in root.glob('????-??-??.json')),reverse=True)),encoding='utf-8')
 
-if __name__=='__main__':
+def main(target):
     f=Path('session.json')
     if f.exists():
-        publish(analyse(json.loads(f.read_text(encoding='utf-8'))))
+        raw=json.loads(f.read_text(encoding='utf-8'))
+        check(raw['date']==target,'unexpected session date')
+        publish(analyse(raw))
     else:
         # Re-evaluate a previously archived session on upgrade or late flow data.
-        from collect import CN, datetime, timedelta, advances, retry
+        from collect import advances, retry
         from rotation import sources
-        target=(datetime.now(CN)-timedelta(hours=6)).date().isoformat()
         report=Path('market')/(target+'.json')
         if report.exists():
             d=json.loads(report.read_text(encoding='utf-8'))
@@ -231,3 +232,7 @@ if __name__=='__main__':
                     publish(analyse(d,ctx))
                 else:
                     print('No new session or additional context.')
+
+if __name__=='__main__':
+    from collect import CN, datetime, timedelta
+    main((datetime.now(CN)-timedelta(hours=9)).date().isoformat())

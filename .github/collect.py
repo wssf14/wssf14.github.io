@@ -219,13 +219,13 @@ def breadth(dates,pools,down):
         result.append(dict(date=d,up=len(p),down=fall,advance=adv))
     return result
 
-def main():
-    now=datetime.now(CN)
+def main(now=None):
+    now=now or datetime.now(CN)
     # If a scheduled job was delayed past midnight, finish the previous session.
-    session=(now-timedelta(hours=6)).date()
+    session=(now-timedelta(hours=9)).date()
     day=session.isoformat()
     print('CHECK Beijing',now.isoformat(),'session',day)
-    if 6<=now.hour<20 or session.weekday()>4:
+    if 9<=now.hour<20 or session.weekday()>4:
         print('Outside evening window')
         return
     datefile=out/(day+'.json')
