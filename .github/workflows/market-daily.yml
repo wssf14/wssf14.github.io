@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/journal.py', '.github/collect.py', '.github/signals.py', '.github/rotation.py', '.github/leadership.py', '.github/rebound.py', '.github/workflows/market-daily.yml']
+    paths: ['.github/replay.py', '.github/test_cycle.py', '.github/journal.py', '.github/collect.py', '.github/signals.py', '.github/rotation.py', '.github/leadership.py', '.github/rebound.py', '.github/workflows/market-daily.yml']
 permissions:
   contents: write
   pages: write
@@ -30,6 +30,11 @@ jobs:
         env:
           SLOT: ${{ github.event.schedule }}
         run: python3 -u .github/journal.py
+      - name: Check cycle rules and replay earlier snapshots without updating their original calls
+        if: github.event_name == 'push'
+        run: |
+          python3 .github/test_cycle.py
+          python3 .github/replay.py
       - name: Publish only validated journal data
         env:
           DAY: ${{ steps.journal.outputs.day }}
@@ -44,7 +49,9 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "Archive market research $DAY"
           git pull --rebase origin main
-          python3 -c 'import sys,os; sys.path.insert(0,".github"); import journal; journal.verify(os.environ["DAY"],journal.collect.out)'
+          if [ -f "market/$DAY.json" ]; then
+            python3 -c 'import sys,os; sys.path.insert(0,".github"); import journal; journal.verify(os.environ["DAY"],journal.collect.out)'
+          fi
           git push origin HEAD:main
           echo "Published $(date -u +%FT%TZ) on main" >> "$GITHUB_STEP_SUMMARY"
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent || echo "::warning::Pages refresh unavailable. Readers can use the validated archive on main."

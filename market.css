@@ -104,3 +104,8 @@
 #market .cycleTag.hold{color:#5d6661;background:#e4e9e7}
 #market .cycleWhy{white-space:normal;min-width:195px;max-width:300px}
 @media(max-width:550px){#market .cycleBox{padding:12px}#market .cycleTop b{font-size:16px}#market .cycleCounts{gap:8px;justify-content:space-between;font-size:12px}#market .cycleTag{font-size:12px;padding:3px 4px}}
+
+#market .versionSwitch{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:14px var(--pad) 6px;gap:6px;padding:10px 14px;background:#fcf6e9;color:#795125;font-size:13px;border:1px solid #f4e5ca;border-radius:8px}
+#market .versionSwitch button{font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#market .earlyList>summary{cursor:pointer;color:#145642;font-weight:bold;padding:10px var(--pad);font-size:15px}
+#market .earlyList[open]>summary{padding-bottom:0}

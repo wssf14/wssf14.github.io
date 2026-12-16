@@ -138,7 +138,7 @@ def evaluate(r,g,s,d):
     high=r['pos']>=80 and (r['rise20']>=45 or r['gain']>=28)
     twin=p>=max(r['ma5'],r['ma10'])
     lost=p<min(r['ma5'],r['ma10'])
-    cold=d['mode']=='防守'
+    cold=d['mode']=='防守' or d.get('playbook',{}).get('fragile',False)
     peers=[x['chg'] for x in d['rows'] if x['c']!=r['c'] and x['g']==g['g'] and x.get('chg') is not None]
     relative=round(r['chg']-median(peers),2) if len(peers)>=3 else None
     old=[x['beforeRun'] for x in d['rows'] if x['oldTheme']==r['oldTheme'] and x['beforeRun']]
@@ -193,7 +193,7 @@ def evaluate(r,g,s,d):
         score-=.75
     if former and held and not sold:score+=.5
     score=round(score,2)
-    if cold:caution.append('市场处于防守期')
+    if cold:caution.append('市场广度仍弱' if env.get('fragile') else '市场处于防守期')
     if not valid and not caution:caution.append('回升幅度或均价支撑不足')
     return dict(tier=tier,score=score,ago=ago,role=role,previous=prev,threshold=ref,gap=gap,
                 afterUp=round(active/10000,2),afterDown=round(falling/10000,2),pace=pace,minutes=5*len(recovery),

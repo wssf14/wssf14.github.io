@@ -124,6 +124,12 @@ def read_cycle(d,ctx,phase_fn):
         sorted_groups=sorted((g for g in gs if g['ns'][i]),key=lambda g:(-g['ns'][i],g['g']))
         adv=m.get('advance')
         phase=phase_fn(d['mood'][:i+1])[0] if i else ('冰点观察' if adv is not None and adv<=1000 else '窗口首日')
+        if i==len(days)-1:phase=d['phase']
+        elif i:
+            try:
+                snapshot=json.loads((Path('market')/(days[i]+'.json')).read_text(encoding='utf-8'))
+                if snapshot.get('date')==days[i]:phase=phase_fn(d['mood'][:i+1],snapshot.get('premium'))[0]
+            except (OSError, ValueError):pass
         timeline.append(dict(phase=phase,top=[[g['g'],g['ns'][i]] for g in sorted_groups[:3]]))
     def last(k):
         return ctx[k][-1] if ctx.get(k) else None
@@ -215,7 +221,18 @@ def read_cycle(d,ctx,phase_fn):
                 tag=('样本较少' if len(gains)<3 else '防守轮动待确认' if bid else
                      '相对走强，待验证资金' if relative else '未见普遍走强')
                 shelter.append(dict(name=name,size=len(gains),median=med,status=tag,relative=relative))
-        heat=round(structure+fund+carry+shock+support,2)
+        # Compare relative participation, not only absolute counts.
+        k0=sum(x['y']>=2 for x in rows if x.get('old')==name)
+        share=round(100*n/d['up'],2) if d['up'] else None
+        prevShare=round(100*m/d['counts'][-2],2) if d['counts'][-2] else None
+        stable=share is not None and prevShare is not None and share>=prevShare*.90
+        resilient=bool(n>=4 and n<=m and stable and g['k']>=2 and g['k']>=k0 and strong>=2 and
+                       carry>0 and fund>=0 and not g['drain'])
+        focused=bool(1<=n<=3 and n<m and g['k'] and carry>0 and fund>0 and not g['drain'])
+        if resilient:scene='主线分歧偏强'
+        elif focused:scene='缩圈待验证'
+        g.update(resilient=resilient,focused=focused,kBefore=k0,share=share,prevShare=prevShare)
+        heat=round(structure+fund+carry+shock+support+int(resilient),2)
         checks=[]
         if support:checks.append('防守风格占优，观察是否有更多同类股跟上')
         if n and n>m and net is not None and net<0:checks.append('封板增加但资金净额为负，注意局部抱团')
@@ -230,7 +247,7 @@ def read_cycle(d,ctx,phase_fn):
                  sample=len(old),branches=branches,links=links,checks=checks,
                  shelter=support,hotBefore=prev_hot,flowSupport=fund,carry=carry)
     hot=sorted((g for g in gs if g['ns'][-1]>=2),key=lambda g:(-g['heat'],-g['ns'][-1],g['g']))
-    cooled=sorted((g for g in gs if g['hotBefore'] and g['ns'][-1]<g['ns'][-2]),
+    cooled=sorted((g for g in gs if g['hotBefore'] and g['ns'][-1]<g['ns'][-2] and not (g['resilient'] or g['focused'])),
                   key=lambda x:x['ns'][-1]-x['ns'][-2])
     context['shelter']=sorted(shelter,key=lambda s:(not s['relative'],-s['size']))
     context['cooled']=[g['g'] for g in cooled]
@@ -253,7 +270,7 @@ def read_cycle(d,ctx,phase_fn):
             reasons.append(event['leader']+str(event['height'])+'板断板，'+event['reason'])
             adj+=event['bonus']
         if is_thin:
-            if r['bursts']>=2 or r['prevFlat']:adj-=2;reasons.append('退潮期防兑现')
+            if r['excess']:adj-=2;reasons.append('退潮期防兑现')
             if r['h']==1 and n>=3 and r['confirmed']:adj+=1;reasons.append('分歧后回封')
             if n<=2 and g['flowSupport']<=0:adj-=1;reasons.append('同向支撑偏弱')
         elif d['phase'] in ('回暖','冰点后回暖','发酵') and r['h']==2 and g['strong'] and n>=2:

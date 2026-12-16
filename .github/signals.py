@@ -6,19 +6,25 @@ def check(ok,why):
     if not ok:
         raise ValueError(why)
 
-def cycle(a):
+def cycle(a,premium=None):
     p,x=a[-2:]
     drop=x['down']-p['down'] if p['down'] is not None and x['down'] is not None else None
     gain=x['up']-p['up']
     adv=x.get('advance')
     y=p.get('advance')
     cold=adv is not None and adv<=1000
-    if (x['down'] or 0)>=15 or (drop is not None and drop>=5 and gain<=0):
-        return ('冰点待确认' if cold else '退潮','防守','跌停压力高。仅观察承接和换手，不把高开直接当作接力信号。先等跌停收窄、上涨家数与封板数回升。')
+    if drop is not None and drop>=5 and gain<=0 and (adv is None or y is None or adv<=y or (premium is not None and premium<0)):
+        return ('冰点待确认' if cold else '退潮','防守','跌停增加且封板未扩张，先看亏钱效应能否收敛。')
     if cold:
         return '冰点待确认','防守','上涨家数不足或等于一千。冰点可以延续，先看次日下跌范围能否收窄。'
     if drop is None or adv is None:
         return '数据待核','谨慎','情绪序列不全，暂不确认回暖。'
+    if x['down']>=15:
+        if drop<0 and premium is not None and premium>0:
+            return '弱市局部修复','谨慎','跌停减少，昨日封板股平均收益转正或维持正值。跌停仍多，优先核对有承接的主线前排。'
+        if drop>=0 and gain<0 and y is not None and adv<y:
+            return '退潮','防守','上涨和涨停家数同步下降，跌停仍多且未减少。先核对核心能否止跌。'
+        return '弱市分歧','谨慎','跌停仍多，广度与接力未同步改善。分别看板块强度和个股承接。'
     if y is not None and adv>y and drop<=0 and (gain>0 or y<=1000):
         if y<=1000: return '冰点后回暖','观察','普涨修复，观察昨日核心的开盘溢价和新首板能否晋级。'
         if adv>=4000 and x['up']>=70: return '高潮候选','谨慎','普涨且涨停集中，留意次日兑现与高位掉队。'
@@ -78,9 +84,10 @@ def histories(d,previous=None):
         except (OSError, ValueError):previous={}
     archive={x['c']:x for x in previous.get('rows',[]) if previous.get('date')==prev}
     for r in d['rows']:
-        for key in ('seat','seatWhy','tier','decision','skip','priority','rationale','contextScore','handoff','scopePlus','limitNote'):
+        for key in ('mild','lunch','excess','accelerating','seat','seatWhy','tier','decision','skip','priority','rationale','contextScore','handoff','scopePlus','limitNote'):
             r.pop(key,None)
         old=archive.get(r['c'],{})
+        r['priorSeal']=old.get('f') if old.get('h') else None
         r['beforeRun']=max(r['y'],old.get('closingRun',old.get('h',0)),r['h']-1)
         r['oldTheme']=r.get('old') or old.get('g') or r['g']
         r['closingRun']=r['h']
@@ -135,11 +142,21 @@ def classify(r,g):
     reasons=[]
     if r['pair']:reasons.append('连续一字')
     elif r['flat']:reasons.append('一字无换手验证')
-    if r['f']>='13:00':reasons.append('午后首封')
-    if r['end']>='13:00':reasons.append('午后回封')
+    # Observation exceptions cannot enter the primary list on their own.
+    r['mild']=h==2 and 1<v<1.3 and r['v5']>=1 and '09:25'<=r['f']<='10:00' and r['end']<='10:30'
+    r['lunch']=(h==1 and '13:00'<=r['f']<='13:05' and r['end']<='13:10' and
+                r['lowBase'] and v>=1.3 and r['v5']>=1 and 0<mass<25)
+    r['accelerating']=bool(h==2 and r['priorSeal'] and r['priorSeal']>='10:30' and
+                           '09:25'<=r['f']<='10:00' and r['end']<='10:15')
+    r['excess']=(v>=4 or mass>=30 or r.get('prevFlat',False) or
+                 (r['bursts']>=2 and (r['position']=='高位' or mass>=25 or (r.get('prevVol') or 0)>=4)))
+    if not r['lunch']:
+        if r['f']>='13:00':reasons.append('午后首封')
+        elif r['end']>='13:00':reasons.append('午后回封')
+    if not r['f'] or r['f']<'09:25':reasons.append('首封信息待核')
     if not r['end'] or r['end']<r['f']:reasons.append('回封信息缺失')
     if v<1:reasons.append('缩量')
-    elif v<1.3:reasons.append('较昨日放量不足')
+    elif v<1.3 and not r['mild']:reasons.append('较昨日放量不足')
     if r['v5']<1:reasons.append('低于前五日均量')
     if p<min(r['ma5'],r['ma10']):reasons.append('双线下方')
     if r['bursts']>=3:reasons.append('连板已三次放量')
@@ -151,11 +168,15 @@ def classify(r,g):
     r['watch'].append(r['state'])
     if (r['z']>=1 or r['end']>r['f']) and r['end']>=r['f']:r['watch'].append('弱转强待验')
     if h==2 and r['lowBase']:r['watch'].append('低位二进三')
-    if r['bursts']>=2:r['watch'].append('兑现风险')
+    if r['mild']:r['watch'].append('温和放量')
+    if r['lunch']:r['watch'].append('午后开盘观察')
+    if r['accelerating']:r['watch'].append('封板提前')
+    if r['excess']:r['watch'].append('兑现风险')
+    elif r['bursts']>=2:r['watch'].append('连续放量')
     r['score']=sum([2*r['lowBase'],
         2*(r['trend']=='多头排列'),int(3<=mass<=22),2*int(r['confirmed']),
         int(r['v5']>=1.3),int(g['k']>0),
-        -2*(r['bursts']>=2),-2*(mass>=30),-2*(v>=4)])
+        -2*(r['bursts']>=2 and r['excess']),-2*(mass>=30),-2*(v>=4)])
 
 def analyse(d,context=None,previous=None):
     rows=d['rows']
@@ -176,16 +197,18 @@ def analyse(d,context=None,previous=None):
         classify(r,by[r['g']])
     shortlist=sorted([r for r in rows if r['watch']],key=lambda r:(-r['score'],r['px'],r['c']))
     d['ranked']=[x['c'] for x in shortlist]
-    d['phase'],d['mode'],d['outlook']=cycle(d['mood'])
+    d['rules']='cycle-2'
     d['drains']=drains
     previous=[r['chg'] for r in rows if r['y'] and r.get('chg') is not None]
     d['premium']=round(sum(previous)/len(previous),2) if previous else None
     d['premiumN']=len(previous)
     d['profit']=sum(x>0 for x in previous)
+    d['phase'],d['mode'],d['outlook']=cycle(d['mood'],d['premium'])
     from rotation import read_cycle, sources
     read_cycle(d,context if context is not None else sources(d),cycle)
     check(all(d['counts'][i]==sum(r['path'][i] for r in rows)==sum(g['ns'][i] for g in gs) for i in range(5)),'archive totals mismatch')
-    check(all(x['scope'] and x['vol']>=1.3 and not x['flat'] and x['end']<'13:00' and x['f']<'13:00' for x in shortlist),'watch filters')
+    check(all(x['scope'] and x['vol']>1 and x['v5']>=1 and (x['vol']>=1.3 or x['mild']) and not x['flat'] and
+              (x['end']<'13:00' or x['lunch']) and (not (x['mild'] or x['lunch']) or x['tier']!='先看承接') for x in shortlist),'watch filters')
     print('CHECK analysed',d['date'],d['phase'],len(rows),'directions',d['directions'],'rotation',drains)
     ranked_rows={r['c']:r for r in shortlist}
     for c in d['ranked']:
@@ -215,7 +238,7 @@ def main(target):
         report=Path('market')/(target+'.json')
         if report.exists():
             d=json.loads(report.read_text(encoding='utf-8'))
-            if len(d.get('dates',[]))==5:
+            if len(d.get('dates',[]))==5 and d.get('rules')=='cycle-2':
                 ctx=sources(d)
                 previous=d.get('rotation',{})
                 refreshed=False
