@@ -61,5 +61,26 @@ class CycleTests(unittest.TestCase):
             self.assertTrue(all(x['scope'] and x['px']<40 and x['vol']>1 and not x['flat'] for x in d['rows'] if x['watch']))
             self.assertEqual(sum(d['playbook']['counts']),len(d['ranked']))
 
+class JournalTests(unittest.TestCase):
+    def test_release(self):
+        from journal import wait_seconds, target
+        from datetime import datetime, timedelta
+        for stamp,delay in [('2026-12-17T14:59:59+08:00',0),('2026-12-17T15:00:00+08:00',18000),
+                           ('2026-12-17T10:58:00+00:00',3720),('2026-12-17T19:59:59+08:00',1),
+                           ('2026-12-17T20:00:00+08:00',0),('2026-12-18T00:27:00+08:00',0),
+                           ('2026-12-19T17:00:00+08:00',0)]:
+            now=datetime.fromisoformat(stamp)
+            self.assertEqual(wait_seconds(now),delay)
+            if delay or stamp.startswith(('2026-12-17T20','2026-12-18T00')):
+                self.assertEqual(target(now+timedelta(seconds=delay)),('2026-12-17',True))
+
+    def test_pool_scope(self):
+        from collect import pool
+        from unittest.mock import patch
+        rows=[dict(c=c,lbc=1) for c in ('920876','600376','002133','300001','688001')]
+        with patch('collect.read',return_value={'data':dict(qdate=20261217,tc=len(rows),pool=rows)}):
+            for kind in ['getTopicZTPool','getYesterdayZTPool','getTopicDTPool','getTopicZBPool']:
+                self.assertEqual(set(pool('2026-12-17',kind,'fbt:asc')),{'600376','002133','300001','688001'})
+
 if __name__=='__main__':
     unittest.main()

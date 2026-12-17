@@ -14,6 +14,24 @@ def report(message):
             print(message+'\n', file=stream)
 
 
+def wait_seconds(now):
+    # A scheduled runner available after market close can carry the release
+    # across an evening gap in cron delivery. Never carry it into another day.
+    local=now.astimezone(collect.CN)
+    if local.weekday()>=5 or not 15<=local.hour<20:
+        return 0
+    return (local.replace(hour=20,minute=0,second=0,microsecond=0)-local).total_seconds()
+
+
+def standby():
+    import time
+    now=datetime.now(collect.CN)
+    delay=wait_seconds(now)
+    if delay:
+        report(f'Beijing {now.isoformat()} · waiting until 20:00 before collecting ({delay:.0f}s)')
+        time.sleep(delay)
+
+
 def target(now):
     local=now.astimezone(collect.CN)
     # The release boundary is 20:00. Morning jobs cover the previous evening.

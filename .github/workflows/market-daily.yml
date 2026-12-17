@@ -2,10 +2,10 @@ name: A-share evening journal
 on:
   schedule:
     # UTC. Primary at 20:00 Beijing. Off-peak retries include the next morning.
-    # Daytime runs audit yesterday only, without collecting today's live quotes.
+    # One afternoon runner can wait for 20:00 if evening cron events arrive late.
     - cron: '0 12 * * 1-5'
     - cron: '7,20,45 12 * * 1-5'
-    - cron: '17 0,4,8,13-23 * * 1-5'
+    - cron: '17 0,4,7-11,13-23 * * 1-5'
     - cron: '5 15 * * 1-5'
     - cron: '27 16 * * 1-5'
   workflow_dispatch:
@@ -15,16 +15,35 @@ on:
 permissions:
   contents: write
   pages: write
-concurrency:
-  group: market-journal
-  cancel-in-progress: false
 jobs:
+  standby:
+    if: github.event_name == 'schedule' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 310
+    permissions:
+      contents: read
+    concurrency:
+      group: market-standby
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Hold one afternoon trigger until the Beijing release time
+        working-directory: .github
+        run: python3 -u -c 'import journal; journal.standby()'
   daily:
-    if: github.ref == 'refs/heads/main'
+    needs: standby
+    if: "!cancelled() && github.ref == 'refs/heads/main'"
+    concurrency:
+      group: market-journal
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 16
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Check the publication window, collect and verify the expected trading day
         id: journal
         env:
@@ -55,3 +74,31 @@ jobs:
           git push origin HEAD:main
           echo "Published $(date -u +%FT%TZ) on main" >> "$GITHUB_STEP_SUMMARY"
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent || echo "::warning::Pages refresh unavailable. Readers can use the validated archive on main."
+
+      - name: Verify the latest report on GitHub Pages
+        timeout-minutes: 4
+        run: |
+          python3 -u - <<'PY'
+          import json, time, urllib.request
+          from pathlib import Path
+          root=Path('market')
+          day=json.loads((root/'archive.json').read_text())[0]
+          expected=json.loads((root/(day+'.json')).read_text())
+          def online(name):
+              url='https://wssf14.github.io/market/'+name+'.json?v='+str(int(time.time()))
+              with urllib.request.urlopen(url,timeout=12) as response:
+                  return json.load(response)
+          for attempt in range(7):
+              try:
+                  if day in online('archive'):
+                      page=online(day)
+                      if page==expected:
+                          print('Verified live Pages',day,'rows',len(page['rows']),'up',page['up'])
+                          break
+              except (OSError,ValueError) as exc:
+                  print('Pages check:',str(exc)[:160])
+              if attempt<6:
+                  time.sleep(15)
+          else:
+              raise SystemExit('::error::Pages did not serve the validated report for '+day)
+          PY
