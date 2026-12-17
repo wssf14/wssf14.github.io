@@ -37,6 +37,10 @@ def calendar(day):
     check(len(dates)>=5,'missing index sessions')
     return dates[-5:]
 
+def in_scope(code):
+    # Match the Shanghai/Shenzhen A-share scope of the five-day theme pool.
+    return code.startswith(('00','30','60','68'))
+
 def pool(day,kind,order,latest=None):
     # Compare counts and membership internally, never store the raw API response.
     for size in (10000,50):
@@ -53,6 +57,11 @@ def pool(day,kind,order,latest=None):
             time.sleep(.5)
         codes={str(r['c']) for r in rows}
         if len(rows)==len(codes)==n and all(re.fullmatch(r'\d{6}',c) for c in codes):
+            outside=sorted(c for c in codes if not in_scope(c))
+            if outside:
+                print('CHECK outside SH/SZ',day,kind,outside)
+                codes.difference_update(outside)
+                rows=[r for r in rows if r['c'] in codes]
             if kind=='getTopicZTPool':
                 return {str(r['c']):int(r['lbc']) for r in rows}
             if kind=='getYesterdayZTPool':
@@ -99,6 +108,7 @@ def ths(day):
         if len(data['info'])<100 or len(result)==int(data.get('total',-1) or -1):
             break
         time.sleep(.5)
+    result={c:r for c,r in result.items() if in_scope(c)}
     check(result,'no records')
     return result
 
