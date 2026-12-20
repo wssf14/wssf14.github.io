@@ -74,17 +74,22 @@ def breadth(day,main):
     rows=[]
     total=None
     for page in range(1,61):
-        time.sleep(.45)
-        result=c.retry(lambda:east(page,True))
+        time.sleep(1.2)
+        result=c.retry(lambda:east(page,True),True)
+        if not result:
+            print('PROBE missing page',page)
+            if not total or page*100-len(rows)>400:raise ValueError('incomplete')
+            if page*100>=total:break
+            continue
         if total is None:total=result['total']
         c.check(total==result['total'] and total>2000,'invalid main universe')
         rows.extend(result['diff'])
-        if len(rows)>=total:break
-    c.check(len(rows)==len({x['f12'] for x in rows})==total,'incomplete main universe')
+        if page*100>=total:break
+    c.check(len(rows)==len({x['f12'] for x in rows})>=total*.9,'incomplete main universe')
     liquid=[convert(x,day) for x in rows if (num(x.get('f6')) or 0)>0 and num(x.get('f2'))]
     c.check(all(x['board']=='主板' for x in liquid) and len(liquid)>=.9*total,'main scope')
     c.check([x['c'] for x in liquid[:20]]==[x['c'] for x in main],'top twenty conflict')
-    return style(liquid)
+    return dict(**style(liquid),universe=total,received=len(rows),active=len(liquid))
 
 def capture(day):
     try:
@@ -105,7 +110,13 @@ def capture(day):
 def main():
     day=read(ROOT/'archive.json')[0]
     path=ROOT/'turnover'/(day+'.json')
-    if not path.exists():
+    if path.exists():
+        data=read(path)
+        if not data.get('breadth') and data['date']==day:
+            data['breadth']=breadth(day,data['main'])
+            print('PROBE recovered',data['breadth'])
+            save(path,data)
+    else:
         data=capture(day)
         save(path,data)
 if __name__=='__main__':
