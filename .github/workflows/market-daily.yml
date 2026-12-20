@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/loss_notes.json', '.github/loss.py', '.github/replay.py', '.github/test_cycle.py', '.github/journal.py', '.github/collect.py', '.github/signals.py', '.github/rotation.py', '.github/leadership.py', '.github/rebound.py', '.github/workflows/market-daily.yml']
+    paths: ['.github/pressure.py', '.github/test_loss.py', '.github/loss_notes.json', '.github/loss.py', '.github/replay.py', '.github/test_cycle.py', '.github/journal.py', '.github/collect.py', '.github/signals.py', '.github/rotation.py', '.github/leadership.py', '.github/rebound.py', '.github/workflows/market-daily.yml']
 permissions:
   contents: write
   pages: write
@@ -53,6 +53,7 @@ jobs:
         if: github.event_name == 'push'
         run: |
           python3 .github/test_cycle.py
+          python3 .github/test_loss.py
           python3 .github/replay.py
       - name: Collect dated limit-down archives independently
         timeout-minutes: 7
@@ -92,11 +93,13 @@ jobs:
               url='https://wssf14.github.io/market/'+name+'.json?v='+str(int(time.time()))
               with urllib.request.urlopen(url,timeout=12) as response:
                   return json.load(response)
+          loss=root/'loss'/(day+'.json')
+          if not loss.exists():print('::warning::Limit-down detail pending '+day)
           for attempt in range(7):
               try:
                   if day in online('archive'):
                       page=online(day)
-                      if page==expected:
+                      if page==expected and (not loss.exists() or online('loss/'+day)==json.loads(loss.read_text())):
                           print('Verified live Pages',day,'rows',len(page['rows']),'up',page['up'])
                           break
               except (OSError,ValueError) as exc:

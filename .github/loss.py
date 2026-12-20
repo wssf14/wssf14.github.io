@@ -1,10 +1,10 @@
 """Dated SH/SZ close-only loss ledger. Does not edit original journals."""
-from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
-import json, math, re, time, traceback
+import json, time, traceback
 import collect as c
+import pressure
 import rebound
 
 ROOT=Path('market')
@@ -92,11 +92,24 @@ def enrich(x,dates):
                '缩量跌停' if x.get('vol',1)<.8 else '反复开板' if (x['opens'] or 0)>=3 else '收盘跌停')
     return x
 
+def daily_change(code,day):
+    # Require an explicit dated return when a five-day window is incomplete.
+    sid=('1.' if code.startswith('6') else '0.')+code
+    stamp=day.replace('-','')
+    res=c.read('https://push2his.eastmoney.com/api/qt/stock/kline/get',dict(
+        secid=sid,klt=101,fqt=0,beg=stamp,end=stamp,lmt=2,fields1='f1,f2,f3,f4,f5,f6',
+        fields2='f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61'))['data']
+    r=res['klines'][-1].split(',')
+    c.check(res['code']==code and r[0]==day and -35<float(r[8])<35,'return mismatch')
+    return dict(change=float(r[8]))
+
 def recover(old,codes,dates):
     if old['c'] in codes:return '续跌停'
     time.sleep(.3)
     a=c.retry(lambda:c.candles(old['c'],dates,None,0,True),True)
-    if not a:return '待核'
+    if not a:
+        a=c.retry(lambda:daily_change(old['c'],dates[-1]),True)
+        if not a:return '待核'
     return '翻红' if a['change']>0 else '收平' if a['change']==0 else '仍收跌'
 
 def collect(day,latest,overrides):
@@ -121,7 +134,7 @@ def collect(day,latest,overrides):
         if prior:r['continued']=any(p['c']==r['c'] for p in prior['rows'])
     print('LOSS collected',day,len(rows),'matched',sum('last' in r for r in rows),
           'bars',sum('vol' in r for r in rows),'tape',sum('tape' in r for r in rows),'history',sum(bool(p) for _,p in hist))
-    return dict(date=day,version=1,dates=dates[-5:],history=sum(bool(p) for _,p in hist),rows=rows,repair=repair)
+    return dict(date=day,version=1,notes=overrides.get(day,{}),dates=dates[-5:],history=sum(bool(p) for _,p in hist),rows=rows,repair=repair)
 
 def validate(x,d):
     rows=x['rows']
@@ -133,12 +146,30 @@ def main():
     OUT.mkdir(exist_ok=True)
     dates=read(ROOT/'archive.json')
     fixes=read(Path('.github/loss_notes.json')) if Path('.github/loss_notes.json').exists() else {}
+    changed=set()
     for day in reversed(dates[:20]):
         try:
             data=saved(day)
-            if data:continue
-            data=collect(day,dates[0],fixes)
+            if data and not data.get('analysis'):
+                for r in data['rows']:
+                    if 'vol' not in r:enrich(r,data['dates'])
+                for p in data.get('repair') or []:
+                    if p['status']=='待核':
+                        p['status']=recover(p,{r['c'] for r in data['rows']},data['dates'])
+            if not data or data.get('notes',{})!=fixes.get(day,{}):
+                data=collect(day,dates[0],fixes)
+            elif data.get('analysis')==2:
+                if data['repair'] is None and saved(data['dates'][-2]):
+                    data=collect(day,dates[0],fixes)
+                elif day!=dates[0] and not any(t in changed for t in data['dates']):continue
+            data.update(pressure.analyse(data,journal(day),journal,saved,label),analysis=2)
+            print('LOSS pressure',day,data['summary'])
+            for i,t in enumerate(data['dates']):
+                p=data if day==t else saved(t)
+                if p:c.check(sum(g['f'][i] for g in data['groups'])==len(p['rows']),'heatmap total')
+            c.check(sum(g['u'][-1] for g in data['groups'])==journal(day)['up'],'bad up total')
             validate(data,journal(day))
+            changed.add(day)
             temp=Path('loss.tmp')
             temp.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'),allow_nan=False),encoding='utf-8')
             temp.replace(OUT/(day+'.json'))
