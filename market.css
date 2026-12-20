@@ -141,3 +141,34 @@
 #market .ld-graphs{grid-template-columns:1fr}
 #market .ld-metrics b{font-size:14px}
 }
+#market .fp-main{margin:18px var(--pad) 12px;padding:18px 21px;border-radius:14px;background:linear-gradient(108deg,#103e36,#1f594c);color:#f2fcf8}
+#market .fp-main h3{color:white;font-size:clamp(19px,2vw,24px);line-height:1.45;margin:12px 0 8px}
+#market .fp-main p,#market .fp-ticket p,#market .fp-fold p{font-size:14px;line-height:1.8;margin:7px 0;color:inherit}
+#market .fp-main p{color:#e2f1e9}
+#market .fp-main a,#market .fp-main button{color:#ffe0a2;font-weight:600}
+#market .fp-main small,#market .fp-line span{color:#bfdbcf;font-size:12px}
+#market .fp-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+#market .fp-route{border-top:1px solid #ffffff33;margin:12px 0 8px;padding-top:11px;font-size:14px;line-height:1.8}
+#market .fp-route b{color:#ffe0a2}
+#market .fp-cards{display:grid;margin:0 var(--pad);gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+#market .fp-ticket{padding:15px 17px;border:1px solid #d7e3dc;border-radius:12px;background:#fafcfb;color:#344e47}
+#market .fp-ticket>div{margin:6px 0}
+#market .fp-ticket button{font-size:18px;font-weight:700;color:#105948}
+#market .fp-tag{display:inline-block;font-weight:550;background:#e5efeb;color:#135c47;font-size:12px;line-height:1.6;padding:2px 7px;border-radius:5px;margin:2px}
+#market td:first-child .fp-tag{display:block;width:max-content}
+#market .fp-fold{margin:12px var(--pad);font-size:14px;color:#39564c;line-height:1.7}
+#market .fp-fold summary{color:#145943;cursor:pointer;font-weight:600;padding:8px 0}
+#market .fp-fold .mt{margin:6px 0}
+#market .fp-pos{color:#af3533}
+#market .fp-neg{color:#127258}
+#market .fp-main .fp-pos{color:#ffbea9}
+#market .fp-main .fp-neg{color:#9defc9}
+#market :is(#fp-ranks,#fp-marks) .mtools{gap:7px;padding-top:6px;padding-bottom:10px}
+#market :is(#fp-ranks,#fp-marks) button[aria-pressed]{padding:6px 11px;background:#f0f5f2;border-radius:8px;font-size:13px;color:#15513e}
+#market :is(#fp-ranks,#fp-marks) button[aria-pressed=true]{background:#155d4b;color:white}
+@media(max-width:940px){
+ #market .mnav:has([data-tab=plan]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+ #market .mnav:has([data-tab=plan]) button{font-size:14px;text-align:center;padding:11px 0}
+ #market .fp-main{padding:14px}
+ #market .fp-main p,#market .fp-route{font-size:13px}
+}

@@ -90,6 +90,7 @@ def plan(d,snap,loss,previous,adv):
     pressure={g['g']:g for g in (loss or {}).get('groups',[])}
     groups={g['g']:g for g in d['groups']}
     stocks={x['c']:x for x in d['rows']}
+    if temp[-2].get('down') is None:temp[-2]['down']=d['down']
     stress=phase in ('退潮','冰点待确认','弱市分歧','数据待核') or style=='大小票同步偏弱' or d['down']-temp[-2]['down']>=5
     def context(g):
         name=g['g']
@@ -125,10 +126,28 @@ def plan(d,snap,loss,previous,adv):
         if ref:confirm+='，同步看'+ref+'能否稳住'
         if g['k']==0:confirm+='，首板群需出现晋级'
         if (p.get('risk') or 0)>=2:confirm+='，先等昨跌停股止跌'
+        if (g.get('net') or 0)<0 and f.get('bias')=='量价偏强':
+            confirm+='，榜内个股与板块净额背离，需更多同题材个股跟进'
+        elif (g.get('net') or 0)<0:
+            confirm+='，若板块持续净流出则降低优先级'
         if stress:confirm+='，单股高开不算确认'
         chosen.append(dict(c=x['c'],g=x['g'],kind=kind,explain=text+'。',confirm=confirm+'。',
             cancel=f"开盘放量跌破昨收 {x['px']:.2f} 元且未快速收回，或板块跌停扩散，撤销强势预期。"))
         if len(chosen)==3:break
+    indicators=[]
+    for label in ('日内龙头','避风港','断板反包','低位新突破'):
+        items=[stocks[c] for c in tags if label in tags[c]]
+        if not items:continue
+        def importance(x):
+            g=groups[x['g']]
+            return (x.get('tier') in ('先看承接','等确认'),not x.get('flat'),x.get('tier')!='暂缓',
+                    context(g)[0],g['ns'][-1],x.get('amt') or 0)
+        r=max(items,key=importance)
+        check_at={'日内龙头':'看同题材能否跟随首封股走强，孤立高开不确认。',
+                  '避风港':f"若指数再转弱，看能否守住昨收 {r['px']} 元并继续强于指数。",
+                  '断板反包':'看回封后是否留有溢价，再次低开走弱则修复存疑。',
+                  '低位新突破':f"回踩前高 {r.get('preHigh','—')} 元时看是否缩量企稳，放量跌回则突破失效。"}
+        indicators.append(dict(c=r['c'],label=label,rule=check_at[label]))
     rb=d.get('rebound',{})
     repair=[]
     for code in rb.get('order',[]):
@@ -162,7 +181,7 @@ def plan(d,snap,loss,previous,adv):
         turnover=snap,rank=main,directions=directions,inflow=inflow,outflow=outflow,
         previous=prior['all']['amount'] if prior else None,hasPrior=bool(previous_rank),
         chain=main_chain,high=high,tower=tower,marks=tags,leaders=leaders,
-        candidates=chosen,repair=repair,loss=bool(loss),
+        indicators=indicators,candidates=chosen,repair=repair,loss=bool(loss),
         focus=groupnames if groupnames else '暂无满足条件的接力方向')
 
 def validate(out,d):

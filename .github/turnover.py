@@ -124,6 +124,7 @@ def capture(day):
         src='新浪榜单 · 腾讯收盘核验'
     print('PROBE rank',day,src,[(x['c'],x['n'],x['industry']) for x in main[:10]])
     data=dict(date=day,source=src,wide=wide,main=main)
+    save(ROOT/'turnover'/(day+'.json'),data)
     try:data['breadth']=breadth(day,main)
     except Exception as err:print('PROBE breadth unavailable',repr(err))
     print('PROBE breadth',data.get('breadth'))

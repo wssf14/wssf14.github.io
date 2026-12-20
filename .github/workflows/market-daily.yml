@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/plan.py', '.github/turnover.py', '.github/pressure.py', '.github/test_loss.py', '.github/loss_notes.json', '.github/loss.py', '.github/replay.py', '.github/test_cycle.py', '.github/journal.py', '.github/collect.py', '.github/signals.py', '.github/rotation.py', '.github/leadership.py', '.github/rebound.py', '.github/workflows/market-daily.yml']
+    paths: ['.github/test_plan.py', '.github/plan.py', '.github/turnover.py', '.github/pressure.py', '.github/test_loss.py', '.github/loss_notes.json', '.github/loss.py', '.github/replay.py', '.github/test_cycle.py', '.github/journal.py', '.github/collect.py', '.github/signals.py', '.github/rotation.py', '.github/leadership.py', '.github/rebound.py', '.github/workflows/market-daily.yml']
 permissions:
   contents: write
   pages: write
@@ -54,6 +54,7 @@ jobs:
         run: |
           python3 .github/test_cycle.py
           python3 .github/test_loss.py
+          python3 .github/test_plan.py
           python3 .github/replay.py
       - name: Collect dated limit-down archives independently
         timeout-minutes: 7
