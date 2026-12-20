@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/pressure.py', '.github/test_loss.py', '.github/loss_notes.json', '.github/loss.py', '.github/replay.py', '.github/test_cycle.py', '.github/journal.py', '.github/collect.py', '.github/signals.py', '.github/rotation.py', '.github/leadership.py', '.github/rebound.py', '.github/workflows/market-daily.yml']
+    paths: ['.github/turnover.py', '.github/pressure.py', '.github/test_loss.py', '.github/loss_notes.json', '.github/loss.py', '.github/replay.py', '.github/test_cycle.py', '.github/journal.py', '.github/collect.py', '.github/signals.py', '.github/rotation.py', '.github/leadership.py', '.github/rebound.py', '.github/workflows/market-daily.yml']
 permissions:
   contents: write
   pages: write
@@ -59,6 +59,10 @@ jobs:
         timeout-minutes: 7
         continue-on-error: true
         run: python3 -u .github/loss.py
+      - name: Check turnover source coverage
+        if: github.event_name == 'push'
+        continue-on-error: true
+        run: python3 -u .github/turnover.py
       - name: Publish only validated journal data
         env:
           DAY: ${{ steps.journal.outputs.day }}
