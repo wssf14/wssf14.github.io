@@ -39,7 +39,7 @@ jobs:
       group: market-journal
       cancel-in-progress: false
     runs-on: ubuntu-latest
-    timeout-minutes: 23
+    timeout-minutes: 27
     steps:
       - uses: actions/checkout@v4
         with:
@@ -59,8 +59,8 @@ jobs:
         timeout-minutes: 7
         continue-on-error: true
         run: python3 -u .github/loss.py
-      - name: Check turnover source coverage
-        if: github.event_name == 'push'
+      - name: Capture dated turnover leaders and main-board breadth
+        timeout-minutes: 4
         continue-on-error: true
         run: python3 -u .github/turnover.py
       - name: Publish only validated journal data
