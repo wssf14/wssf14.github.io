@@ -29,19 +29,19 @@ def retry(fn, optional=False):
                 raise
             time.sleep(1)
 
-def calendar(day):
-    start=(datetime.fromisoformat(day)-timedelta(days=35)).date().isoformat()
+def calendar(day,n=5):
+    start=(datetime.fromisoformat(day)-timedelta(days=max(35,3*n))).date().isoformat()
     rows=read('https://web.ifzq.gtimg.cn/appstock/app/fqkline/get',
-              {'param':f'sh000001,day,{start},{day},25,qfq'})['data']['sh000001']
+              {'param':f'sh000001,day,{start},{day},{max(25,n)},qfq'})['data']['sh000001']
     dates=sorted({r[0] for r in (rows.get('day') or rows['qfqday']) if start<=r[0]<=day})
     check(len(dates)>=5,'missing index sessions')
-    return dates[-5:]
+    return dates[-n:]
 
 def in_scope(code):
     # Match the Shanghai/Shenzhen A-share scope of the five-day theme pool.
     return code.startswith(('00','30','60','68'))
 
-def pool(day,kind,order,latest=None):
+def pool(day,kind,order,latest=None,details=False):
     # Compare counts and membership internally, never store the raw API response.
     for size in (10000,50):
         rows=[]
@@ -62,6 +62,8 @@ def pool(day,kind,order,latest=None):
                 print('CHECK outside SH/SZ',day,kind,outside)
                 codes.difference_update(outside)
                 rows=[r for r in rows if r['c'] in codes]
+            if details:
+                return rows
             if kind=='getTopicZTPool':
                 return {str(r['c']):int(r['lbc']) for r in rows}
             if kind=='getYesterdayZTPool':
@@ -170,7 +172,7 @@ def quotes(codes,day):
     print('CHECK quotes',len(res),'/',len(codes))
     return res
 
-def candles(c,dates,px,height):
+def candles(c,dates,px,height,extra=False):
     s=symbol(c)
     end=dates[-1]
     start=(datetime.fromisoformat(end)-timedelta(days=130)).date().isoformat()
@@ -178,13 +180,19 @@ def candles(c,dates,px,height):
     rows=raw.get('qfqday') or raw.get('day') or []
     check(len(rows)>=20 and [r[0] for r in rows[-5:]]==dates,'not enough aligned candles')
     op,cl,hi,lo,v=[[float(r[j]) for r in rows] for j in range(1,6)]
+    if px is None and extra: px=cl[-1]
     check(abs(px-cl[-1])<.021 and min(cl[-20:]+v[-10:])>0 and all(math.isfinite(x) for x in cl+v+hi+lo+op),'price check')
     ma=lambda n:round(sum(cl[-n:])/n,2)
     high,low=max(hi[-20:]),min(lo[-20:])
     ratios=[round(v[i]/v[i-1],3) for i in range(1,len(v)) if v[i-1]>0]
     h=min(height,len(ratios))
     one=lambda i:hi[i]==lo[i] and cl[i]>cl[i-1]
-    return dict(ma5=ma(5),ma10=ma(10),hi20=round(high,2),lo20=round(low,2),
+    more={}
+    if extra:
+        more=dict(g10=round(100*(px/cl[-11]-1),2),
+                  g20=round(100*(px/cl[-21]-1),2) if len(cl)>20 else None,
+                  dd=round(100*(px/high-1),2),change=round(100*(px/cl[-2]-1),2))
+    return dict(**more,ma5=ma(5),ma10=ma(10),hi20=round(high,2),lo20=round(low,2),
       pos=round(100*(px-low)/(high-low),1) if high>low else 100,
       gain=round(100*(px/cl[-6]-1),2),base=round(100*(px/cl[-min(60,len(cl))]-1),1),
       vol=ratios[-1],v5=round(5*v[-1]/sum(v[-6:-1]),2),
