@@ -445,9 +445,10 @@ function lossDetail(code){
  '<p>'+esc('原题材线索 '+([x.reason,...x.tags].filter(Boolean).join(' · ')||'—')+'　行业 '+(x.industry||'—'))+'</p>'+
  '<p>'+esc('成交 '+f(x.amt,' 亿')+'　流通市值 '+f(x.floatCap,' 亿')+'　封单 '+f(x.fund,' 万')+'　板上成交 '+f(x.board,' 万')+'　开板 '+f(x.opens,' 次')+'　最后封板 '+(x.end||'—'))+'</p>'+
  '<p>'+esc('量 / 昨 '+f(x.vol,'×')+'　量 / 前五日均量 '+f(x.v5,'×')+'　MA5 '+f(x.ma5)+'　MA10 '+f(x.ma10)+'　5 / 10 / 20 日涨幅 '+[x.gain,x.g10,x.g20].map(n=>f(n,'%')).join(' / ')+'　距 20 日最高 '+f(x.dd,'%'))+'</p>'+
+ (x.barDates?'<p>'+esc('交易日不连续，按该股实际交易日计算均线、量比与涨幅。最近五次交易 '+x.barDates.join(' · '))+'</p>':'')+
  '<div class="ld-graphs">'+lchart(x.closes,'#176750','五日收盘 · 元')+lchart(x.vols,'#ae722b','五日成交量 · 万手')+lchart(x.tape?.map(n=>n/100),'#176750','当日分时 · 5 分钟采样')+lchart(x.tapeVolume,'#ae722b','分时成交量 · 手')+'</div>'+
  '<small>'+esc(x.one?'全天同价跌停。':x.tape?'采样首次到达收盘跌停价 '+time+'，并非逐笔首封。来源 '+(x.tapeSource==='qq'?'腾讯':'东方财富'):'分时未核验，未推断首次触板时间。')+'</small>'+
- '<p>'+esc(g.guide)+'</p><p>下跌原因　'+(x.event&&/^https:\/\//.test(x.url)?'<a href="'+esc(x.url)+'" target="_blank" rel="noreferrer">'+esc(x.event)+' ↗</a>':'未核实')+'　<a target="_blank" rel="noreferrer" href="https://data.eastmoney.com/notices/stock/'+x.c+'.html">核对公告 ↗</a></p>'
+ '<p>'+esc(g.guide)+'</p><p>相关事件（不推定因果）　'+(x.event&&/^https:\/\//.test(x.url)?'<a href="'+esc(x.url)+'" target="_blank" rel="noreferrer">'+esc(x.event)+' ↗</a>':'未核实')+'　<a target="_blank" rel="noreferrer" href="https://data.eastmoney.com/notices/stock/'+x.c+'.html">核对公告 ↗</a></p>'
  p.scrollIntoView({block:'nearest'})
 }
 function ldMetrics(pairs){

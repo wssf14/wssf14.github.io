@@ -70,7 +70,7 @@ def normalize(r,hist,day,overrides):
         x.update(g='行业·'+x['industry'],source='行业参考')
     note=overrides.get(day,{}).get(code,{})
     if note.get('theme'):
-        x.update(g=note['theme'],source='人工复核')
+        x.update(original=dict(g=x['g'],source=x['source']),g=note['theme'],source='人工复核')
     if note.get('event') and note.get('url','').startswith('https://'):
         x.update(event=note['event'],url=note['url'],isolated=note.get('isolated') is True)
     return x
@@ -80,6 +80,7 @@ def enrich(x,dates):
     a=c.retry(lambda:c.candles(x['c'],dates,x['px'],0,True),True)
     if a:
         x.update({k:a[k] for k in ('ma5','ma10','pos','dd','gain','g10','g20','closes','vols','vol','v5','high','low','open')})
+        if a['barDates']!=dates:x['barDates']=a['barDates']
         x['one']=x['high']==x['low']
         if not x['one']:
             z,_=rebound.fetch(x,dates)
@@ -150,18 +151,35 @@ def main():
     for day in reversed(dates[:20]):
         try:
             data=saved(day)
-            if data and not data.get('analysis'):
+            patched=False
+            if data and not data.get('barReview') and (any('vol' not in x for x in data['rows']) or any(p['status']=='待核' for p in data.get('repair') or [])):
+                patched=True
+                data['barReview']=True
                 for r in data['rows']:
                     if 'vol' not in r:enrich(r,data['dates'])
                 for p in data.get('repair') or []:
                     if p['status']=='待核':
                         p['status']=recover(p,{r['c'] for r in data['rows']},data['dates'])
-            if not data or data.get('notes',{})!=fixes.get(day,{}):
+            if data and data.get('notes',{})!=fixes.get(day,{}):
+                # Amend sourced annotations without refetching or changing the archived tape.
+                for x in data['rows']:
+                    entry=fixes.get(day,{}).get(x['c'],{})
+                    if x.get('original'):
+                        x.update(x.pop('original'))
+                    for key in ('event','url','isolated'):x.pop(key,None)
+                    if entry.get('theme'):
+                        x['original']=dict(g=x['g'],source=x['source'])
+                        x.update(g=entry['theme'],source='人工复核')
+                    if entry.get('event') and entry.get('url','').startswith('https://'):
+                        x.update(event=entry['event'],url=entry['url'],isolated=entry.get('isolated') is True)
+                data['notes']=fixes.get(day,{})
+                patched=True
+            if not data:
                 data=collect(day,dates[0],fixes)
             elif data.get('analysis')==2:
                 if data['repair'] is None and saved(data['dates'][-2]):
                     data=collect(day,dates[0],fixes)
-                elif day!=dates[0] and not any(t in changed for t in data['dates']):continue
+                elif not patched and day!=dates[0] and not any(t in changed for t in data['dates']):continue
             data.update(pressure.analyse(data,journal(day),journal,saved,label),analysis=2)
             print('LOSS pressure',day,data['summary'])
             for i,t in enumerate(data['dates']):

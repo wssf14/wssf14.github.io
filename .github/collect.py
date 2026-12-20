@@ -178,7 +178,14 @@ def candles(c,dates,px,height,extra=False):
     start=(datetime.fromisoformat(end)-timedelta(days=130)).date().isoformat()
     raw=read('https://web.ifzq.gtimg.cn/appstock/app/fqkline/get',{'param':f'{s},day,{start},{end},75,qfq'})['data'][s]
     rows=raw.get('qfqday') or raw.get('day') or []
-    check(len(rows)>=20 and [r[0] for r in rows[-5:]]==dates,'not enough aligned candles')
+    stamps=[r[0] for r in rows[-5:]]
+    check(len(rows)>=20 and stamps==sorted(set(stamps)) and stamps[-1]==end,'invalid last trade')
+    if extra:
+        # Never forward-fill a suspended session or treat a stale close as today's.
+        check(all(t in dates or t<dates[0] for t in stamps),'not a trading session')
+        if px is None:check(stamps[-2:]==dates[-2:],'missing prior close')
+    else:
+        check(stamps==dates,'not enough aligned candles')
     op,cl,hi,lo,v=[[float(r[j]) for r in rows] for j in range(1,6)]
     if px is None and extra: px=cl[-1]
     check(abs(px-cl[-1])<.021 and min(cl[-20:]+v[-10:])>0 and all(math.isfinite(x) for x in cl+v+hi+lo+op),'price check')
@@ -189,7 +196,7 @@ def candles(c,dates,px,height,extra=False):
     one=lambda i:hi[i]==lo[i] and cl[i]>cl[i-1]
     more={}
     if extra:
-        more=dict(g10=round(100*(px/cl[-11]-1),2),
+        more=dict(barDates=stamps,g10=round(100*(px/cl[-11]-1),2),
                   g20=round(100*(px/cl[-21]-1),2) if len(cl)>20 else None,
                   dd=round(100*(px/high-1),2),change=round(100*(px/cl[-2]-1),2))
     return dict(**more,ma5=ma(5),ma10=ma(10),hi20=round(high,2),lo20=round(low,2),
