@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/turnover.py', '.github/pressure.py', '.github/test_loss.py', '.github/loss_notes.json', '.github/loss.py', '.github/replay.py', '.github/test_cycle.py', '.github/journal.py', '.github/collect.py', '.github/signals.py', '.github/rotation.py', '.github/leadership.py', '.github/rebound.py', '.github/workflows/market-daily.yml']
+    paths: ['.github/plan.py', '.github/turnover.py', '.github/pressure.py', '.github/test_loss.py', '.github/loss_notes.json', '.github/loss.py', '.github/replay.py', '.github/test_cycle.py', '.github/journal.py', '.github/collect.py', '.github/signals.py', '.github/rotation.py', '.github/leadership.py', '.github/rebound.py', '.github/workflows/market-daily.yml']
 permissions:
   contents: write
   pages: write
@@ -39,7 +39,7 @@ jobs:
       group: market-journal
       cancel-in-progress: false
     runs-on: ubuntu-latest
-    timeout-minutes: 27
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -60,9 +60,11 @@ jobs:
         continue-on-error: true
         run: python3 -u .github/loss.py
       - name: Capture dated turnover leaders and main-board breadth
-        timeout-minutes: 4
+        timeout-minutes: 6
         continue-on-error: true
         run: python3 -u .github/turnover.py
+      - name: Build next-session plan with the verified snapshots available
+        run: python3 -u .github/plan.py
       - name: Publish only validated journal data
         env:
           DAY: ${{ steps.journal.outputs.day }}
@@ -97,13 +99,14 @@ jobs:
               url='https://wssf14.github.io/market/'+name+'.json?v='+str(int(time.time()))
               with urllib.request.urlopen(url,timeout=12) as response:
                   return json.load(response)
+          plan=root/'plans'/(day+'.json')
           loss=root/'loss'/(day+'.json')
           if not loss.exists():print('::warning::Limit-down detail pending '+day)
           for attempt in range(7):
               try:
                   if day in online('archive'):
                       page=online(day)
-                      if page==expected and (not loss.exists() or online('loss/'+day)==json.loads(loss.read_text())):
+                      if page==expected and (not plan.exists() or online('plans/'+day)==json.loads(plan.read_text())) and (not loss.exists() or online('loss/'+day)==json.loads(loss.read_text())):
                           print('Verified live Pages',day,'rows',len(page['rows']),'up',page['up'])
                           break
               except (OSError,ValueError) as exc:

@@ -97,7 +97,7 @@ def breadth(day,main):
     except Exception as err:
         print('PROBE use systematic sample',repr(err))
     # Sample codes before observing returns. All stats are labelled as a sample.
-    keys=[f'{n:06d}' for start,end in [(0,4000),(600000,606000)] for n in range(start+3,end,10)]
+    keys=[f'{n:06d}' for start,end in [(0,4000),(600000,606000)] for offset in (3,6,9) for n in range(start+offset,end,10)]
     rows=[]
     for i in range(0,len(keys),45):
         part=keys[i:i+45]
@@ -110,8 +110,8 @@ def breadth(day,main):
                 rows.append(dict(c=a[2],n=a[1],board='主板',cap=cap,amt=amt/10000,
                                  chg=round(100*(px/prev-1),2),net=None))
         time.sleep(.6)
-    c.check(len(rows)==len(set(x['c'] for x in rows))>=240,'thin dated sample')
-    return dict(**style(rows),sample=True,active=len(rows))
+    c.check(len(rows)==len(set(x['c'] for x in rows))>=730,'thin dated sample')
+    return dict(**style(rows),sample=True,tails=[3,6,9],active=len(rows))
 
 def capture(day):
     try:
@@ -134,7 +134,7 @@ def main():
     path=ROOT/'turnover'/(day+'.json')
     if path.exists():
         data=read(path)
-        if not data.get('breadth') and data['date']==day:
+        if data['date']==day and (not data.get('breadth') or (data['breadth'].get('sample') and not data['breadth'].get('tails'))):
             data['breadth']=breadth(day,data['main'])
             print('PROBE recovered',data['breadth'])
             save(path,data)
