@@ -70,7 +70,7 @@ def style(rows):
     return dict(large=stats([x for x in eligible if x['cap']>=500]),
                 small=stats([x for x in eligible if x['cap']<100]),all=stats(eligible))
 
-def breadth(day,main):
+def full_breadth(day,main):
     rows=[]
     total=None
     for page in range(1,61):
@@ -90,6 +90,28 @@ def breadth(day,main):
     c.check(all(x['board']=='主板' for x in liquid) and len(liquid)>=.9*total,'main scope')
     c.check([x['c'] for x in liquid[:20]]==[x['c'] for x in main],'top twenty conflict')
     return dict(**style(liquid),universe=total,received=len(rows),active=len(liquid))
+
+def breadth(day,main):
+    try:
+        return full_breadth(day,main)
+    except Exception as err:
+        print('PROBE use systematic sample',repr(err))
+    # Sample codes before observing returns. All stats are labelled as a sample.
+    keys=[f'{n:06d}' for start,end in [(0,4000),(600000,606000)] for n in range(start+3,end,10)]
+    rows=[]
+    for i in range(0,len(keys),45):
+        part=keys[i:i+45]
+        raw=c.retry(lambda:c.read('https://qt.gtimg.cn/q='+','.join(map(c.symbol,part)),encoding='gbk'),True)
+        for line in (raw or '').splitlines():
+            a=line.split('~')
+            if len(a)<46 or a[2] not in part or a[30][:8]!=day.replace('-','') or a[30][8:12]<'1500':continue
+            px,prev,amt,cap=map(c.num,[a[3],a[4],a[37],a[45]])
+            if px and prev and cap and amt:
+                rows.append(dict(c=a[2],n=a[1],board='主板',cap=cap,amt=amt/10000,
+                                 chg=round(100*(px/prev-1),2),net=None))
+        time.sleep(.6)
+    c.check(len(rows)==len(set(x['c'] for x in rows))>=240,'thin dated sample')
+    return dict(**style(rows),sample=True,active=len(rows))
 
 def capture(day):
     try:
