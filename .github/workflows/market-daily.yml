@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/replay.py', '.github/test_cycle.py', '.github/journal.py', '.github/collect.py', '.github/signals.py', '.github/rotation.py', '.github/leadership.py', '.github/rebound.py', '.github/workflows/market-daily.yml']
+    paths: ['.github/loss.py', '.github/replay.py', '.github/test_cycle.py', '.github/journal.py', '.github/collect.py', '.github/signals.py', '.github/rotation.py', '.github/leadership.py', '.github/rebound.py', '.github/workflows/market-daily.yml']
 permissions:
   contents: write
   pages: write
@@ -54,6 +54,10 @@ jobs:
         run: |
           python3 .github/test_cycle.py
           python3 .github/replay.py
+      - name: Check limit-down field coverage on the last five archived dates
+        if: github.event_name == 'push'
+        continue-on-error: true
+        run: python3 -u .github/loss.py
       - name: Publish only validated journal data
         env:
           DAY: ${{ steps.journal.outputs.day }}
