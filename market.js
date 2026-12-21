@@ -555,7 +555,7 @@ function planIntro(full=false){
  '<h3>'+esc(p.style+'，'+p.summary)+'</h3><p>'+rank+' '+esc(pulse+'。'+p.interpret)+'</p>'+
  '<p><b>'+esc(p.phase)+'</b>　'+esc(mood+' · 涨停 '+data.up+' / 跌停 '+data.down+'。主板 '+chain+'。'+(p.flow||''))+'</p>'+
  (p.advance!=null&&data.phase==='数据待核'?'<small>本页按补齐的上涨家数重算温度，保留原日报。<a href="https://agu-app.com/daily/'+p.date+'" target="_blank" rel="noreferrer">查看当日口径 ↗</a></small>':'')+
- '<div class="fp-route"><b>竞价核对</b>　'+(order||'没有符合原分层的接力标的，先看情绪修复')+'</div>'+
+ '<div class="fp-route"><b>规则初筛</b>　'+(order||'没有符合原分层的接力标的，先看情绪修复')+'</div>'+
  (full?'<p>'+esc(p.pace)+'</p>':button('data-tab="plan"','查看资金榜、风向标和验证条件 →'))+'</section>'
 }
 function tickets(){
@@ -581,7 +581,7 @@ function capTable(){
  const bands=b?[['大票 ≥500 亿',b.large],['小票 ＜100 亿',b.small],['主板样本',b.all]]:[]
  const explanation=b?.sample?'腾讯当日行情，固定抽取代码尾数为 '+(b.tails||[3]).join('、')+' 的沪深主板股票。样本不代表全市场，未推断成交总量变化。':b?'东方财富主板记录 '+b.received+' / '+b.universe+'，仅统计有成交与市值的普通股。':'主板分组缺失。'
  return lhead('成交额前 20 · 资金方向',t.source+' · '+p.date)+
- '<p class="ld-note">主板榜内净流入靠前　'+esc(p.inflow.join('、')||'暂无正净额证据')+'<br>主板榜内主力净流出靠前　'+esc(p.outflow.join('、')||'暂无负净额证据')+'</p>'+
+ (t.main.some(x=>x.net!=null)?'<p class="ld-note">主板榜内净流入靠前　'+esc(p.inflow.join('、')||'暂无正净额证据')+'<br>主板榜内主力净流出靠前　'+esc(p.outflow.join('、')||'暂无负净额证据')+'</p>':'<p class="ld-note">当日榜单未提供主力净额，— 表示缺失。成交额不能用于推算净买入。</p>')+
  (b?ltable(['主板总市值分组','上涨 / 样本','涨跌中位','成交额 / 亿','主力净额 / 亿'],bands.filter(([,v])=>v).map(([k,v])=>lrow([k,lratio(v.red,v.count),signed(v.median,'%'),lv(v.amount),signed(v.net)]))):'')+
  '<p class="ld-note">'+esc(explanation)+' 分组与计划排除 ST 和退市标记。成交额衡量交易活跃度，主力净额采用东方财富资金分类，不能确认机构身份。'+(p.previous?' 前一交易日主板可比成交 '+amount(p.previous)+'。':'')+'</p>'+
  '<div id="fp-ranks"></div>'+
@@ -612,12 +612,20 @@ function showPlan(v){
  fillRanks();fillMarks()
 }
 
+function closeNote(){
+ const r=plan?.review
+ if(!r||r.date!==data.date||!Array.isArray(r.sections))return ''
+ const sources=(r.sources||[]).filter(([,url])=>/^https:\/\//.test(url)).map(([name,url])=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(name)+' ↗</a>').join('　')
+ return '<section id="sessionNote" class="ld-panel"><div class="ld-title"><b>'+esc(r.title)+'</b><small>'+esc(r.date)+' · 收盘复盘</small></div>'+
+ r.sections.map(([title,note])=>'<p><b>'+esc(title)+'</b>　'+esc(note)+'</p>').join('')+
+ '<small>'+sources+'</small></section>'
+}
 function render(){
  renderBase()
  const v=$('mview')
  if(!v)return
  if(tab==='plan')return showPlan(v)
- if(plan&&tab==='daily')v.insertAdjacentHTML('afterbegin',planIntro())
+ if(plan&&tab==='daily')v.insertAdjacentHTML('afterbegin',closeNote()+planIntro())
  if(plan&&['auction','rotation','rebound'].includes(tab)){
   const msg=tab==='auction'?'竞价顺序　'+plan.focus:tab==='rotation'?plan.style+'　'+plan.interpret:'反包核对　'+(plan.repair.map(x=>quoteBy(x.c)?.n).join('、')||'暂无通过复核的标的')
   v.insertAdjacentHTML('afterbegin','<p class="ld-note">'+esc(msg)+'　'+button('data-tab="plan"','查看次日计划 →')+'</p>')

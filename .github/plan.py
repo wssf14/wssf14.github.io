@@ -210,6 +210,10 @@ def main():
     # Dated supplement only; the original report keeps its original temperature.
     adv={'2026-12-18':1536}.get(day)
     out=plan(d,snap,optional('loss',day),optional('turnover',d['dates'][-2]),adv)
+    # Preserve the supplementary dated close review across same-day refreshes.
+    review=optional('reviews',day)
+    if review and review.get('date')==day:
+        out['review']=review
     validate(out,d)
     save(ROOT/'plans'/(day+'.json'),out)
     print('PLAN',day,out['phase'],out['style'],out['focus'],len(out['marks']),'marked',bool(snap))
