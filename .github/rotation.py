@@ -6,7 +6,7 @@ from datetime import date, timedelta
 from collect import read
 
 # Matched outside universe, not the total flow of our custom groups.
-PROXY={'机器人':'机器人概念','半导体':'芯片概念','汽车':'新能源汽车','消费':'大消费',
+PROXY={'网络安全':'网络安全','机器人':'机器人概念','半导体':'芯片概念','汽车':'新能源汽车','消费':'大消费',
        '电网设备':'智能电网','电力':'电力','算力':'算力租赁','华为':'华为概念',
        'DeepSeek':'DeepSeek概念','锂电池':'锂电池','AI应用':'AI应用','量子科技':'量子科技',
        '商业航天':'商业航天','通信':'5G','医药':'创新药','银行':'银行','煤炭':'煤炭'}

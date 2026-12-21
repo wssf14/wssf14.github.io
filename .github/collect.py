@@ -117,6 +117,8 @@ def ths(day):
 
 # Each stock counts once in the primary theme. Preserve secondary themes.
 RULES=[
+ ('网络安全','网络安全|数据安全|信息安全|网安|网络防护|数据加密|密码安全|商用密码|安全软件'),
+ ('量子科技','量子科技|量子计算|量子通信|量子安全|量子加密|抗量子'),
  ('机器人','机器人|人形|宇树|灵巧手|减速器|丝杠|关节电机'),
  ('电网设备','变压器|特高压|电网|输配电|电力设备'),
  ('电力','电力|水电|火电|发电|热电|核电|风电|绿电'),
@@ -211,7 +213,7 @@ def candles(c,dates,px,height,extra=False):
 
 # Historical counts of rising issues excluding ST, verified against dated Agu summaries.
 BASE={'2026-12-09':977,'2026-12-10':4558,'2026-12-11':2817,'2026-12-14':3655,'2026-12-15':2106,'2026-12-16':1452,
-      '2026-12-17':2690}  # https://agu-app.com/daily/2026-12-17 (ex ST)
+      '2026-12-17':2690,'2026-12-18':1536,'2026-12-21':4585}  # Dated Agu ex-ST summaries
 def advances(d):
     if d in BASE:
         return BASE[d]
