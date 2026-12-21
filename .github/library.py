@@ -7,72 +7,48 @@ import collect as c
 
 ROOT=Path('market')
 FILE=ROOT/'concepts.json'
-THEMES={
- '华为系':r'华为|鸿蒙|鲲鹏|昇腾|海思|问界|鸿蒙智行',
- '消费':r'^大?消费$|零售|百货|食品|旅游|文旅|餐饮|乳业|白酒|酒店|免税|家电|景区',
- '量子科技':r'量子',
- '机器人':r'机器人|宇树|灵巧手|丝杠|人形|具身智能|减速器',
- 'AI应用':r'AI应用|智能体|AI营销|AI医疗|AI办公|AI教育|AI影视|AI漫剧|AI设计|AI金融|银行AI|AI创作|AI智能支付'
-}
-PRIMARY={'华为':'华为系','大消费':'消费',**{n:n for n in THEMES}}
-BRANCH={
- '华为系':'昇腾|鸿蒙|海思|问界|鲲鹏|星闪|HiPlay|AI停车|智能音箱',
- '消费':'冰雪旅游|免税|百货零售|商超|餐饮|酒店|旅游|乳业|白酒|黄酒|饮料|零售|景区|食品|调味品|化妆品|家电|文旅|户外用品|体育产业|超市|玻璃门体|健身器材|粮油',
- '量子科技':'抗量子密码|后量子密码|量子通信|量子通讯|量子计算|原子钟|数字身份|安全芯片|光器件|信息安全|数字人民币|密码算法|应急通信|银行核心系统',
- '机器人':'宇树|人形机器人|减速器|丝杠|灵巧手|外骨骼|机器人视觉|工业机器人|传感器|电机轴|手术机器人|机器人零部件|机器人加工|传动|具身智能|控制器|机器人关节|机器人电机|微型电机',
- 'AI应用':'AI智能体|智能体|AI营销|AI医疗|AI办公|AI教育|AI影视|AI漫剧|AI设计|AI金融|银行AI|AI创作|端侧AI|协同办公|医疗|金融科技|数据中心运维|IP文创|智慧药房|短剧|AI智能支付'
-}
-ORDER=['龙头','中军','前排','跟风','关联']
+import hashlib,theme_stats as ts
+THEMES=list(ts.B)[:8]
+PRIMARY={'大消费':'消费',**{n:n for n in THEMES}}
+ORDER=['龙头','中军','前排','跟风','关联','封板','线索']
 def read(f):return json.loads(f.read_text(encoding='utf8'))
 def build(dates,seed):
     stocks={}
     def join(code,name,topic):
         obj=stocks.setdefault(code,dict(c=code,n=name,aliases=[],topics={}))
         if name!=obj['n'] and name not in obj['aliases']:obj['aliases'].append(name)
-        return obj['topics'].setdefault(topic,dict(tags=[],events=[]))
-    for code,name,g,tag,role,day,reason,url in seed:
+        return obj['topics'].setdefault(topic,dict(tags=[],events=[],verified=False))
+    for code,name,g,tag,role,day,reason,url,*height in seed:
         if day>dates[0]:continue
+        c.check(code.startswith(('00','60')) and g in THEMES and role in ORDER and url.startswith('https://'),'invalid member')
         t=join(code,name,g)
-        t['tags'].append(tag)
-        t['events'].append(dict(day=day,role=role,why=reason,url=url))
+        t['verified']=True
+        t['focus']=g=='华为昇腾' and code in ts.B[g]
+        if tag not in t['tags']:t['tags'].append(tag)
+        t['events'].append(dict(day=day,role=role,why=reason,url=url,h=height[0] if height else 0))
     for day in dates:
         d=read(ROOT/(day+'.json'))
-        meta={g['g']:g for g in d['groups']}
         for r in d['rows']:
+            if not r['c'].startswith(('00','60')):continue
             labels=list(dict.fromkeys([r['g'],r.get('why','')]+r.get('tags',[])))
             primary=PRIMARY.get(r['g'])
-            for topic,pat in THEMES.items():
-                hit=next((w for w in labels if re.search(pat,w,re.I)),None)
-                if not hit and primary!=topic:continue
+            hits={primary:r['g']} if primary else {}
+            for g,pat in [('华为昇腾','昇腾|华为升腾'),('DeepSeek','deepseek'),('网络安全','网络安全|网络防护'),('电影文娱','电影|影视|院线|票房|短剧|漫剧|动画电影'),('量子科技','量子'),('机器人','机器人|具身智能'),('AI应用','AI应用|AI医疗|AI办公|AI营销|AI影视|AI漫剧|AI智能体'),('消费','^大消费$|百货零售|商超零售|休闲食品|冰雪旅游|餐饮')]:
+                hit=next((z for z in labels if re.search(pat,z,re.I)),None)
+                if hit:hits[g]=hit
+            for topic,hit in hits.items():
                 t=join(r['c'],r['n'],topic)
-                sub=[w for w in labels if re.search(BRANCH[topic],w,re.I) and w!=topic]
-                if not sub and hit and hit not in (topic,'华为','大消费'):sub=[hit]
-                if not sub and primary==topic:sub=[w for w in labels if w and w!=r['g']][:1]
-                t['tags']=list(dict.fromkeys(t['tags']+sub))[:8]
                 if 'seen' not in t:
-                    t.update(seen=day,via=hit or r['g'],source=r['g'])
-                if not r['h'] or primary!=topic:continue
-                g=meta[r['g']]
-                n=g['ns'][-1]
-                lead=g.get('lead')==r['n']
-                mid=g.get('mid')==r['n']
-                if lead and n>=2 and r['h']>=2:
-                    role,why='龙头',f"{r['h']} 连板，{n} 只封板股中的高度代表"
-                elif mid and n>=2:
-                    role,why='中军','高度代表以外同组封板股成交额居首' if r.get('amt') else '当日复盘中军候选'
-                elif n>=2 and (lead or r['h']>=2 or r.get('seat') in ('主动前排','二板前排') or r['f']<='09:35'):
-                    role,why='前排',f"{r['f']} 首封，"+(str(r['h'])+' 连板' if r['h']>1 else '板块首板前排')
-                elif n>=3 and not lead and not mid:
-                    role,why='跟风',f"{r['f']} 首封，{n} 只封板股中的后排成员"
-                else:
-                    role,why='关联','同组样本较少，暂不判断领涨地位'
-                e=dict(day=day,role=role,why=why,h=r['h'],f=r['f'],size=n)
-                if r.get('amt'):e['amt']=round(r['amt']/10000,2)
+                    t.update(seen=day,via=hit,source=r['g'])
+                    if not t['verified']:
+                        t['tags']=[hit] if hit!=topic else []
+                if not r['h']:continue
+                e=dict(day=day,role='封板',why=f"日报主分类为{r['g']}，{r['f']} 首封，{r['h']} 板"+('，另有'+hit+'标签' if topic!=primary else ''),h=r['h'] if topic==primary else 0,f=r['f'])
                 t['events'].append(e)
     for x in stocks.values():
         for g,t in x['topics'].items():
             if not t['events']:
-                t['events'].append(dict(day=t['seen'],role='关联',why='五日观察池标签 · '+t['via']+'，当日主分类为'+t['source']))
+                t['events'].append(dict(day=t['seen'],role='线索',why='观察池标签 · '+t['via']+'，当日主分类为'+t['source']))
             t['events'].sort(key=lambda a:a['day'],reverse=True)
             best=min(t['events'],key=lambda a:ORDER.index(a['role']))
             t.update(role=best['role'],best=best['day'],peak=max(e.get('h',0) for e in t['events']))
@@ -166,7 +142,9 @@ def screen(x):
 def main():
     dates=read(ROOT/'archive.json')
     day=dates[0]
-    if FILE.exists() and read(FILE).get('date')==day:
+    version=hashlib.sha256(b''.join(Path(__file__).with_name(f).read_bytes() for f in ['members.json','theme_stats.py','library.py'])).hexdigest()[:16]
+    old=read(FILE) if FILE.exists() else {}
+    if old.get('date')==day and old.get('version')==version and (ROOT/'cycles.json').exists() and read(ROOT/'cycles.json').get('date')==day:
         print('PROBE already updated',day)
         return
     seed=read(Path(__file__).with_name('members.json'))
@@ -177,9 +155,18 @@ def main():
     for x in stocks.values():x['risk'],x['explanation']=screen(x)
     print('PROBE library',day,len(stocks),Counter(x['risk'] for x in stocks.values()),
           'dated',sum('quote' in x for x in stocks.values()),'notices',sum('checked' in x for x in stocks.values()))
-    c.check(all(c.in_scope(k) and re.fullmatch('[0-9]{6}',k) and x['topics'] for k,x in stocks.items()),'invalid security')
+    c.check(all(k.startswith(('00','60')) and re.fullmatch('[0-9]{6}',k) and x['topics'] for k,x in stocks.items()),'invalid security')
     c.check(sum('quote' in x for x in stocks.values())>=len(stocks)*.85,'partial quote day')
-    data=dict(date=day,start=dates[-1],themes=list(THEMES),stocks=list(stocks.values()))
+    try:
+        analysis=ts.run(stocks,day)
+        if analysis and len(analysis['months'])>=12 and all(stocks[k].get('trend') for k in ts.B['华为昇腾']):
+            staging=Path('cycles.tmp')
+            staging.write_text(json.dumps(dict(date=day,version=version,**analysis),ensure_ascii=False,separators=(',',':'),allow_nan=False),encoding='utf8')
+            staging.replace(ROOT/'cycles.json')
+        else:print('::warning::Incomplete theme history')
+    except Exception as err:
+        print('::warning::Theme history unavailable',str(err)[:140])
+    data=dict(date=day,version=version,start=dates[-1],themes=list(THEMES),stocks=list(stocks.values()))
     tmp=Path('concepts.tmp')
     tmp.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'),allow_nan=False),encoding='utf8')
     tmp.replace(FILE)
