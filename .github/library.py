@@ -150,6 +150,14 @@ def main():
     seed=read(Path(__file__).with_name('members.json'))
     stocks=build(dates,seed)
     quotes(stocks,day)
+    # Check curated history against actual security identity. Never treat a mismatch as an alias automatically.
+    approved={'002739':{'万达电影','儒意电影'},'000892':{'欢瑞世纪','欢瑞'},'000610':{'西安旅游','西旅'}}
+    def plain(s):
+        return re.sub(r'^(XD|XR|DR|S?\*?ST)','',re.sub(r'\s+','',s))
+    for k,n,*_ in seed:
+        if k not in stocks:continue
+        live=plain(stocks[k]['n'])
+        c.check(live==plain(n) or {plain(n),live}<=approved.get(k,set()),'confirm renamed ticker '+k+' / '+n+' / '+live)
     finance(stocks,day)
     notices(stocks,day)
     for x in stocks.values():x['risk'],x['explanation']=screen(x)
