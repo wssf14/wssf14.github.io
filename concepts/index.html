@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>概念板块库 · Hongzhi 投资手记</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#1d322d;font:15px/1.65 system-ui,"Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums;--line:#dbe5df;--green:#155847;--dim:#576e65}a,button{color:var(--green);text-decoration:none}button,input,select{font:inherit}button{cursor:pointer;border:0;background:none;padding:0}button:hover,a:hover{text-decoration:underline;text-underline-offset:4px}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #bd823d;outline-offset:2px}
+header{background:white;border-bottom:1px solid var(--line)}header div,main{width:min(1190px,94%);margin:auto}header div,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header div{height:64px;font-size:14px}.brand{display:inline-flex;align-items:center;gap:9px;font-weight:700}.brand svg{width:30px}.brand b{font-size:20px;letter-spacing:-.6px}header nav{display:flex;gap:20px}
+main{padding:25px 0 50px}h1,h2,h3,p{margin:0}small,.soft{color:var(--dim);font-size:13px}h1{font-size:28px;letter-spacing:.04em}h2{font-size:20px}h3{font-size:16px}
+.hero{padding:25px 30px;background:linear-gradient(110deg,#103f36,#1d5f50);color:#fff;border-radius:16px}.hero p{color:#c2ded3;font-size:14px;margin:6px 0 0}.hero label{display:flex;align-items:center;gap:10px;background:#fff;border-radius:11px;padding:0 14px;width:min(432px,100%);color:var(--green)}input{border:0;background:transparent;padding:13px 2px;width:100%;min-width:0;color:#163e32}
+#themes{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin:16px 0}#themes button{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:white;border:1px solid var(--line);border-radius:11px;font-weight:650}#themes button span{font-size:13px;opacity:.8;font-weight:450}#themes [aria-pressed=true],#filters [aria-pressed=true]{background:#175c48;color:#fff;border-color:#175c48}
+#quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}.pick{padding:16px 20px;text-align:left;background:white;border-radius:12px;border:1px solid var(--line);box-shadow:0 3px 10px #1f443005}.pick strong{font-size:20px;color:#162d27;margin-right:10px}.pick p{margin:9px 0 3px}.pick small{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.pick .row{font-size:13px;color:#567369}
+.panel,details{border:1px solid var(--line);border-radius:15px;background:white;overflow:hidden}.pad{padding:18px 22px}#filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:13px}select,#filters button{border-radius:8px;border:1px solid var(--line);background:white;padding:7px 10px;color:#24483d;font-size:14px;max-width:100%}#filters #riskJump{color:#a03c32;background:#fff5f2;border-color:#f0d3c8}#filters #riskJump[aria-pressed=true]{color:white;background:#98392a}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th,td{padding:13px 16px;border-top:1px solid #e8eee9}th{font-weight:500;color:var(--dim);background:#edf3ef;white-space:nowrap;font-size:13px}td:first-child,th:first-child{padding-left:22px}td small{display:block;font-size:12px}tbody tr:hover{background:#f9fbf8}.name{font-size:16px;font-weight:700;text-align:left}.topic,.flag{display:inline-block;font-weight:550;padding:2px 8px;border-radius:6px;font-size:13px;white-space:nowrap;background:#edf3ef;color:#3f6256}.r龙头{color:#964527;background:#fee9d8}.r中军{color:#24527a;background:#e1edf9}.r前排{color:#126349;background:#daf2e7}.r跟风,.r关联{background:#f1f3f2;color:#5a7166}.warn{background:#fff1d2;color:#845212}.danger{color:#a03025;background:#fce4df}.topic{margin:2px 5px 2px 0;font-weight:500}.topic.active{color:#155845;background:#dfeee4}.tags{max-width:255px}.meta{white-space:nowrap}.more{font-size:13px}.evidence{max-width:246px}.info{font-size:13px;line-height:1.7;color:var(--dim);margin-top:12px}.empty{text-align:center;padding:32px}
+details{margin:16px 0;padding:14px 20px}summary{font-size:14px;cursor:pointer;color:#315d50}details p{margin-top:8px;font-size:14px}details a,dialog a{text-decoration:underline;text-underline-offset:3px}
+dialog{border:none;border-radius:16px;background:#fff;color:inherit;padding:0;width:min(660px,96vw);max-height:90dvh;overflow:auto}dialog::backdrop{background:#102e27a6}dialog .top{position:sticky;top:0;border-bottom:1px solid var(--line);padding:14px 22px;background:white}#close{width:34px;height:34px;border-radius:50%;background:#eef3ee;font-size:21px}dialog article{border-top:1px solid var(--line);padding:16px 0}dialog ul{margin:9px 0 0;padding-left:0;list-style:none}dialog li{margin:8px 0;font-size:14px}dialog li small{display:inline-block;margin-right:6px}dialog p{font-size:14px;margin:7px 0}.riskBox{padding:14px 16px;background:#f6f8f5;border-radius:11px;margin-bottom:16px}.riskBox a{margin-right:12px}#more{width:100%;padding:13px;border-top:1px solid var(--line)}
+@media(max-width:920px){#themes{grid-template-columns:repeat(3,1fr)}.hero label{width:100%}.hero{padding:20px}.pick{padding:13px}th,td{padding:10px 8px}.evidence{max-width:190px}.tags{max-width:175px}}
+@media(max-width:760px){header div{height:56px}.brand b{font-size:17px}.brand span,nav a:nth-child(2){display:none}main{padding:13px 0 30px}.hero{padding:16px}h1{font-size:23px}.hero p{font-size:12px}.hero label{font-size:14px}input{padding:11px 0;font-size:16px}#themes{gap:6px;margin:10px 0}#themes button{padding:9px 8px;font-size:14px}#themes button span{font-size:12px}#quick{grid-template-columns:1fr;gap:6px;margin-bottom:12px}.pick{padding:10px 13px;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center}.pick .row small,.pick>small{display:none}.pick p{margin:0}.pick strong{font-size:16px}.pick p span{font-size:12px;color:#5b7066}.pad{padding:14px}#filters{gap:6px;margin-top:9px}#filters button,select{font-size:13px;padding:6px 8px}h2{font-size:18px}table,tbody{display:block}thead{display:none}tr{display:grid;grid-template-columns:1fr auto auto;gap:6px;padding:14px;border-top:1px solid var(--line);align-items:center}td,td:first-child{padding:0;border:0}.tags,.evidence{grid-column:1/-1;max-width:none}.name{font-size:17px}.price{grid-area:2/1/3/4}.price small,.evidence small{display:inline;margin-left:7px}.price,.evidence{font-size:13px}.price:before{content:"收盘 / 市值　";color:var(--dim)}.evidence{color:#536b62}.more{display:none}.topic,.flag{font-size:12px;padding:2px 6px}dialog .top{padding:13px}dialog article{padding:12px 0}}
+[hidden]{display:none!important}.pick{min-width:0}.pick p span{font-size:13px}.price{white-space:nowrap}.name small{font-weight:400}.pick>small{max-width:100%}@media(min-width:761px) and (max-width:1050px){td,th{padding:10px 6px}.more{display:none}thead th:last-child{display:none}}@media(max-width:370px){#themes button{padding:7px 4px;font-size:13px}header nav{gap:9px}.hero p{font-size:11px}}</style>
+</head>
+<body>
+<header><div><a class="brand" href="/"><svg viewBox="0 0 36 38"><rect x="2" y="1" width="32" height="36" rx="8" fill="#146651"/><path d="M11 10v18m14-18v18M11 22l6-6 3 3 5-5" fill="none" stroke="white" stroke-width="2.4"/></svg><b>Hongzhi</b><span>投资手记</span></a><nav><a href="/#daily">收盘复盘</a><a href="/#rotation">板块周期</a><a href="/#plan">次日计划</a></nav></div></header>
+<main>
+<div class="hero row"><div><h1>概念板块库</h1><p id="stamp">正在加载股票档案…</p></div>
+<label><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="search" aria-label="全库搜索" placeholder="搜股票、代码、概念或细分题材" type="search"></label></div>
+<div id="themes" aria-label="概念选择"></div>
+<div id="quick"></div>
+<section class="panel"><div class="pad"><div class="row"><h2 id="heading">股票档案</h2><small id="count" role="status"></small></div>
+<div id="filters">
+<button id="core" aria-pressed="false">只看核心</button>
+<button id="mine" aria-pressed="false">我的主板范围</button>
+<button id="multi" aria-pressed="false">多概念</button>
+<button id="riskJump" aria-pressed="false">风险关注</button>
+<select id="role" aria-label="历史角色"><option value="">全部角色</option><option>龙头</option><option>中军</option><option>前排</option><option>跟风</option><option>关联</option></select>
+<select id="risk" aria-label="ST 风险"><option value="">全部风险状态</option><option value="ST中">已 ST / *ST</option><option>公告复核</option><option>财务关注</option><option>待核</option><option>未命中</option><option value="排除">排除已 ST / *ST</option></select>
+<select id="sort" aria-label="结果排序"><option>核心优先</option><option>最近活跃</option><option>连板高度</option><option>市值从小到大</option><option>股价从低到高</option></select>
+<button id="reset">重置</button></div>
+<p class="info" id="scope">点击股名核对详情。角色记录过去的市场表现，当前强度见最近记录。</p></div>
+<table><thead><tr><th>股票 / 代码</th><th>历史角色</th><th>ST 风险</th><th>所属概念 / 线索</th><th>角色依据</th><th>收盘 / 市值</th><th></th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty" hidden>没有匹配的股票。可以更换概念或重置筛选。</div><button id="more" hidden></button></section>
+<details id="method"><summary>角色依据、风险口径与数据来源</summary>
+<p id="window"></p>
+<p>同一只股票可有多个概念，每个概念分别记角色。龙头按同题材至少两只封板、最高梯队代表且至少二连板筛选。中军取历史日报中的中军候选，通常为同组其余封板股成交额最大者。前排包括同题材多股封板时的首封、连板或 09:35 前封板成员。跟风为至少三只封板时的其他后排。关联只表示有概念线索。历史资料另按当时的连板表现、涨幅或大市值成交额标记代表股，详情可看日期和来源。</p>
+<p>核心包括历史龙头、中军和前排。默认按历史最高角色优先，同级优先展示主板、近期角色记录及板高。主板范围按价格不高于 30 元，或不足 40 元且市值低于 100 亿，排除已 ST / *ST。题材来自复盘标签与公开报道，不能凭标签确认合作、收入占比或当前领涨地位。</p>
+<p>已 ST / *ST 依据证券简称。公告复核为近期风险警示、立案、重整等公告标题命中，含风险解除或进展公告，须核对原文。财务关注为每股净资产非正，或归母亏损且每股净资产低于 0.5 元或累计营收较低（主板低于 3 亿，创业板及科创板低于 1 亿）。这是自设的排查条件，季报与经审计年度数据不可直接等同。待核表示至少一项资料缺失。未命中仅代表本次初筛未触发，不能排除监管、审计、分红等其他风险。</p>
+<p>行情取自腾讯，财务及公告索引取自东方财富。以公司最新公告和交易所认定为准。<a href="https://www.sse.com.cn/lawandrules/sselawsrules2025/stocks/mainipo/c/c_20260424_10816589.shtml">上交所规则</a> · <a href="https://www.szse.cn/lawrules/rule/allrules/bussiness/t20260424_620193.html">深交所规则</a></p></details>
+</main>
+<dialog id="card" aria-labelledby="stock"><div class="top row"><h2 id="stock"></h2><button id="close" aria-label="关闭">×</button></div><div id="detail" class="pad"></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=new URL(location.href), roles=['龙头','中军','前排','跟风','关联'], toggles=['core','mine','multi','riskJump'];
+const normal=s=>String(s).normalize('NFKC').replace(/\s+/g,'').toLowerCase();
+const money=(n,u='')=>Number.isFinite(n)?n.toFixed(2)+u:'—';
+const active=k=>$(k).getAttribute('aria-pressed')==='true', press=(k,v)=>$(k).setAttribute('aria-pressed',String(v));
+const warned=x=>['ST','*ST'].includes(x.risk), alertRisk=x=>warned(x)||['公告复核','财务关注'].includes(x.risk);
+const main=x=>/^(00|60)/.test(x.c), board=x=>main(x)?'主板':x.c.startsWith('68')?'科创板参考':'创业板参考';
+const range=x=>main(x)&&!warned(x)&&x.px>0&&(x.px<=30||x.px<40&&x.cap>0&&x.cap<100);
+const badge=(r,prefix='')=>'<span class="flag r'+esc(r)+'">'+prefix+esc(r)+'</span>';
+const warning=x=>'<span class="flag '+(warned(x)?'danger':alertRisk(x)||x.risk==='待核'?'warn':'')+'">'+esc(x.risk==='未命中'?'ST 初筛未命中':x.risk==='待核'?'ST 待核':x.risk)+'</span>';
+const link=(href,s)=>'<a href="'+esc(href)+'" rel="noopener noreferrer" target="_blank">'+esc(s)+' ↗</a>';
+const source=e=>link(/^https:\/\//.test(e.url||'')?e.url:'/market/'+encodeURIComponent(e.day)+'.json',e.url?'来源':'日报数据');
+const tags=t=>t.tags.filter(w=>!data.themes.includes(w));
+let data,theme='',limit=30,items=[];
+function compare(a,b){
+ return roles.indexOf(a.e.role)-roles.indexOf(b.e.role)||Number(warned(a.x))-Number(warned(b.x))||Number(main(b.x))-Number(main(a.x))||b.e.day.localeCompare(a.e.day)||b.t.peak-a.t.peak||(b.e.amt||0)-(a.e.amt||0)||a.x.c.localeCompare(b.x.c)
+}
+function choose(x,words){
+ const common=normal([x.c,x.n,...x.aliases,x.risk,board(x)].join('|'));
+ let options=[];
+ for(const [g,t] of Object.entries(x.topics)){
+  if(theme&&theme!==g)continue;
+  const labels=normal([g,...tags(t),...t.events.map(e=>e.role)].join('|'));
+  if(!words.every(w=>common.includes(w)||labels.includes(w)))continue;
+  const wanted=$('role').value||words.find(w=>roles.includes(w));
+  const e=t.events.find(e=>e.role===(wanted||t.role));
+  if(!e||active('core')&&roles.indexOf(e.role)>2)continue;
+  options.push({x,g,t,e})
+ }
+ return options.sort(compare)[0];
+}
+function visible(x){
+ if(active('mine')&&!range(x)||active('multi')&&Object.keys(x.topics).length<2||active('riskJump')&&!alertRisk(x))return false;
+ const r=$('risk').value;
+ return r==='ST中'?warned(x):r==='排除'?!warned(x):!r||r===x.risk;
+}
+function draw(){
+ const words=$('search').value.trim().split(/\s+/).map(normal);
+ const list=data.stocks.filter(visible).map(x=>choose(x,words)).filter(Boolean).sort(compare);
+ const cards=[];
+ for(const role of roles.slice(0,3)){
+  const item=list.find(a=>a.e.role===role&&!warned(a.x));
+  if(item)cards.push(item)
+ }
+ $('quick').innerHTML=cards.map(({x,g,e})=>'<button class="pick" data-stock="'+x.c+'"><div class="row">'+badge(e.role,'历史')+'<small>'+esc(e.day)+'</small></div><p><strong>'+esc(x.n)+'</strong><span>'+esc(g)+(x.risk==='未命中'?'':' · '+esc(x.risk))+'</span></p><small>'+esc(e.why)+'</small></button>').join('');
+ $('quick').hidden=!cards.length;
+ const sort=$('sort').selectedIndex;
+ if(sort===1)list.sort((a,b)=>b.t.events[0].day.localeCompare(a.t.events[0].day));
+ if(sort===2)list.sort((a,b)=>b.t.peak-a.t.peak);
+ if(sort>=3){const key=sort===3?'cap':'px';list.sort((a,b)=>(a.x[key]??Infinity)-(b.x[key]??Infinity))}
+ items=list;
+ $('themes').innerHTML=['',...data.themes].map(g=>'<button data-theme="'+esc(g)+'" aria-pressed="'+(theme===g)+'">'+esc(g||'全部')+'<span>'+data.stocks.filter(x=>!g||x.topics[g]).length+'</span></button>').join('');
+ $('heading').textContent=theme||'股票档案';
+ $('count').textContent=list.length+' 只 · 核心 '+list.filter(o=>roles.indexOf(o.e.role)<=2).length+' 只';
+ $('scope').textContent=(active('mine')?'主板 ≤ 30 元，或 < 40 元且市值 < 100 亿，剔除已 ST / *ST。':'')+(active('riskJump')?'含已 ST / *ST、公告复核和财务关注。待核可从风险菜单单独选择。':'点股名看历次角色和风险依据。默认显示所选概念内的最高历史角色，按角色筛选可查往期记录。');
+ for(const [k,v] of Object.entries({theme,q:$('search').value.trim()}))v?url.searchParams.set(k,v):url.searchParams.delete(k);
+ history.replaceState(null,'',url);
+ limit=30;rows()
+}
+function rows(){
+ $('rows').innerHTML=items.slice(0,limit).map(({x,g,t,e})=>{
+ const open=' data-stock="'+x.c+'"';
+ const topics=[g,...Object.keys(x.topics).filter(k=>k!==g)].map(k=>'<button class="topic '+(k===g?'active':'')+'" data-theme="'+esc(k)+'">'+esc(k)+'</button>').join('');
+ return '<tr><td><button class="name"'+open+'>'+esc(x.n)+'<small>'+x.c+' · '+board(x)+'</small></button></td><td class="meta">'+badge(e.role)+'</td><td class="meta"><button'+open+' title="'+esc(x.explanation)+'">'+warning(x)+'</button></td><td class="tags">'+topics+'<small>'+esc(tags(t).slice(0,3).join(' · '))+'</small></td><td class="evidence">'+esc(e.why)+'<small>'+esc(e.day)+' · '+esc(g)+(t.peak?' · 最高 '+t.peak+' 板':'')+'</small></td><td class="price">'+money(x.px,' 元')+'<small>'+money(x.cap,' 亿')+'</small></td><td class="more"><button'+open+'>详情 ↗</button></td></tr>'
+ }).join('');
+ $('empty').hidden=!!items.length;
+ $('more').hidden=items.length<=limit;$('more').textContent='继续显示 · 还剩 '+(items.length-limit)+' 只'
+}
+function detail(code){
+ const {x,g}=items.find(o=>o.x.c===code), f=x.fin, n=x.notice;
+ $('stock').textContent=x.n+'　'+x.c;
+ $('detail').innerHTML='<p>'+board(x)+' · '+(x.quote?esc(x.quote)+' 收盘 '+money(x.px,' 元')+' · 总市值 '+money(x.cap,' 亿'):'同日行情缺失')+'</p>'+
+ (x.aliases.length?'<p>其他简称　'+esc(x.aliases.join('、'))+'</p>':'')+
+ '<div class="riskBox"><h3>ST 风险初筛　'+warning(x)+'</h3><p>'+esc(x.explanation)+'</p>'+
+ (n?'<p>'+esc(n.day)+' '+link(n.url,n.title)+'</p>':'')+
+ (f?'<p>'+esc(f.period)+' 累计营收 '+money(f.sales,' 亿')+' · 归母净利 '+money(f.profit,' 亿')+' · 每股净资产 '+money(f.bps,' 元')+'</p><small>披露日 '+esc(f.pub)+'</small>':'<small>缺少财报数据</small>')+
+ '<small> · '+(x.checked?'有近 30 天公告样本':'近期公告样本不足')+'</small><p>'+link('https://data.eastmoney.com/notices/stock/'+x.c+'.html','查公司公告')+link('https://quote.eastmoney.com/'+(/^(60|68)/.test(x.c)?'sh':'sz')+x.c+'.html','行情与财报')+'</p><small>初筛不等同于交易所认定。未命中仍可能存在其他风险。</small></div>'+
+ [g,...Object.keys(x.topics).filter(k=>k!==g)].map(k=>{
+ const t=x.topics[k];
+ return '<article><div class="row"><h3>'+esc(k)+'　'+badge(t.role)+'</h3><small>最高角色记录于 '+esc(t.best)+'</small></div><p class="soft">'+esc(tags(t).join(' · '))+'</p><ul>'+t.events.map(e=>'<li><small>'+esc(e.day)+'</small>'+badge(e.role)+' '+esc(e.why)+(e.amt?' · 成交 '+money(e.amt,' 亿'):'')+' '+source(e)+'</li>').join('')+'</ul></article>'
+ }).join('');
+ $('card').showModal();$('card').scrollTop=0
+}
+function init(d){
+ data=d;
+ theme=d.themes.includes(url.searchParams.get('theme'))?url.searchParams.get('theme'):'';
+ $('search').value=url.searchParams.get('q')||'';
+ $('stamp').textContent=d.date+' 收盘 · '+d.themes.length+' 个概念 · '+d.stocks.length+' 只股票（去重）';
+ $('window').textContent='日报取样 '+d.start+' 至 '+d.date+'，另含历史资料。不同概念可重复收录同一只股票。最近活跃按最近一次角色或关联记录排序，连板高度仅统计有板数的日报记录。';
+ $('riskJump').textContent='风险关注 '+d.stocks.filter(alertRisk).length;
+ $('search').oninput=draw;
+ for(const k of ['role','risk','sort'])$(k).onchange=()=>{if(k==='risk')press('riskJump',false);if(k==='role')press('core',false);draw()};
+ for(const k of toggles)$(k).onclick=()=>{press(k,!active(k));if(k==='core')$('role').value='';if(k==='riskJump')$('risk').value='';draw()};
+ $('more').onclick=()=>{limit+=30;rows()};
+ $('reset').onclick=()=>{theme='';$('search').value='';for(const k of toggles)press(k,false);for(const k of ['role','risk','sort'])$(k).selectedIndex=0;draw()};
+ $('close').onclick=()=>$('card').close();
+ document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.stock)detail(b.dataset.stock);
+  if('theme' in b.dataset){theme=b.dataset.theme;$('search').value='';draw();if(b.classList.contains('topic'))$('themes').scrollIntoView()}
+ });draw()
+}
+fetch('/market/concepts.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(init).catch(err=>{$('stamp').innerHTML='暂时无法读取档案。<a style="color:white" href="">重新加载</a>';console.error(err)});
+</script></body></html>
