@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/library.py', '.github/test_plan.py', '.github/plan.py', '.github/turnover.py', '.github/pressure.py', '.github/test_loss.py', '.github/loss_notes.json', '.github/loss.py', '.github/replay.py', '.github/test_cycle.py', '.github/journal.py', '.github/collect.py', '.github/signals.py', '.github/rotation.py', '.github/leadership.py', '.github/rebound.py', '.github/workflows/market-daily.yml']
+    paths: ['.github/members.json', '.github/library.py', '.github/test_plan.py', '.github/plan.py', '.github/turnover.py', '.github/pressure.py', '.github/test_loss.py', '.github/loss_notes.json', '.github/loss.py', '.github/replay.py', '.github/test_cycle.py', '.github/journal.py', '.github/collect.py', '.github/signals.py', '.github/rotation.py', '.github/leadership.py', '.github/rebound.py', '.github/workflows/market-daily.yml']
 permissions:
   contents: write
   pages: write
@@ -39,7 +39,7 @@ jobs:
       group: market-journal
       cancel-in-progress: false
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -66,8 +66,8 @@ jobs:
         run: python3 -u .github/turnover.py
       - name: Build next-session plan with the verified snapshots available
         run: python3 -u .github/plan.py
-      - name: Validate financial data coverage for the concept library
-        if: github.event_name == 'push'
+      - name: Refresh concept roles and risk screens independently
+        timeout-minutes: 5
         continue-on-error: true
         run: python3 -u .github/library.py
       - name: Publish only validated journal data
