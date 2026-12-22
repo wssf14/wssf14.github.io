@@ -3,7 +3,8 @@ from datetime import date,timedelta
 from statistics import mean,median
 from concurrent.futures import ThreadPoolExecutor
 from collections import defaultdict
-import math,time
+import math,time,json
+from pathlib import Path
 import collect as c
 
 B={
@@ -97,12 +98,17 @@ def series(code,day):
     until=date.fromisoformat(day)
     out={}
     for i in range(2):
+        if i and len(out)<100:break
         end=until-timedelta(days=630*i)
         start=end-timedelta(days=629)
         for attempt in range(2):
             try:
                 time.sleep(.18+.5*attempt)
-                res=c.read('https://web.ifzq.gtimg.cn/appstock/app/fqkline/get',{'param':f'{sym},day,{start},{end},550,qfq'})['data'][sym]
+                limit=550
+                if attempt and not i:
+                    start=end-timedelta(days=130)
+                    limit=75
+                res=c.read('https://web.ifzq.gtimg.cn/appstock/app/fqkline/get',{'param':f'{sym},day,{start},{end},{limit},qfq'})['data'][sym]
                 rows=res.get('qfqday') or res['day']
                 z={r[0]:(float(r[2]),float(r[5])) for r in rows if str(start)<=r[0]<=str(end) and float(r[2])>0}
                 if not z:raise ValueError('empty prices')
@@ -135,7 +141,11 @@ def run(stocks,day):
         x['trend']={str(n):round(change(p,ds[-1-n],day),2) for n in [1,5,20] if ds[-1-n] in p}
     months=defaultdict(list)
     for i,d in enumerate(ds):months[d[:7]].append(i)
-    hist={}
+    # Short query fallback: reuse only complete months for an identical basket.
+    path=Path('market/cycles.json')
+    saved=json.loads(path.read_text(encoding='utf8')) if path.exists() else {}
+    hist={k:v for k,v in saved.get('months',{}).items()
+          if saved.get('basket')==B and k<saved['date'][:7] and k<day[:7]}
     for month in list(months)[-37:]:
         ii=months[month]
         if ii[0]<20:continue
@@ -155,7 +165,10 @@ def run(stocks,day):
                 if before>0:vs.append(mean(p[ds[j]][1] for j in ii)/before)
             book[g]=dict(ret=round(avg,2),ex=round(avg-ref,2),n=sum(v is not None for v in moves),
                  vol=round(median(vs),2) if len(vs)>=max(3,math.ceil(len(ks)*.75)) else None)
-        hist[month]=dict(index=round(ref,2),values=book)
+        if month not in hist or len(book)>=len(hist[month]['values']):
+            hist[month]=dict(index=round(ref,2),values=book)
+    hist={k:hist[k] for k in sorted(hist)[-37:]}
+    if day[:7] not in hist or len(hist[day[:7]]['values'])<8:return {}
     def edge(s,t):
         overlap=set(B[s])&set(B[t])
         def daily(g):
