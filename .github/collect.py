@@ -41,6 +41,9 @@ def in_scope(code):
     # Match the Shanghai/Shenzhen A-share scope of the five-day theme pool.
     return code.startswith(('00','30','60','68'))
 
+# Dated full-session suspensions only. Don't reinterpret a stale prior close as a new seal.
+# 603360 https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12773765&stockid=603360
+SUSPENDED={'2026-12-22':{'603360'}}
 def pool(day,kind,order,latest=None,details=False):
     # Compare counts and membership internally, never store the raw API response.
     for size in (10000,50):
@@ -269,6 +272,12 @@ def main(now=None):
     yesterday=retry(lambda:pool(day,'getYesterdayZTPool','zs:desc'))
     broken=retry(lambda:pool(day,'getTopicZBPool','fbt:asc'))
     down=retry(lambda:pool(day,'getTopicDTPool','fund:asc'))
+    for values,stamp,confirmed in [(heights,day,pools[-1]),(yesterday,dates[-2],pools[-2])]:
+        for code in SUSPENDED.get(stamp,()):
+            check(code not in confirmed,'suspension conflicts with confirmed trading '+code)
+            if code in values:
+                print('CHECK removed stale suspension',stamp,code)
+                del values[code]
     print('CHECK membership',len(heights),len(pools[-1]),len(yesterday),len(pools[-2]),
           'today differences',sorted(set(heights)^set(pools[-1])),
           'prior differences',sorted(set(yesterday)^set(pools[-2])))
@@ -296,7 +305,9 @@ def main(now=None):
         old=pools[-2].get(code,{})
         x.update(c=code,h=height,path=path,y=prev,old=old.get('g'),prevZ=old.get('z'),prevEnd=old.get('end'),
                  risk='跌停' if code in down else '炸板' if code in broken else '')
-        if code in q:
+        if code in SUSPENDED.get(day,()):
+            x.update(risk='停牌',state='停牌',skip='停牌')
+        elif code in q:
             x.update(q[code])
             candles_data=retry(lambda:candles(code,dates,x['px'],height),True)
             if candles_data:
